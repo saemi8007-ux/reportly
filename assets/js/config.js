@@ -12,9 +12,10 @@
  *   plans.*.benefitId   License-key benefit ID for the plan, so a validated key
  *                       can be mapped back to a plan (Starter / Freelancer / Studio)
  *
- * Live now: organization + Freelancer ($29/mo, 10 clients) monthly checkout and
- * its license-key benefit. Starter, Studio, the annual prices and the customer
- * portal link are still empty, so those buttons fall back to the free trial.
+ * Live now: organization, the customer portal, and the Freelancer ($29/mo,
+ * 10 clients) monthly checkout with its license-key benefit. Starter, Studio
+ * and the annual prices are still empty, so those buttons fall back to the free
+ * trial.
  *
  * Until those are filled in, the site behaves as a free trial: every pricing
  * button opens the app, and the license panel explains that checkout is not
@@ -28,7 +29,7 @@ window.REPORTLY_CONFIG = {
 
   polar: {
     organizationId: "3703f1e6-a7ff-4b73-b2a1-d24f030803bf",
-    customerPortalUrl: "",
+    customerPortalUrl: "https://polar.sh/reportly/portal",
 
     /* Public customer-portal endpoints. Safe to call from a browser. */
     api: {
