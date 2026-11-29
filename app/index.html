@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report builder - Reportly</title>
+<meta name="description" content="Build white-label monthly SEO reports from Search Console exports. Several clients, saved in your browser, exported as a one-page A4 PDF.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/workspace.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body class="demo">
+
+<a class="skip-link" href="#studio">Skip to the report</a>
+
+<header class="appbar">
+  <div class="appbar__left">
+    <a class="app-brand" href="../index.html" aria-label="Reportly home">
+      <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Reportly
+    </a>
+    <span class="appbar__divider" aria-hidden="true"></span>
+    <span class="appbar__title" id="workspaceTitle">Workspace</span>
+  </div>
+  <div class="appbar__right">
+    <button class="trial-pill" type="button" id="trialPill" data-tier="trial">Free trial</button>
+    <button class="btn btn--ghost btn--sm appbar__wide" type="button" id="backupBtn">Back up</button>
+    <button class="btn btn--ghost btn--sm appbar__wide" type="button" id="restoreBtn">Restore</button>
+    <button class="btn btn--ghost btn--sm" type="button" id="licenseBtn">Upgrade</button>
+    <button class="btn btn--primary btn--sm" type="button" id="exportPdfTop">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0l-3-3m3 3l3-3M2.8 12.4h10.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Export PDF
+    </button>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="panel" id="panel" aria-labelledby="panelTitle">
+    <div class="panel__head">
+      <div>
+        <p class="panel__eyebrow">Reportly</p>
+        <h1 id="panelTitle">Workspace</h1>
+      </div>
+      <button class="panel__toggle" type="button" id="panelToggle" aria-expanded="false" aria-controls="panelBody">Edit</button>
+    </div>
+
+    <section class="field-group field-group--clients">
+      <div class="group-head">
+        <h2 id="clientsHeading">Clients</h2>
+        <button class="mini-btn" type="button" id="addClient">+ New client</button>
+      </div>
+      <ul class="client-list" id="clientList" aria-labelledby="clientsHeading"></ul>
+      <p class="hint" id="limitHint"></p>
+    </section>
+
+    <div class="panel__body is-collapsed" id="panelBody">
+      <section class="field-group">
+        <h2>Start from a sample</h2>
+        <div class="presets-row" role="group" aria-label="Sample client data">
+          <button class="preset-btn" type="button" data-preset="plumbing" aria-pressed="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.6 3.2a3.6 3.6 0 0 0-4.4 4.7L3 13.1a1.7 1.7 0 0 0 2.4 2.4l5.2-5.2a3.6 3.6 0 0 0 4.7-4.4l-2.2 2.2-1.9-.4-.4-1.9 2.2-2.2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <span>Plumbing</span>
+          </button>
+          <button class="preset-btn" type="button" data-preset="dental" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.4 3.4c1.3 0 1.9.8 2.6.8s1.3-.8 2.6-.8c2.3 0 3.6 1.8 3.6 4.3 0 3.4-1.6 6.9-3 6.9-.9 0-1-2.2-2.2-2.2s-1.3 2.2-2.2 2.2c-1.4 0-3-3.5-3-6.9 0-2.5 1.3-4.3 3.6-4.3" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <span>Dental</span>
+          </button>
+          <button class="preset-btn" type="button" data-preset="saas" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.6" y="3.6" width="14.8" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M2.6 7.2h14.8M5.6 12.4h4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>SaaS</span>
+          </button>
+        </div>
+        <p class="hint">A sample replaces the selected client's data and commentary. Your client name and logo stay.</p>
+      </section>
+
+      <section class="field-group">
+        <h2>Client</h2>
+        <label class="field-label" for="clientName">Client name</label>
+        <input type="text" id="clientName" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Client name">
+        <label class="field-label" for="agencyName" style="margin-top:14px">Agency name</label>
+        <input type="text" id="agencyName" maxlength="36" autocomplete="off" spellcheck="false" placeholder="Your agency">
+        <label class="field-label" for="logoInput" style="margin-top:14px">Logo</label>
+        <div class="logo-field">
+          <span class="logo-preview" id="logoPreview" aria-hidden="true">FD</span>
+          <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp" class="sr-only">
+          <button class="mini-btn" type="button" id="logoPick">Upload logo</button>
+          <button class="mini-btn mini-btn--quiet" type="button" id="logoClear" hidden>Remove</button>
+        </div>
+        <p class="hint">PNG, JPG or WebP up to 2 MB. Without a logo the report uses your initials.</p>
+      </section>
+
+      <section class="field-group">
+        <h2>Brand</h2>
+        <label for="brandColor">Brand color</label>
+        <div class="color-row">
+          <input type="color" id="brandColor" aria-label="Brand color picker">
+          <input type="text" id="brandHex" class="hex" maxlength="7" spellcheck="false" aria-label="Brand color hex value">
+          <div class="swatches" role="group" aria-label="Color presets">
+            <button type="button" data-color="#1f6f4a" style="background:#1f6f4a" aria-label="Forest green"></button>
+            <button type="button" data-color="#1746b0" style="background:#1746b0" aria-label="Deep blue"></button>
+            <button type="button" data-color="#0e7490" style="background:#0e7490" aria-label="Teal"></button>
+            <button type="button" data-color="#b25e09" style="background:#b25e09" aria-label="Amber"></button>
+            <button type="button" data-color="#0b1220" style="background:#0b1220" aria-label="Ink"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="field-group">
+        <h2>Report month</h2>
+        <label class="field-label" for="reportMonth">Month</label>
+        <input type="month" id="reportMonth" value="2026-10" min="2025-01" max="2026-12">
+        <p class="hint" id="monthHint">The report covers this month and compares it with the one before.</p>
+      </section>
+
+      <section class="field-group">
+        <h2>Monthly commentary</h2>
+        <label class="field-label" for="comment">What happened in <span id="commentMonth">October 2026</span></label>
+        <textarea id="comment" rows="5" maxlength="600" placeholder="Two or three sentences your client will actually read."></textarea>
+        <div class="counter"><span id="commentCount">0</span> / 600</div>
+        <p class="hint">Saved per month, so each report keeps its own note.</p>
+      </section>
+
+      <section class="field-group">
+        <h2>Search Console data</h2>
+        <input type="file" id="csvInput" accept=".csv,text/csv,text/plain" hidden>
+        <button class="dropzone" type="button" id="dropzone" aria-label="Upload a Search Console CSV file">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v2.8A1.7 1.7 0 0 0 5.7 20h12.6a1.7 1.7 0 0 0 1.7-1.7v-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>Drop a Search Console CSV</strong>
+          <span>Queries or Pages export - Clicks, Impressions, CTR, Position</span>
+        </button>
+        <p class="data-status" id="dataStatus"><span class="pip" aria-hidden="true"></span><span id="dataStatusText">Sample data loaded</span></p>
+        <details class="advanced">
+          <summary>Compare with last month (optional CSV)</summary>
+          <div class="adv-body">
+            <input type="file" id="prevCsvInput" accept=".csv,text/csv,text/plain" aria-label="Previous month CSV">
+            <p class="hint">Upload last month's export to get real month-over-month deltas instead of a single data point.</p>
+            <button class="link-btn" type="button" id="clearPrev" hidden>Remove the comparison</button>
+          </div>
+        </details>
+        <button class="link-btn" type="button" id="downloadSample">Download a sample CSV</button>
+        <button class="link-btn" type="button" id="resetData" hidden>Use the sample data instead</button>
+      </section>
+
+      <section class="field-group">
+        <h2>Workspace</h2>
+        <p class="hint">Every client, comment and import is stored in this browser only. Back up before changing computers or clearing site data.</p>
+        <div class="tools">
+          <button class="mini-btn" type="button" id="backupBtn2">Back up to a file</button>
+          <button class="mini-btn" type="button" id="restoreBtn2">Restore a backup</button>
+        </div>
+        <p class="storage-line" id="storageLine">Stored locally</p>
+        <p class="hint">Reportly 1.0 \u00b7 Help: <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+        <button class="link-btn link-btn--danger" type="button" id="resetWorkspace">Delete all workspace data</button>
+      </section>
+    </div>
+  </aside>
+
+  <section class="stage" id="studio" aria-label="Report preview">
+    <div class="stage__bar">
+      <span class="live"><i aria-hidden="true"></i>Live preview</span>
+      <span class="stage__meta">A4 &middot; one page &middot; updates as you type</span>
+    </div>
+    <article class="report" id="report"></article>
+    <p class="stage__note">Export PDF opens your browser's print dialog. Choose "Save as PDF", A4, one page, margins default.</p>
+  </section>
+</main>
+
+<div class="mobilebar">
+  <button type="button" id="mobileEdit">Edit details</button>
+  <button type="button" class="primary" id="mobileExport">Export PDF</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" id="liveStatus" aria-live="polite"></p>
+
+<input type="file" id="restoreInput" accept="application/json,.json" hidden>
+
+<div class="modal" id="licenseModal" hidden>
+  <div class="modal__scrim" data-close="license"></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="licenseTitle" tabindex="-1">
+    <div class="modal__head">
+      <div>
+        <p class="panel__eyebrow">Plan and license</p>
+        <h2 id="licenseTitle">Unlock Reportly</h2>
+      </div>
+      <button class="modal__close" type="button" id="licenseClose" aria-label="Close">&times;</button>
+    </div>
+    <p class="modal__lede" id="licenseLede">The free trial covers every feature. A license raises the client limit and removes the small badge from exported PDFs.</p>
+
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button type="button" id="licMonthly" aria-pressed="true">Monthly</button>
+      <button type="button" id="licAnnual" aria-pressed="false">Annual <em>2 months free</em></button>
+    </div>
+
+    <div class="plans" id="planCards"></div>
+
+    <div class="license-box">
+      <h3>Already have a license key?</h3>
+      <form id="licenseForm" novalidate>
+        <label class="field-label" for="licenseKey">License key</label>
+        <div class="license-row">
+          <input type="text" id="licenseKey" placeholder="Paste the key from your receipt" autocomplete="off" spellcheck="false">
+          <button class="btn btn--primary btn--sm" type="submit" id="licenseSubmit">Activate</button>
+        </div>
+        <p class="license-status" id="licenseStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="license-current" id="licenseCurrent" hidden></div>
+      <p class="hint">Keys are checked with Polar, the merchant of record for payments. Your clients, comments and imports never leave this browser.</p>
+    </div>
+
+    <div class="modal__foot">
+      <a class="link-btn" id="portalLink" href="#" target="_blank" rel="noopener" hidden>Manage subscription</a>
+      <span class="hint" id="portalHint"></span>
+    </div>
+    <p class="hint" style="margin-top:14px">Questions about a plan or a key? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal__scrim" data-close="confirm"></div>
+  <div class="modal__panel modal__panel--sm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" tabindex="-1">
+    <div class="modal__head">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <button class="modal__close" type="button" id="confirmClose" aria-label="Close">&times;</button>
+    </div>
+    <p class="modal__text" id="confirmText"></p>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" type="button" id="confirmCancel">Cancel</button>
+      <button class="btn btn--danger" type="button" id="confirmOk">Continue</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/presets.js" defer></script>
+<script src="../assets/js/core.js" defer></script>
+<script src="../assets/js/store.js" defer></script>
+<script src="../assets/js/license.js" defer></script>
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>
