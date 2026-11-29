@@ -62,12 +62,50 @@
   /* ---------------- rendering ---------------- */
 
   function renderAll() {
+    ensureAutoComment(Store.activeClient(ws));
     renderClientList();
     renderActiveClient();
     renderReport();
     renderPill();
     renderStorage();
     renderLimitHint();
+  }
+
+  /* The monthly note writes itself from the imported numbers until the user
+     types over it. `autoComments[month]` remembers which notes are still the
+     machine's, so a hand-written line is never replaced. */
+  function ensureAutoComment(client) {
+    if (!client) return false;
+    var month = client.month;
+    var auto = client.autoComments || (client.autoComments = {});
+    var existing = String((client.comments || {})[month] || "").trim();
+    if (auto[month] === false) return false;
+    if (existing && auto[month] !== true) return false;
+    var text = C.autoComment(client, client.lang);
+    if (!text) return false;
+    if (text === existing) return false;
+    client.comments = client.comments || {};
+    client.comments[month] = text;
+    auto[month] = true;
+    return true;
+  }
+
+  function regenerateComment() {
+    var client = Store.activeClient(ws);
+    if (!client) return;
+    var month = client.month;
+    client.comments = client.comments || {};
+    delete client.comments[month];
+    client.autoComments = client.autoComments || {};
+    client.autoComments[month] = true;
+    ensureAutoComment(client);
+    byId("comment").value = client.comments[month] || "";
+    updateCounter();
+    touch(client);
+    saveNow();
+    renderClientList();
+    renderReport();
+    toast("Summary rewritten from the current data. Edit it as you like.");
   }
 
   function renderClientList() {
@@ -120,7 +158,7 @@
   }
 
   function setPanelEnabled(enabled) {
-    var ids = ["clientName", "agencyName", "brandColor", "brandHex", "reportMonth", "comment", "logoPick", "dropzone", "prevCsvInput", "downloadSample", "resetData", "clearPrev", "logoClear"];
+    var ids = ["clientName", "agencyName", "agencyContact", "agencySite", "reportLang", "brandColor", "brandHex", "reportMonth", "comment", "logoPick", "dropzone", "prevCsvInput", "downloadSample", "resetData", "clearPrev", "logoClear", "commentAuto"];
     ids.forEach(function (id) {
       var el = byId(id);
       if (el) el.disabled = !enabled;
@@ -135,7 +173,7 @@
     var client = Store.activeClient(ws);
     setPanelEnabled(!!client);
     if (!client) {
-      ["clientName", "agencyName", "brandHex", "comment"].forEach(function (id) { byId(id).value = ""; });
+      ["clientName", "agencyName", "agencyContact", "agencySite", "brandHex", "comment"].forEach(function (id) { byId(id).value = ""; });
       byId("logoPreview").textContent = "A";
       byId("logoPreview").classList.remove("has-image");
       byId("commentMonth").textContent = "";
@@ -146,6 +184,9 @@
 
     byId("clientName").value = client.name;
     byId("agencyName").value = client.agency;
+    byId("agencyContact").value = client.contact || "";
+    byId("agencySite").value = client.site || "";
+    byId("reportLang").value = client.lang || "en";
     byId("brandColor").value = client.color;
     byId("brandHex").value = client.color.toUpperCase();
     byId("brandHex").removeAttribute("aria-invalid");
@@ -153,6 +194,8 @@
     byId("comment").value = client.comments[client.month] || "";
     byId("commentMonth").textContent = C.monthLabel(client.month);
     updateCounter();
+    byId("commentAuto").setAttribute("aria-pressed", (client.autoComments || {})[client.month] ? "true" : "false");
+    byId("commentAutoLabel").textContent = (client.autoComments || {})[client.month] ? "Auto-written from your data" : "Your own words";
 
     var preview = byId("logoPreview");
     if (client.logo) {
@@ -182,6 +225,15 @@
   function renderReport() {
     var report = byId("report");
     var client = Store.activeClient(ws);
+    if (client) {
+      ensureAutoComment(client);
+      var field = byId("comment");
+      var text = client.comments[client.month] || "";
+      if (document.activeElement !== field && field.value !== text) {
+        field.value = text;
+        updateCounter();
+      }
+    }
     if (!client) {
       report.style.removeProperty("--brand");
       report.style.removeProperty("--brand-soft");
@@ -198,7 +250,7 @@
     report.style.setProperty("--brand", client.color);
     report.style.setProperty("--brand-soft", C.softColor(client.color));
     var status = Lic.status(ws);
-    report.innerHTML = C.reportHtml(client, { badge: status.badge });
+    report.innerHTML = C.reportHtml(client, { badge: status.badge, lang: client.lang });
   }
 
   function renderPill() {
@@ -246,14 +298,31 @@
     var text = byId("dataStatusText");
     var client = Store.activeClient(ws);
     box.classList.toggle("is-error", !!isError);
-    box.classList.toggle("is-csv", !isError && client && client.source.kind === "csv");
+    box.classList.toggle("is-csv", !isError && client && C.sourceKind(client) === "csv");
     if (message) { text.innerHTML = message; return; }
     if (!client) { text.textContent = "No client selected"; return; }
-    if (client.source.kind === "csv" && client.source.current) {
-      var cur = client.source.current;
-      var prev = client.source.previous ? " \u00b7 compared with " + C.esc(client.source.previous.name) : "";
-      text.innerHTML = "Imported <b>" + C.esc(cur.name) + "</b> \u00b7 " + C.fmtInt(cur.totals.clicks) +
-        " clicks from " + C.fmtInt(cur.rows) + " rows" + prev;
+    if (C.sourceKind(client) === "csv") {
+      var sets = client.source.sets || {};
+      var bits = [];
+      var names = [];
+      var clicks = 0;
+      var rows = 0;
+      ["queries", "pages"].forEach(function (kind) {
+        var set = sets[kind];
+        if (!set) return;
+        bits.push(kind);
+        names.push(C.esc(set.name));
+        clicks += set.totals.clicks;
+        rows += set.rows;
+      });
+      var prevBits = [];
+      ["queries", "pages"].forEach(function (kind) {
+        if (client.source.prev && client.source.prev[kind]) prevBits.push(kind);
+      });
+      var primary = sets.queries || sets.pages;
+      var prev = prevBits.length ? " \u00b7 compared with last month" + (prevBits.length === 1 ? " (" + prevBits[0] + ")" : "") : "";
+      text.innerHTML = "Imported <b>" + names.join("</b> + <b>") + "</b> \u00b7 " + bits.join(" + ") + " \u00b7 " +
+        C.fmtInt(primary.totals.clicks) + " clicks (queries) \u00b7 " + C.fmtInt(rows) + " rows" + prev;
     } else {
       var preset = C.preset(client.source.presetId);
       text.innerHTML = "Sample data \u00b7 <b>" + C.esc(preset.client) + "</b> \u00b7 " + preset.queries.length +
@@ -267,7 +336,10 @@
     var active = Store.activeClient(ws);
     var client = Store.blankClient(Object.assign({
       agency: active ? active.agency : "Your Agency",
-      color: active ? active.color : "#1746b0"
+      color: active ? active.color : "#1746b0",
+      contact: active ? active.contact : "",
+      site: active ? active.site : "",
+      lang: active ? active.lang : "en"
     }, overrides || {}));
     ws.clients.push(client);
     ws.activeClientId = client.id;
@@ -325,6 +397,7 @@
     client.source = { kind: "preset", presetId: preset.id };
     client.month = "2026-10";
     client.comments = Object.assign({}, preset.comments);
+    client.autoComments = {};
     touch(client);
     saveNow();
     renderAll();
@@ -334,32 +407,74 @@
 
   /* ---------------- data imports ---------------- */
 
-  function importCsv(file, isPrevious) {
+  /* One drop can carry both Search Console exports. Each file is parsed on its
+     own, the header decides whether it holds Queries or Pages, and the two land
+     side by side in the same report. A second file of the same type replaces
+     the first. */
+  function importFiles(files, isPrevious) {
     var client = Store.activeClient(ws);
-    if (!client || !file) return;
-    if (isPrevious && !(client.source.kind === "csv" && client.source.current)) {
-      toast("Upload this month's CSV first, then last month's.");
-      return;
-    }
-    C.readFile(file).then(function (text) {
-      var parsed = C.parseCsv(text, file.name);
-      parsed.importedAt = Store.nowIso();
-      parsed.list = parsed.list.slice(0, 50);
+    if (!client || !files || !files.length) return;
+    var list = Array.prototype.slice.call(files);
+    var errors = [];
+    Promise.all(list.map(function (file) {
+      return C.readFile(file).then(function (text) {
+        var parsed = C.parseCsv(text, file.name);
+        parsed.importedAt = Store.nowIso();
+        parsed.list = parsed.list.slice(0, 50);
+        return parsed;
+      }).catch(function (err) {
+        errors.push(err.message + " (" + file.name + ")");
+        return null;
+      });
+    })).then(function (results) {
+      var parsed = results.filter(Boolean);
+      if (!parsed.length) throw new Error(errors[0] || "That file could not be read.");
+
       if (isPrevious) {
-        if (parsed.kind !== client.source.current.kind) {
-          throw new Error("That file has " + parsed.kind + " rows, but this month's import has " + client.source.current.kind + " rows. Use the same export type.");
+        var current = client.source && client.source.kind === "csv" ? client.source.sets : null;
+        if (!current || (!current.queries && !current.pages)) {
+          throw new Error("Upload this month's CSV first, then last month's.");
         }
-        client.source.previous = parsed;
-        toast("Comparing with " + parsed.name + ".");
+        client.source.prev = client.source.prev || { queries: null, pages: null };
+        parsed.forEach(function (set) {
+          client.source.prev[set.kind] = set;
+        });
+        var kinds = parsed.map(function (set) { return set.kind; }).join(" + ");
+        toast("Comparing with last month" + (parsed.length > 1 ? " (" + kinds + ")" : " (" + parsed[0].name + ")") + ".");
       } else {
-        client.source = { kind: "csv", current: parsed, previous: null };
-        toast("Parsed " + C.fmtInt(parsed.rows) + " rows \u00b7 " + C.fmtInt(parsed.totals.clicks) + " clicks. Stored as " + C.monthLabel(client.month) + ".");
+        var wasPreset = !client.source || client.source.kind !== "csv";
+        var sets = (!wasPreset && client.source.sets) || { queries: null, pages: null };
+        var prev = (!wasPreset && client.source.prev) || { queries: null, pages: null };
+        parsed.forEach(function (set) { sets[set.kind] = set; });
+        /* The sample commentary belongs to the sample data. Once a real export
+           lands, the note is rewritten from the numbers unless the user has
+           already written this month's note by hand. */
+        if (wasPreset) {
+          client.autoComments = client.autoComments || {};
+          if (client.autoComments[client.month] !== false) {
+            client.comments = {};
+            client.autoComments[client.month] = true;
+          }
+        }
+        client.source = { kind: "csv", sets: sets, prev: prev };
+        var clicks = 0;
+        var rows = 0;
+        parsed.forEach(function (set) { clicks += set.totals.clicks; rows += set.rows; });
+        var names = parsed.map(function (set) { return set.name; }).join(" + ");
+        toast("Parsed " + (parsed.length > 1 ? parsed.length + " files" : names) + " \u00b7 " + C.fmtInt(rows) +
+          " rows \u00b7 " + C.fmtInt(clicks) + " clicks. Stored as " + C.monthLabel(client.month) + ".");
       }
+
       lastImportError = null;
+      ensureAutoComment(client);
       touch(client);
       saveNow();
       renderAll();
-      announce("Imported " + parsed.name + ".");
+      if (errors.length) {
+        updateStatus(C.esc(errors[0]), true);
+        toast(errors[0]);
+      }
+      announce("Imported " + parsed.map(function (set) { return set.name; }).join(" and ") + ".");
     }).catch(function (err) {
       lastImportError = err.message;
       var box = byId("dropzone");
@@ -711,11 +826,54 @@
       scheduleSave();
     });
 
+    byId("agencyContact").addEventListener("input", function (event) {
+      var client = Store.activeClient(ws);
+      if (!client) return;
+      client.contact = event.target.value;
+      touch(client);
+      renderReport();
+      scheduleSave();
+    });
+
+    byId("agencySite").addEventListener("input", function (event) {
+      var client = Store.activeClient(ws);
+      if (!client) return;
+      client.site = event.target.value;
+      touch(client);
+      renderReport();
+      scheduleSave();
+    });
+
+    byId("reportLang").addEventListener("change", function (event) {
+      var client = Store.activeClient(ws);
+      if (!client) return;
+      var next = C.languages.indexOf(event.target.value) >= 0 ? event.target.value : "en";
+      client.lang = next;
+      /* A summary the app wrote follows the report language; one the user typed
+         stays exactly as typed. */
+      Object.keys(client.autoComments || {}).forEach(function (month) {
+        if (client.autoComments[month]) delete client.comments[month];
+      });
+      ensureAutoComment(client);
+      byId("comment").value = client.comments[client.month] || "";
+      updateCounter();
+      touch(client);
+      saveNow();
+      renderAll();
+      toast("Report labels and the auto summary switched to " + C.languageLabel(next) + ". The app stays in English.");
+    });
+
+    byId("commentAuto").addEventListener("click", regenerateComment);
+
     byId("comment").addEventListener("input", function (event) {
       var client = Store.activeClient(ws);
       if (!client) return;
       if (event.target.value.trim()) client.comments[client.month] = event.target.value;
       else delete client.comments[client.month];
+      client.autoComments = client.autoComments || {};
+      client.autoComments[client.month] = false;
+      byId("commentAuto").setAttribute("aria-pressed", "false");
+      byId("commentAutoLabel").textContent = "Your own words";
       updateCounter();
       renderReport();
       scheduleSave();
@@ -801,8 +959,8 @@
     var dropzone = byId("dropzone");
     var fileInput = byId("csvInput");
     fileInput.addEventListener("change", function (event) {
-      var file = event.target.files && event.target.files[0];
-      if (file) importCsv(file, false);
+      var files = event.target.files;
+      if (files && files.length) importFiles(files, false);
       event.target.value = "";
     });
     ["dragenter", "dragover"].forEach(function (type) {
@@ -812,21 +970,21 @@
       dropzone.addEventListener(type, function (event) { event.preventDefault(); dropzone.classList.remove("is-over"); });
     });
     dropzone.addEventListener("drop", function (event) {
-      var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
-      if (file) importCsv(file, false);
+      var files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files.length) importFiles(files, false);
     });
     dropzone.addEventListener("click", function () { fileInput.click(); });
 
     byId("prevCsvInput").addEventListener("change", function (event) {
-      var file = event.target.files && event.target.files[0];
-      if (file) importCsv(file, true);
+      var files = event.target.files;
+      if (files && files.length) importFiles(files, true);
       event.target.value = "";
     });
 
     byId("clearPrev").addEventListener("click", function () {
       var client = Store.activeClient(ws);
       if (!client || client.source.kind !== "csv") return;
-      client.source.previous = null;
+      client.source.prev = { queries: null, pages: null };
       touch(client);
       saveNow();
       renderAll();
@@ -845,6 +1003,7 @@
         danger: false
       }, function () {
         client.source = { kind: "preset", presetId: "plumbing" };
+        client.autoComments = {};
         touch(client);
         saveNow();
         renderAll();
@@ -883,6 +1042,7 @@
 
     byId("exportPdfTop").addEventListener("click", exportPdf);
     byId("mobileExport").addEventListener("click", exportPdf);
+    byId("exportHtmlTop").addEventListener("click", exportInteractive);
 
     byId("backupBtn").addEventListener("click", backupWorkspace);
     byId("backupBtn2").addEventListener("click", backupWorkspace);
@@ -973,6 +1133,19 @@
     var client = Store.activeClient(ws);
     if (!client) { toast("Add a client first."); return; }
     window.print();
+  }
+
+  /* The interactive export is one finished HTML file: no server, no login, no
+     request when the client opens it. */
+  function exportInteractive() {
+    var client = Store.activeClient(ws);
+    if (!client) { toast("Add a client first."); return; }
+    ensureAutoComment(client);
+    var html = C.interactiveHtml(client, { badge: Lic.status(ws).badge, lang: client.lang });
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    downloadBlob(blob, "reportly-" + C.slug(client.name) + "-" + client.month + ".html");
+    toast("Interactive report downloaded \u00b7 one file, opens offline in any browser.");
+    announce("Interactive HTML report downloaded.");
   }
 
   function fileToLogo(file) {

@@ -25,8 +25,12 @@ window.ReportlyStore = (function () {
       agency: p.agency,
       color: p.color,
       logo: "",
+      contact: "",
+      site: "",
+      lang: "en",
       month: "2026-10",
       comments: Object.assign({}, p.comments),
+      autoComments: {},
       source: { kind: "preset", presetId: p.id }
     };
     return Object.assign(client, overrides || {});
@@ -38,6 +42,7 @@ window.ReportlyStore = (function () {
       agency: "Your Agency",
       color: "#1746b0",
       comments: {},
+      autoComments: {},
       month: "2026-10"
     }, overrides || {}));
   }
@@ -83,13 +88,40 @@ window.ReportlyStore = (function () {
     };
   }
 
+  /* CSV data is kept per export type: a Queries file and a Pages file can be
+     imported together and both appear in one report. Workspaces written before
+     that change stored `current` / `previous`; they are moved across here. */
+  function normalizeSets(raw) {
+    var sets = { queries: null, pages: null };
+    if (isPlainObject(raw.sets)) {
+      sets.queries = normalizeCsv(raw.sets.queries);
+      sets.pages = normalizeCsv(raw.sets.pages);
+    } else if (raw.current) {
+      var current = normalizeCsv(raw.current);
+      if (current) sets[current.kind] = current;
+    }
+    return sets;
+  }
+
+  function normalizePrev(raw) {
+    var prev = { queries: null, pages: null };
+    if (isPlainObject(raw.prev)) {
+      prev.queries = normalizeCsv(raw.prev.queries);
+      prev.pages = normalizeCsv(raw.prev.pages);
+    } else if (raw.previous) {
+      var previous = normalizeCsv(raw.previous);
+      if (previous) prev[previous.kind] = previous;
+    }
+    return prev;
+  }
+
   function normalizeClient(raw) {
     if (!isPlainObject(raw)) return null;
     var source;
     if (raw.source && raw.source.kind === "csv") {
-      var current = normalizeCsv(raw.source.current);
-      if (!current) return null;
-      source = { kind: "csv", current: current, previous: normalizeCsv(raw.source.previous) };
+      var sets = normalizeSets(raw.source);
+      if (!sets.queries && !sets.pages) return null;
+      source = { kind: "csv", sets: sets, prev: normalizePrev(raw.source) };
     } else {
       var presetId = raw.source && raw.source.presetId;
       source = { kind: "preset", presetId: C.preset(presetId) ? presetId : "plumbing" };
@@ -102,16 +134,26 @@ window.ReportlyStore = (function () {
         }
       });
     }
+    var autoComments = {};
+    if (isPlainObject(raw.autoComments)) {
+      Object.keys(raw.autoComments).forEach(function (key) {
+        if (/^\d{4}-\d{2}$/.test(key) && raw.autoComments[key]) autoComments[key] = true;
+      });
+    }
     return {
       id: typeof raw.id === "string" && raw.id ? raw.id : newId(),
       createdAt: raw.createdAt || nowIso(),
       updatedAt: raw.updatedAt || nowIso(),
       name: String(raw.name == null ? "" : raw.name).slice(0, 48),
       agency: String(raw.agency == null ? "" : raw.agency).slice(0, 36),
+      contact: String(raw.contact == null ? "" : raw.contact).slice(0, 60),
+      site: String(raw.site == null ? "" : raw.site).slice(0, 60),
+      lang: C.languages.indexOf(raw.lang) >= 0 ? raw.lang : "en",
       color: C.normalizeHex(raw.color) || "#1746b0",
       logo: typeof raw.logo === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(raw.logo) ? raw.logo : "",
       month: C.months.indexOf(raw.month) >= 0 ? raw.month : "2026-10",
       comments: comments,
+      autoComments: autoComments,
       source: source
     };
   }

@@ -35,6 +35,10 @@
     <button class="btn btn--ghost btn--sm appbar__wide" type="button" id="backupBtn">Back up</button>
     <button class="btn btn--ghost btn--sm appbar__wide" type="button" id="restoreBtn">Restore</button>
     <button class="btn btn--ghost btn--sm" type="button" id="licenseBtn">Upgrade</button>
+    <button class="btn btn--ghost btn--sm btn--export-html" type="button" id="exportHtmlTop" title="Download a single HTML report your client opens in any browser">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.6 4.4L2.4 8l3.2 3.6M10.4 4.4L13.6 8l-3.2 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Export HTML
+    </button>
     <button class="btn btn--primary btn--sm" type="button" id="exportPdfTop">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0l-3-3m3 3l3-3M2.8 12.4h10.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Export PDF
@@ -87,6 +91,17 @@
         <input type="text" id="clientName" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Client name">
         <label class="field-label" for="agencyName" style="margin-top:14px">Agency name</label>
         <input type="text" id="agencyName" maxlength="36" autocomplete="off" spellcheck="false" placeholder="Your agency">
+        <div class="field-row">
+          <div>
+            <label class="field-label" for="agencyContact" style="margin-top:14px">Contact for the footer</label>
+            <input type="text" id="agencyContact" maxlength="60" autocomplete="off" spellcheck="false" placeholder="hello@youragency.com">
+          </div>
+          <div>
+            <label class="field-label" for="agencySite" style="margin-top:14px">Website</label>
+            <input type="text" id="agencySite" maxlength="60" autocomplete="off" spellcheck="false" placeholder="youragency.com">
+          </div>
+        </div>
+        <p class="hint">Printed after your agency name: <b>Prepared by Fieldwork Digital &middot; hello@fieldwork.com &middot; fieldwork.com</b>. Leave them empty for the name alone.</p>
         <label class="field-label" for="logoInput" style="margin-top:14px">Logo</label>
         <div class="logo-field">
           <span class="logo-preview" id="logoPreview" aria-hidden="true">FD</span>
@@ -114,6 +129,18 @@
       </section>
 
       <section class="field-group">
+        <h2>Report language</h2>
+        <label class="field-label" for="reportLang">PDF and HTML labels</label>
+        <select id="reportLang">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+        </select>
+        <p class="hint">Section titles, KPI labels and table headers switch language. The app stays in English, and your own commentary is never translated.</p>
+      </section>
+
+      <section class="field-group">
         <h2>Report month</h2>
         <label class="field-label" for="reportMonth">Month</label>
         <input type="month" id="reportMonth" value="2026-10" min="2025-01" max="2026-12">
@@ -122,19 +149,25 @@
 
       <section class="field-group">
         <h2>Monthly commentary</h2>
-        <label class="field-label" for="comment">What happened in <span id="commentMonth">October 2026</span></label>
-        <textarea id="comment" rows="5" maxlength="600" placeholder="Two or three sentences your client will actually read."></textarea>
+        <div class="comment-head">
+          <label class="field-label" for="comment">What happened in <span id="commentMonth">October 2026</span></label>
+          <button class="mini-btn mini-btn--quiet comment-auto" type="button" id="commentAuto" aria-pressed="true" title="Write the summary again from the current CSV">
+            <span id="commentAutoLabel">Auto-written from your data</span>
+          </button>
+        </div>
+        <textarea id="comment" rows="6" maxlength="600" placeholder="Two or three sentences your client will actually read."></textarea>
         <div class="counter"><span id="commentCount">0</span> / 600</div>
-        <p class="hint">Saved per month, so each report keeps its own note.</p>
+        <p class="hint">Written from the numbers as soon as a CSV is imported, then yours to edit. <b>Auto-written</b> rewrites it with the current data.</p> 
+        <p class="hint" style="margin-top:6px">Saved per month, so each report keeps its own note.</p>
       </section>
 
       <section class="field-group">
         <h2>Search Console data</h2>
-        <input type="file" id="csvInput" accept=".csv,text/csv,text/plain" hidden>
-        <button class="dropzone" type="button" id="dropzone" aria-label="Upload a Search Console CSV file">
+        <input type="file" id="csvInput" accept=".csv,text/csv,text/plain" multiple hidden>
+        <button class="dropzone" type="button" id="dropzone" aria-label="Upload Search Console CSV files">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v2.8A1.7 1.7 0 0 0 5.7 20h12.6a1.7 1.7 0 0 0 1.7-1.7v-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <strong>Drop a Search Console CSV</strong>
-          <span>Queries or Pages export - Clicks, Impressions, CTR, Position</span>
+          <strong>Drop your Search Console CSVs</strong>
+          <span>Queries and Pages together - read from the header, both land in one report</span>
         </button>
         <p class="data-status" id="dataStatus"><span class="pip" aria-hidden="true"></span><span id="dataStatusText">Sample data loaded</span></p>
         <details class="advanced">
@@ -166,10 +199,10 @@
   <section class="stage" id="studio" aria-label="Report preview">
     <div class="stage__bar">
       <span class="live"><i aria-hidden="true"></i>Live preview</span>
-      <span class="stage__meta">A4 &middot; one page &middot; updates as you type</span>
+      <span class="stage__meta">A4 &middot; one page &middot; PDF or interactive HTML</span>
     </div>
     <article class="report" id="report"></article>
-    <p class="stage__note">Export PDF opens your browser's print dialog. Choose "Save as PDF", A4, one page, margins default.</p>
+    <p class="stage__note">Export PDF opens your browser's print dialog &mdash; choose "Save as PDF", A4, one page. Export HTML downloads one finished file your client opens by double-click, offline.</p>
   </section>
 </main>
 

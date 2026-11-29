@@ -75,6 +75,21 @@
       "@type": "Question",
       "name": "What happens when the free trial ends?",
       "acceptedAnswer": { "@type": "Answer", "text": "The trial is 14 days with up to three clients. After that the app keeps one client free, and everything you saved stays in the browser. A license adds client slots and removes the badge." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Reportly suitable for NDA and privacy-sensitive client work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Search Console CSV is parsed in the browser tab and stored in local storage on the machine, with no upload endpoint and no server copy. The site loads no analytics, no third-party fonts and makes no request outside its own domain, so there is no vendor to add to a client's data-processing list." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the report be exported in Spanish, German or French?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The report language is a dropdown: English, Español, Deutsch or Français. Section titles, KPI labels, table headers, month names and the auto-written summary follow it in both the PDF and the interactive HTML export. Commentary written by hand is never translated." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the interactive HTML export?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A single finished HTML file downloaded with one click: logo, brand color, KPIs, chart, quick-win keywords and tables. A client opens it by double-click in any browser, offline, with no login and no app, and can print it to the same A4 page." }
     }
   ]
 }
@@ -111,6 +126,7 @@
       <a href="#inside">The report</a>
       <a href="#pricing">Pricing</a>
       <a href="#compare">Compare</a>
+      <a href="free-quick-wins.html">Free tool</a>
       <a href="#faq">FAQ</a>
       <a href="app/index.html">Open the app</a>
     </nav>
@@ -133,6 +149,7 @@
       <p class="eyebrow eyebrow--light"><span class="dot"></span>White-label reports for SEO freelancers</p>
       <h1>Monthly client reports, <span class="mark">out the door</span> on the 1st.</h1>
       <p class="hero__lede">Reportly lays each client's Search Console numbers into a branded, one-page PDF. <strong>$29 a month for ten clients</strong> &mdash; AgencyAnalytics charges $200 for the same ten.</p>
+      <p class="hero__lede hero__lede--privacy">Stop fighting broken Looker Studio PDFs or pasting client CSVs into ChatGPT. Everything runs in the tab: <strong>100% in-browser, zero server upload</strong>, which is what makes an NDA review easy.</p>
       <div class="hero__cta">
         <a class="btn btn--primary btn--lg" href="app/index.html">
           Open the report builder
@@ -144,6 +161,20 @@
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Free 14-day trial &middot; No signup &middot; Runs in your browser
       </p>
+      <ul class="hero__badges" aria-label="Where your data goes">
+        <li>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          100% in-browser
+        </li>
+        <li>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.4" y="2.6" width="11.2" height="4.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="2.4" y="9" width="11.2" height="4.6" rx="1.2" stroke="currentColor" stroke-width="1.4"/><path d="M4.8 4.9h.01M4.8 11.3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Zero server upload
+        </li>
+        <li>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Built for NDA &amp; privacy reviews
+        </li>
+      </ul>
       <ul class="hero__facts">
         <li><strong>10 min</strong><span>to the first client report</span></li>
         <li><strong>1.5&ndash;4 hrs</strong><span>a report takes, per vendor estimates</span></li>
@@ -222,6 +253,46 @@
     </a>
   </div>
 </div>
+
+<!-- ============ ZERO UPLOAD ============ -->
+<section class="section section--white" id="privacy-workflow">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>NDA &amp; privacy-sensitive workflows</p>
+        <h2>Client data that never leaves the tab.</h2>
+      </div>
+      <p>A Search Console export is a list of what a client's customers type into Google. Before you sign an NDA, or answer a security questionnaire, it helps to know exactly where that file goes. With Reportly: nowhere.</p>
+    </div>
+    <div class="noup">
+      <article class="noup__card noup__card--us">
+        <p class="noup__tag">Reportly</p>
+        <h3>Read in the tab, saved in the tab</h3>
+        <p>The CSV is parsed by JavaScript on your own machine and stored in this browser's local storage. There is no account, no upload endpoint and no server copy to breach, subpoena or lose.</p>
+        <p class="noup__foot">Nothing to disclose to a client's legal team beyond the CSV you already hold.</p>
+      </article>
+      <article class="noup__card">
+        <p class="noup__tag">Looker Studio</p>
+        <h3>Free, and the PDF is the hard part</h3>
+        <p>A dashboard is not a one-page report. Getting a clean A4 out of Looker Studio means printing, cropping and re-laying the page out every month &mdash; and the report lives inside Google's ecosystem.</p>
+        <p class="noup__foot">Great for a live dashboard. Not a monthly deliverable.</p>
+      </article>
+      <article class="noup__card">
+        <p class="noup__tag">A chat window</p>
+        <h3>Pasted into a conversation</h3>
+        <p>Dropping a client's export into ChatGPT gets you a paragraph, and sends the client's search data to a third party that logs it. No client asked for that in the contract.</p>
+        <p class="noup__foot">The summary is the only thing you needed &mdash; Reportly writes it locally.</p>
+      </article>
+      <article class="noup__card">
+        <p class="noup__tag">Dashboard tools</p>
+        <h3>Connected accounts, vendor servers</h3>
+        <p>AgencyAnalytics, DashThis and Swydo pull data into their own infrastructure through connected accounts. That is a reasonable trade for a live dashboard &mdash; less so for a PDF.</p>
+        <p class="noup__foot">Their security pages explain what they store. Reportly stores nothing.</p>
+      </article>
+    </div>
+    <p class="noup__note">Reportly sends no analytics, no fonts and no requests of any kind to a third party: every file the page needs is served from the same site. Check it in your browser's network tab, or read the <a href="privacy.html">privacy policy</a>.</p>
+  </div>
+</section>
 
 <!-- ============ PAIN ============ -->
 <section class="section section--paper">
@@ -321,8 +392,8 @@
       <article class="step">
         <div class="step__top"><span class="step__num">3</span><span class="step__tag">Every month</span></div>
         <h3>Export and send</h3>
-        <p>The numbers, the six-month trend and your two paragraphs land on one A4 page. Save it as a PDF and email it, or print it for the meeting.</p>
-        <div class="step__mini"><span class="step__dot"></span><span>One page &middot; <b>A4</b> &middot; your logo on top</span></div>
+        <p>The numbers, the trend, the summary and the quick wins land on one A4 page. Save it as a PDF, or export the interactive HTML file and send that instead.</p>
+        <div class="step__mini"><span class="step__dot"></span><span>One page &middot; <b>A4</b> &middot; PDF or HTML</span></div>
       </article>
     </div>
   </div>
@@ -354,7 +425,15 @@
         </li>
         <li class="inside__item">
           <span class="inside__ico"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 1.8l1.9 4 4.4.6-3.2 3.1.8 4.4L9 11.8l-3.9 2.1.8-4.4L2.7 6.4l4.4-.6L9 1.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-          <div><h3>White-label, genuinely</h3><p>Your logo, your color, your footer, your file name. Paid plans carry no Reportly badge.</p></div>
+          <div><h3>White-label, genuinely</h3><p>Your logo, your color, your footer and your signature line. Paid plans carry no Reportly badge.</p></div>
+        </li>
+        <li class="inside__item">
+          <span class="inside__ico"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2.4 13.4l3.6-3.4 2.6 1.9 3.2-3.4M2.4 4.6h4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.6" cy="5" r="2.2" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <div><h3>Quick wins, not just numbers</h3><p>The keywords sitting between positions 4 and 15 with the most impressions, printed as a five-item box your client can act on.</p></div>
+        </li>
+        <li class="inside__item">
+          <span class="inside__ico"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M6.6 5L3.4 9l3.2 4M11.4 5l3.2 4-3.2 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>PDF or one interactive file</h3><p>Print the A4 sheet, or send a single HTML file the client opens offline &mdash; same layout, no login, on the phone in their hand.</p></div>
         </li>
       </ul>
       <div style="margin-top:30px"><a class="btn btn--primary" href="app/index.html">Build one now
@@ -366,6 +445,25 @@
       </div>
       <p class="inside__caption">The actual output, rendered from the sample plumbing data in the app.</p>
     </div>
+  </div>
+</section>
+
+<!-- ============ DEMO RECORDING ============ -->
+<section class="section section--paper" id="watch">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>Recording, not a mockup</p>
+        <h2>One CSV in, one A4 page out.</h2>
+      </div>
+      <p>Captured from the app itself: the export is dropped in, the summary and the quick-win keywords write themselves, and the page is ready to export as a PDF or a single interactive HTML file.</p>
+    </div>
+    <figure class="demo-fig">
+      <div class="demo-fig__frame">
+        <img src="assets/img/reportly-demo.gif" width="1000" height="640" alt="A recording of the Reportly app: a Search Console CSV is dropped into the panel, the monthly summary and quick-win keyword list fill in, and the one-page report updates with new KPIs, a trend chart and query and page tables." loading="lazy" decoding="async">
+      </div>
+      <figcaption>The sample plumbing client, recorded at 1440px. Every number on screen comes from the CSV that was dropped in.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -578,7 +676,7 @@
       <h2>Three pages for the decision in front of you.</h2>
       <p>If you are weighing a reporting tool this month, start with the comparison that matches the stack you already have.</p>
     </div>
-    <div class="pain__grid">
+    <div class="pain__grid pain__grid--four">
       <a class="pain__card guide-card" href="agencyanalytics-alternative.html">
         <p class="guide-card__kicker">Alternative</p>
         <h3>AgencyAnalytics, at ten clients</h3>
@@ -598,6 +696,13 @@
         <h3>Search Console CSV to a client PDF</h3>
         <p>The whole path, including the 1,000-row cap, the 16-month window, and the two paragraphs worth writing above the numbers.</p>
         <span class="guide-card__go">Read the guide
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="pain__card guide-card guide-card--free" href="free-quick-wins.html">
+        <p class="guide-card__kicker">Free tool</p>
+        <h3>Quick-win keyword finder</h3>
+        <p>Drop a Search Console CSV and get the ten queries sitting between positions 4 and 15 with the most impressions. No account, no upload, no card.</p>
+        <span class="guide-card__go">Open the free tool
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
     </div>
@@ -645,8 +750,16 @@
         <p>One payment of $69 for lifetime access with ten client slots, open to the first 30 buyers. It is not a subscription, so there is no renewal and nothing to cancel: Polar charges the card once and emails a license key to paste into the app. When the 30 spots are taken the offer closes and the monthly plans stay as they are.</p>
       </details>
       <details>
-        <summary>Do the reports work in languages other than English?</summary>
-        <p>The report labels are English only today. Your commentary, client name and agency name can be in any language, and they are printed exactly as you type them.</p>
+        <summary>Can I send the report in Spanish, German or French?</summary>
+        <p>Yes. The report language is a dropdown in the app: English, Español, Deutsch or Français. Section titles, KPI labels, table headers, month names and the auto-written summary follow it, in the PDF and in the interactive HTML. The app itself stays in English, and any commentary you wrote by hand stays exactly as you typed it.</p>
+      </details>
+      <details>
+        <summary>What is the interactive HTML export?</summary>
+        <p>One more button next to Export PDF. It downloads a single finished HTML file &mdash; your logo, brand color, KPIs, chart, quick wins and tables &mdash; that a client opens by double-click, on any device, with no login, no app and no internet connection. It prints to the same A4 page if they want paper.</p>
+      </details>
+      <details>
+        <summary>Which data do the quick-win keywords use?</summary>
+        <p>The keywords in a Search Console export that sit between average positions 4 and 15 and already earn impressions. They are ranked by impressions, because a term at #5 with 9,000 impressions is a different opportunity from one at #14 with 60. Nothing is estimated: the list is read from your file, and it prints in the PDF and in the interactive HTML.</p>
       </details>
       <details>
         <summary>Is there a plan for more than 30 clients?</summary>
@@ -700,6 +813,7 @@
         <h4>Product</h4>
         <ul>
           <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="free-quick-wins.html">Free quick-win finder</a></li>
           <li><a href="index.html#how">How it works</a></li>
           <li><a href="index.html#pricing">Pricing</a></li>
           <li><a href="index.html#compare">Compare</a></li>

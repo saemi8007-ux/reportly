@@ -422,6 +422,62 @@ details.advanced input[type="file"] { font-size: 11.5px; width: 100%; }
 .rep__sign { margin-top: 9px; font-size: 11px; color: var(--muted); font-weight: 600; }
 .rep__note.is-empty p { color: var(--muted); font-style: italic; }
 
+/* ---------- Quick wins ---------- */
+.rep__quick {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px 11px;
+}
+.rep__quick-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.rep__quick h3 {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.rep__quick-head p { font-size: 9.5px; color: var(--muted); margin: 0; }
+.rep__quick-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 20px;
+  counter-reset: qw;
+}
+.rep__quick-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--line);
+  counter-increment: qw;
+}
+.rep__quick-list li::before {
+  content: counter(qw);
+  flex: none;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.rep__quick-q {
+  flex: 1;
+  min-width: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rep__quick-m { flex: none; font-size: 9.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rep__quick-none { margin: 7px 0 0; font-size: 10.5px; color: var(--muted); }
+
 .rep__table { margin-top: 20px; }
 .rep__table h3 {
   font-family: var(--font-display);
@@ -635,6 +691,15 @@ details.advanced input[type="file"] { font-size: 11.5px; width: 100%; }
   .rep__kpi span.label { font-size: 8px; }
   .rep__delta { margin-top: 4px; font-size: 9px; }
   .rep__note { margin-top: 8px; padding: 9px 12px; }
+  .rep__quick { margin-top: 8px; padding: 8px 11px 7px; break-inside: avoid; }
+  .rep__quick h3 { font-size: 8px; }
+  .rep__quick-head p { font-size: 8px; }
+  .rep__quick-list { margin-top: 5px; gap: 2px 18px; }
+  .rep__quick-list li { padding: 2px 0; }
+  .rep__quick-q { font-size: 9px; }
+  .rep__quick-m { font-size: 8px; }
+  .rep__quick-list li::before { font-size: 7.5px; padding: 0 3px; }
+  .rep__quick-none { font-size: 9px; }
   .rep__note p { margin-top: 5px; font-size: 10px; line-height: 1.5; }
   .rep__note h3 { font-size: 9px; }
   .rep__sign { margin-top: 5px; font-size: 9px; }

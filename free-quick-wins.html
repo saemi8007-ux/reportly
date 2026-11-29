@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Search Console quick-win keyword finder - Reportly</title>
+<meta name="description" content="Drop a Google Search Console CSV and get the ten queries sitting between positions 4 and 15 with the most impressions - the keywords already close to page one. Free, no account, nothing uploaded.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/free-quick-wins.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="Free quick-win keyword finder for Search Console exports">
+<meta property="og:description" content="The queries between positions 4 and 15 with the most impressions, from your own CSV, in the browser. No account, no upload, no card.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/free-quick-wins.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free quick-win keyword finder for Search Console exports">
+<meta name="twitter:description" content="Positions 4 to 15, sorted by impressions, read from your own CSV in the browser. Free, no signup.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<link rel="stylesheet" href="assets/css/free.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Quick-win keyword finder",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://saemi8007-ux.github.io/reportly/free-quick-wins.html",
+  "description": "Drop a Google Search Console CSV export and see the queries between average positions 4 and 15 with the most impressions. Runs in the browser, no account and no upload.",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Reportly", "url": "https://saemi8007-ux.github.io/reportly/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as a quick-win keyword?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A query whose average position in Search Console sits between 4 and 15 and that already earned impressions. Those are the terms where a small ranking gain moves a real number of visitors, rather than a term at position 60 that needs a new page." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why sort by impressions instead of position?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because position alone hides the size of the prize. A query at position 5 with 9,000 impressions and one at position 13 with 60 are both 'close to page one', but only the first is worth this month's work. The list ranks by impressions and shows every position next to it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data uploaded anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The CSV is read by JavaScript in this tab and never sent to a server. There is no account, no cookie banner and no request to a third party; closing the tab clears the file from memory." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which export do I need from Search Console?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Performance, Export, CSV with the Queries tab selected. The columns Clicks, Impressions, CTR and Position are enough. A Pages export also works, and the tool says which one it read." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from the paid app?",
+      "acceptedAnswer": { "@type": "Answer", "text": "This page is the quick-win list on its own, free and forever. Reportly turns one or two CSVs into a branded one-page A4 report or a single interactive HTML file: four KPIs with month-over-month deltas, a trend chart, the quick wins, top queries and pages, and an auto-written summary you can edit." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "Free quick-win keyword finder", "item": "https://saemi8007-ux.github.io/reportly/free-quick-wins.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="free-quick-wins.html" aria-current="page">Free tool</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li aria-current="page">Free quick-win keyword finder</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Free tool &middot; no signup &middot; nothing uploaded</p>
+      <h1>Find the keywords one push from page one.</h1>
+      <p class="hero__lede">Drop a Search Console export and see the queries sitting between <strong>positions 4 and 15</strong> &mdash; the ones already earning impressions. Ranked by impressions, top ten, in this tab. No account, no card, and the file never leaves your browser.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="#tool">
+          Try it with a CSV
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="assets/csv/sample-queries.csv" download>Download a sample CSV</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Runs on this page &middot; No cookies &middot; No analytics
+      </p>
+      <ul class="hero__facts">
+        <li><strong>4&ndash;15</strong><span>the positions this list looks at</span></li>
+        <li><strong>Top 10</strong><span>by impressions in the export</span></li>
+        <li><strong>0 bytes</strong><span>uploaded to a server</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" id="tool">
+  <div class="wrap">
+    <div class="tool">
+      <div class="tool__head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>Quick-win finder</p>
+          <h2>Drop your Search Console CSV</h2>
+        </div>
+        <p class="tool__hint">Search Console &rarr; Performance &rarr; Export &rarr; CSV, with the Queries tab open.</p>
+      </div>
+
+      <input type="file" id="fwInput" accept=".csv,text/csv,text/plain" multiple hidden>
+      <button class="dropzone" type="button" id="fwDrop" aria-label="Upload a Search Console CSV file">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v2.8A1.7 1.7 0 0 0 5.7 20h12.6a1.7 1.7 0 0 0 1.7-1.7v-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong>Drop a CSV here, or choose a file</strong>
+        <span>Queries or Pages export &middot; Clicks, Impressions, CTR, Position</span>
+      </button>
+
+      <p class="tool__status" id="fwStatus" role="status" aria-live="polite"><span class="pip" aria-hidden="true"></span><span id="fwStatusText">Waiting for a file. Nothing has been sent anywhere.</span></p>
+
+      <div class="tool__sample">
+        <button class="link-btn" type="button" id="fwSample">Load the sample export</button>
+        <span class="tool__sep" aria-hidden="true">&middot;</span>
+        <button class="link-btn" type="button" id="fwReset" hidden>Clear</button>
+        <span class="tool__privacy">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Read in this tab only
+        </span>
+      </div>
+
+      <div class="wins" id="fwResults" hidden>
+        <div class="wins__head">
+          <div>
+            <p class="wins__kicker">Quick wins</p>
+            <h3>Within reach of page one</h3>
+          </div>
+          <p class="wins__meta" id="fwMeta"></p>
+        </div>
+        <p class="wins__lede" id="fwLede"></p>
+        <div class="wins__tablewrap">
+          <table class="wins__table">
+            <caption class="sr-only">Quick-win keywords, ranked by impressions</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="wins__rank">#</th>
+                <th scope="col">Keyword</th>
+                <th scope="col">Position</th>
+                <th scope="col">Impressions</th>
+                <th scope="col">Clicks</th>
+                <th scope="col">CTR</th>
+              </tr>
+            </thead>
+            <tbody id="fwRows"></tbody>
+          </table>
+        </div>
+        <p class="wins__empty" id="fwEmpty" hidden></p>
+      </div>
+
+      <div class="tool__cta" id="fwCta">
+        <div>
+          <h3>Want this + full KPIs in a branded A4 PDF for your clients?</h3>
+          <p>Reportly adds the four KPIs with month-over-month deltas, a trend chart, top queries and pages, an auto-written summary and your own logo and footer &mdash; as a PDF or one interactive HTML file. $29 a month for ten clients, or a free 14-day trial with no signup.</p>
+        </div>
+        <a class="btn btn--primary btn--lg" href="app/index.html">Try Reportly
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="prose">
+      <p class="eyebrow"><span class="dot"></span>How the list is built</p>
+      <h2>Three rules, no guesswork.</h2>
+      <p>Every number in the table comes from the file you drop. There is no model, no estimate and no "potential traffic" figure that somebody made up &mdash; the same rule the paid app uses for the quick-win box at the top of each report.</p>
+      <ol>
+        <li><strong>Positions 4 to 15.</strong> Below the first three results the click curve is still steep, so a page that moves from 9 to 4 gains real visitors. A term at position 60 needs a new page, not a push.</li>
+        <li><strong>Impressions decide the order.</strong> A keyword at position 5 with 9,000 impressions and one at position 13 with 60 are both "close to page one". Only the first is worth this month.</li>
+        <li><strong>Your own export decides everything else.</strong> Clicks, CTR and average position are printed exactly as Search Console reported them, including the 1,000-row cap on the export itself.</li>
+      </ol>
+      <p>If the list is empty, the export has no query between positions 4 and 15 with impressions &mdash; common for a brand-new property. Once impressions start arriving, they show up here.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="free-quick-wins.html">Free quick-win finder</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and competitor details checked November 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/presets.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+<script src="assets/js/free-wins.js" defer></script>
+</body>
+</html>
