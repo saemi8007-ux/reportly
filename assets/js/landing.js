@@ -39,27 +39,39 @@
   function checkoutUrl(plan, period) {
     var plans = CFG.polar && CFG.polar.plans;
     if (!plans || !plans[plan] || !plans[plan].checkout) return "";
-    var url = period === "annual" ? plans[plan].checkout.annual : plans[plan].checkout.monthly;
+    var c = plans[plan].checkout;
+    var url = period === "once" ? c.once : period === "annual" ? c.annual : c.monthly;
     return typeof url === "string" ? url.trim() : "";
   }
 
+  /* data-checkout="freelancer-monthly" follows the monthly/annual toggle;
+     data-checkout="founding-once" always uses the one-time link. */
   function wireCheckout(period) {
     Array.prototype.forEach.call(document.querySelectorAll("[data-checkout]"), function (el) {
       var key = el.getAttribute("data-checkout") || "";
-      var plan = key.split("-")[0];
-      var url = checkoutUrl(plan, period);
+      var parts = key.split("-");
+      var plan = parts[0];
+      var usePeriod = parts[1] === "once" ? "once" : period;
+      var url = checkoutUrl(plan, usePeriod);
       if (url) {
         el.setAttribute("href", url);
         el.setAttribute("target", "_blank");
         el.setAttribute("rel", "noopener");
-        el.textContent = "Subscribe";
+        setLabel(el, el.getAttribute("data-checkout-label") || "Subscribe");
       } else {
         el.setAttribute("href", "app/index.html?plan=" + plan);
         el.removeAttribute("target");
         el.removeAttribute("rel");
-        el.textContent = el.getAttribute("data-cta") || "Start free trial";
+        setLabel(el, el.getAttribute("data-cta") || "Start free trial");
       }
     });
+  }
+
+  /* Links that carry an icon keep it: only [data-checkout-text] changes. */
+  function setLabel(el, text) {
+    var label = el.querySelector("[data-checkout-text]");
+    if (label) label.textContent = text;
+    else el.textContent = text;
   }
 
   /* ---- Monthly / annual pricing ---- */

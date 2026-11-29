@@ -1,5 +1,57 @@
 /* Reportly landing page */
 
+/* ============ Founding member bar ============ */
+.founderbar {
+  background: linear-gradient(90deg, #16233b, #0b1220 62%, #16233b);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+}
+.founderbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  min-height: 42px;
+  padding: 8px 0;
+  text-align: center;
+}
+.founderbar__text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.founderbar__text strong { color: #fff; font-weight: 600; }
+.founderbar__meta { color: rgba(255, 255, 255, 0.7); }
+.founderbar__tag {
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.founderbar__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--lime);
+  border-bottom: 1px solid rgba(217, 242, 107, 0.42);
+  padding-bottom: 1px;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.founderbar__cta:hover { color: #fff; border-bottom-color: #fff; }
+
 /* ============ Navigation ============ */
 .nav {
   position: sticky;
@@ -639,6 +691,65 @@
 .tier .btn { margin-top: auto; }
 .pricing__foot { margin-top: 26px; font-size: 12.5px; color: var(--muted); line-height: 1.6; max-width: 760px; }
 
+/* ---------- Founding Lifetime offer ---------- */
+.founding {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 34px;
+  align-items: center;
+  padding: 34px 36px;
+  margin-bottom: 28px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, #0b1220, #14213a 58%, #1b3159);
+  color: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+.founding::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(520px 260px at 6% 0%, rgba(31, 91, 224, 0.42), transparent 70%),
+    radial-gradient(320px 220px at 96% 100%, rgba(217, 242, 107, 0.14), transparent 70%);
+  pointer-events: none;
+}
+.founding > * { position: relative; }
+.founding__tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lime);
+  background: rgba(217, 242, 107, 0.12);
+  border: 1px solid rgba(217, 242, 107, 0.38);
+  padding: 5px 10px;
+  border-radius: 99px;
+}
+.founding__title { color: #fff; font-size: clamp(24px, 2.7vw, 32px); margin-top: 16px; letter-spacing: -0.03em; }
+.founding__lede { margin-top: 14px; font-size: 14.5px; line-height: 1.62; color: rgba(255, 255, 255, 0.72); max-width: 540px; }
+.founding__fine { margin-top: 14px; font-size: 12.5px; color: rgba(255, 255, 255, 0.46); max-width: 520px; }
+.founding__side {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.founding__price { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.founding__price b { font-family: var(--font-display); font-size: 44px; line-height: 1; letter-spacing: -0.045em; color: #fff; }
+.founding__price span { font-size: 12.5px; color: rgba(255, 255, 255, 0.62); }
+.founding__list { display: grid; gap: 9px; font-size: 13.5px; color: rgba(255, 255, 255, 0.82); }
+.founding__list li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; align-items: start; }
+.founding__list svg { margin-top: 3px; color: var(--lime); flex: none; }
+.founding__side .btn { margin-top: 4px; }
+.founding__pays { font-size: 11.5px; color: rgba(255, 255, 255, 0.45); text-align: center; }
+.tier__once { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: -6px; }
+.tier__once a { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 2px; }
+
 /* ============ Compare ============ */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; }
 table.compare { width: 100%; border-collapse: collapse; min-width: 660px; font-size: 14px; }
@@ -743,6 +854,19 @@ table.compare .dim { color: var(--muted); font-size: 13px; }
 .form-status[data-state="error"] { display: block; background: rgba(224, 72, 61, 0.12); border: 1px solid rgba(224, 72, 61, 0.4); color: #ffd9d5; }
 .early__alt { margin-top: 16px; font-size: 13.5px; color: rgba(255, 255, 255, 0.55); }
 .early__alt a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.early__founding {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(217, 242, 107, 0.1);
+  border: 1px solid rgba(217, 242, 107, 0.28);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.74);
+}
+.early__founding b { color: var(--lime); font-weight: 600; }
+.early__founding a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.early__founding a:hover { color: var(--lime); }
 
 /* ============ Responsive ============ */
 @media (max-width: 1080px) {
@@ -753,6 +877,8 @@ table.compare .dim { color: var(--muted); font-size: 13px; }
 }
 
 @media (max-width: 980px) {
+  .founding { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+  .founding__lede { max-width: none; }
   .nav__links {
     position: absolute;
     top: 68px;
@@ -810,6 +936,10 @@ table.compare .dim { color: var(--muted); font-size: 13px; }
 }
 
 @media (max-width: 700px) {
+  .founderbar__text { font-size: 12px; }
+  .founderbar__inner { gap: 6px 14px; padding: 9px 0; }
+  .founding { padding: 24px 20px; border-radius: 18px; }
+  .founding__price b { font-size: 38px; }
   .hero h1 { font-size: clamp(33px, 8.4vw, 44px); }
   .hero__lede { font-size: 16.5px; }
   .hero__facts { grid-template-columns: repeat(3, 1fr); gap: 12px; }

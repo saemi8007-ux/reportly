@@ -206,8 +206,32 @@ body.is-modal { overflow: hidden; }
 .plan-card .btn { margin-top: auto; }
 .plan-card .btn--block { padding: 9px 10px; font-size: 12.5px; }
 
-.license-box { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
-.license-box h3 { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+/* One-time Founding Lifetime offer inside the plan panel. */
+.founding-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #0b1220, #16233b 65%, #1c3157);
+  color: #fff;
+}
+.founding-offer[hidden] { display: none; }
+.founding-offer__tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.founding-offer__line { margin-top: 4px; font-size: 12.5px; color: rgba(255, 255, 255, 0.78); }
+.founding-offer__line b { font-size: 15px; color: #fff; }
+.founding-offer .btn { flex: none; }
+
+.license-box { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-soft); }.license-box h3 { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
 .license-box .hint { margin-top: 10px; }
 .license-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .license-row input {

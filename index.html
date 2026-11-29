@@ -36,7 +36,8 @@
   "offers": [
     { "@type": "Offer", "name": "Starter", "price": "19", "priceCurrency": "USD" },
     { "@type": "Offer", "name": "Freelancer", "price": "29", "priceCurrency": "USD" },
-    { "@type": "Offer", "name": "Studio", "price": "49", "priceCurrency": "USD" }
+    { "@type": "Offer", "name": "Studio", "price": "49", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Founding Lifetime", "price": "69", "priceCurrency": "USD" }
   ]
 }
 </script>
@@ -63,7 +64,12 @@
     {
       "@type": "Question",
       "name": "How does billing work?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Monthly or annual, in US dollars, through Polar as merchant of record, which handles sales tax and receipts. Cancel any time; access runs to the end of the paid period." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Monthly or annual, in US dollars, through Polar as merchant of record, which handles sales tax and receipts. Cancel any time; access runs to the end of the paid period. The Founding Lifetime plan is a single $69 payment instead of a subscription." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Founding Lifetime plan?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A one-time $69 payment for lifetime access with ten client slots, open to the first 30 buyers. There is no subscription and no renewal: Polar charges the card once and emails a license key for the app. When the 30 spots are taken the offer closes and the monthly plans remain." }
     },
     {
       "@type": "Question",
@@ -76,6 +82,19 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+
+<div class="founderbar" role="region" aria-label="Founding member offer">
+  <div class="wrap founderbar__inner">
+    <p class="founderbar__text">
+      <span class="founderbar__tag">Founding member</span>
+      <strong>$69 once for lifetime access</strong>
+      <span class="founderbar__meta">10 clients &middot; first 30 spots</span>
+    </p>
+    <a class="founderbar__cta" href="https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib" data-checkout="founding-once" data-checkout-label="Get lifetime access"><span data-checkout-text>Get lifetime access</span>
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
 
 <header class="nav">
   <div class="wrap nav__inner">
@@ -402,6 +421,26 @@
       </div>
     </div>
 
+    <article class="founding" id="founding">
+      <div class="founding__copy">
+        <p class="founding__tag">Founding member &middot; first 30 spots</p>
+        <h3 class="founding__title">One payment, and it stays yours.</h3>
+        <p class="founding__lede">Pay $69 once for lifetime access to Reportly and its ten client slots. Freelancer is $29 a month &mdash; $348 a year, every year &mdash; and AgencyAnalytics at ten clients is $2,400 a year. The founding price is one charge, with no renewal behind it.</p>
+        <p class="founding__fine">The founding price covers the first 30 buyers. After that this card closes and the $29 monthly plan stays the way to buy.</p>
+      </div>
+      <div class="founding__side">
+        <p class="founding__price"><b>$69</b><span>one-time &middot; lifetime</span></p>
+        <ul class="founding__list">
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>10 client slots, for as long as Reportly runs</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>White-label PDF, no badge</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Month-over-month CSV comparison</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Every update to version 1 included</li>
+        </ul>
+        <a class="btn btn--lime btn--block" href="app/index.html?plan=founding" data-checkout="founding-once" data-checkout-label="Get lifetime access for $69">Get lifetime access &mdash; $69</a>
+        <p class="founding__pays">One charge. Polar handles the card, the tax and the receipt.</p>
+      </div>
+    </article>
+
     <div class="tiers">
       <article class="tier">
         <p class="tier__name">Starter</p>
@@ -431,6 +470,7 @@
           <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Starter</li>
         </ul>
         <a class="btn btn--primary btn--block" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start free trial">Start free trial</a>
+        <p class="tier__once">Or one payment: <a href="#founding">$69 for lifetime access</a></p>
       </article>
 
       <article class="tier">
@@ -448,7 +488,7 @@
         <a class="btn btn--ghost btn--block" href="app/index.html?plan=studio" data-checkout="studio-monthly" data-cta="Start free trial">Start free trial</a>
       </article>
     </div>
-    <p class="pricing__foot">Prices in US dollars, excluding tax where applicable. Payment, receipts and sales tax are handled by Polar as merchant of record. Annual billing is two months free. Cancel any time; access runs to the end of the paid period. Need more than 30 clients? <a href="mailto:saemi8007@gmail.com" style="text-decoration:underline">Email us your roster size.</a></p>
+    <p class="pricing__foot">Prices in US dollars, excluding tax where applicable. Payment, receipts and sales tax are handled by Polar as merchant of record. Annual billing is two months free. Cancel any time; access runs to the end of the paid period. The Founding Lifetime plan is a single $69 payment for the same ten client slots, open to the first 30 buyers. Need more than 30 clients? <a href="mailto:saemi8007@gmail.com" style="text-decoration:underline">Email us your roster size.</a></p>
   </div>
 </section>
 
@@ -598,7 +638,11 @@
       </details>
       <details>
         <summary>How does billing work?</summary>
-        <p>Monthly or annual, in US dollars, through <a href="https://polar.sh" target="_blank" rel="noopener">Polar</a> as merchant of record, which handles sales tax, VAT and receipts. Cancel any time; access runs to the end of the period you paid for. Card details go to Polar, never to Reportly.</p>
+        <p>Monthly or annual, in US dollars, through <a href="https://polar.sh" target="_blank" rel="noopener">Polar</a> as merchant of record, which handles sales tax, VAT and receipts. Cancel any time; access runs to the end of the period you paid for. Card details go to Polar, never to Reportly. The Founding Lifetime plan is a single $69 payment instead of a subscription.</p>
+      </details>
+      <details>
+        <summary>What is the Founding Lifetime plan?</summary>
+        <p>One payment of $69 for lifetime access with ten client slots, open to the first 30 buyers. It is not a subscription, so there is no renewal and nothing to cancel: Polar charges the card once and emails a license key to paste into the app. When the 30 spots are taken the offer closes and the monthly plans stay as they are.</p>
       </details>
       <details>
         <summary>Do the reports work in languages other than English?</summary>

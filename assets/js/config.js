@@ -9,13 +9,22 @@
  *   customerPortalUrl   The customer portal link shown in "Manage subscription"
  *   plans.*.checkout.monthly / .annual
  *                       Checkout links for each plan and billing period
+ *   plans.founding.checkout.once
+ *                       Checkout link for the one-time Founding Lifetime offer
  *   plans.*.benefitId   License-key benefit ID for the plan, so a validated key
  *                       can be mapped back to a plan (Starter / Freelancer / Studio)
  *
- * Live now: organization, the customer portal, and the Freelancer ($29/mo,
- * 10 clients) monthly checkout with its license-key benefit. Starter, Studio
- * and the annual prices are still empty, so those buttons fall back to the free
- * trial.
+ * Live now: organization, the customer portal, the Freelancer ($29/mo,
+ * 10 clients) monthly checkout with its license-key benefit, and the
+ * Founding Lifetime product ($69 once, 10 clients, first 30 spots). Starter,
+ * Studio and the annual prices are still empty, so those buttons fall back to
+ * the free trial.
+ *
+ * The Founding Lifetime product in Polar carries the same license-key benefit
+ * as Freelancer (one "Reportly Pro" key, 10 clients), so a lifetime key unlocks
+ * 10 client slots and is listed under Freelancer in the app. Give the lifetime
+ * product its own license-key benefit in Polar and paste its ID into
+ * plans.founding.benefitId to label it "Founding Lifetime" instead.
  *
  * Until those are filled in, the site behaves as a free trial: every pricing
  * button opens the app, and the license panel explains that checkout is not
@@ -59,6 +68,16 @@ window.REPORTLY_CONFIG = {
         clients: 30,
         benefitId: "",
         checkout: { monthly: "", annual: "" }
+      },
+      /* One-time offer: same 10 client slots, paid once. */
+      founding: {
+        name: "Founding Lifetime",
+        clients: 10,
+        once: true,
+        benefitId: "",
+        checkout: {
+          once: "https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib"
+        }
       }
     }
   },
@@ -67,7 +86,11 @@ window.REPORTLY_CONFIG = {
   pricing: {
     starter: { monthly: 19, annual: 190, annualPerMonth: 16 },
     freelancer: { monthly: 29, annual: 290, annualPerMonth: 24 },
-    studio: { monthly: 49, annual: 490, annualPerMonth: 41 }
+    studio: { monthly: 49, annual: 490, annualPerMonth: 41 },
+    /* One-time price and the size of the founding cohort. The site never prints
+       a remaining count: Polar does not meter sales of this product, so any
+       "N left" figure would be invented. */
+    founding: { once: 69, spots: 30 }
   },
 
   trial: {

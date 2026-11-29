@@ -523,6 +523,28 @@
     el.setAttribute("data-tone", tone || "");
   }
 
+  /* The one-time Founding Lifetime offer at the top of the plan panel. Hidden
+     once the workspace is on that plan, and while config.js has no link. */
+  function renderFounding() {
+    var box = byId("foundingOffer");
+    if (!box) return;
+    var offer = Lic.foundingOffer ? Lic.foundingOffer() : null;
+    var status = Lic.status(ws);
+    if (!offer || !offer.checkout || (status.licensed && status.plan === "founding")) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    byId("foundingPrice").textContent = "$" + offer.price;
+    byId("foundingClients").textContent = offer.clients;
+    byId("foundingSpots").textContent = offer.spots || 30;
+    var cta = byId("foundingCta");
+    cta.textContent = "Get lifetime access for $" + offer.price;
+    cta.setAttribute("href", offer.checkout);
+    cta.setAttribute("target", "_blank");
+    cta.setAttribute("rel", "noopener");
+  }
+
   function renderLicenseState() {
     var status = Lic.status(ws);
     var current = byId("licenseCurrent");
@@ -531,7 +553,10 @@
     if (status.licensed) {
       lede.textContent = "This browser is licensed to " + status.planName + " for up to " + status.limit + " clients. Exported PDFs carry no Reportly badge.";
       current.hidden = false;
-      var expires = status.license.expiresAt ? "Renews or ends " + status.license.expiresAt.slice(0, 10) : "No expiry reported";
+      var planCfg = Lic.planConfig(status.plan);
+      var expires = status.license.expiresAt
+        ? "Renews or ends " + status.license.expiresAt.slice(0, 10)
+        : planCfg && planCfg.once ? "One-time purchase \u00b7 no renewal" : "No expiry reported";
       current.innerHTML =
         '<div class="license-current__row"><span>Plan</span><b>' + C.esc(status.planName) + "</b></div>" +
         '<div class="license-current__row"><span>Key</span><b>' + C.esc(status.license.displayKey || status.license.key) + "</b></div>" +
@@ -558,6 +583,8 @@
         ? "Receipts, card updates and cancellation are handled by Polar; the link is in your purchase email."
         : "Receipts, card updates and cancellation open here once checkout is connected.";
     }
+
+    renderFounding();
   }
 
   function openLicense(context) {

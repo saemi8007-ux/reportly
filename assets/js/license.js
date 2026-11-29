@@ -33,8 +33,24 @@ window.ReportlyLicense = (function () {
   function checkoutUrl(planId, period) {
     var plan = planConfig(planId);
     if (!plan) return "";
-    var url = period === "annual" ? plan.checkout.annual : plan.checkout.monthly;
+    var c = plan.checkout;
+    var url = period === "once" ? c.once : period === "annual" ? c.annual : c.monthly;
     return typeof url === "string" ? url.trim() : "";
+  }
+
+  /* The one-time Founding Lifetime offer, for the plan panel's offer strip. */
+  function foundingOffer() {
+    var plan = planConfig("founding");
+    var price = CFG.pricing && CFG.pricing.founding;
+    if (!plan || !price) return null;
+    return {
+      id: "founding",
+      name: plan.name,
+      clients: plan.clients,
+      price: price.once,
+      spots: price.spots || 0,
+      checkout: checkoutUrl("founding", "once")
+    };
   }
 
   function portalUrl() {
@@ -203,6 +219,7 @@ window.ReportlyLicense = (function () {
     planList: planList,
     planConfig: planConfig,
     checkoutUrl: checkoutUrl,
+    foundingOffer: foundingOffer,
     portalUrl: portalUrl,
     configured: configured,
     licenseActive: licenseActive
