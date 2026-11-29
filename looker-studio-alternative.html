@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looker Studio Alternative for Client SEO Reports - Reportly</title>
+<meta name="description" content="Looker Studio is free and good at dashboards. A monthly client report is a different job: one branded A4 page per client, from a Search Console CSV, for $29 a month across ten clients. Free 14-day trial.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/looker-studio-alternative.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="A Looker Studio alternative for the monthly client PDF">
+<meta property="og:description" content="Keep the dashboard if you need one. Reportly turns one Search Console CSV into a branded one-page A4 PDF, ten clients for $29 a month.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/looker-studio-alternative.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Looker Studio alternative for the monthly client PDF">
+<meta name="twitter:description" content="Keep the dashboard if you need one. Reportly turns one Search Console CSV into a branded one-page A4 PDF, ten clients for $29 a month.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Looker Studio still free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Looker Studio is free for report creators and viewers. The paid tier, now sold as Data Studio Pro, is $9 per user per project per month and adds organization-owned content, more delivery schedules, team workspaces and Google Cloud support." }
+    },
+    {
+      "@type": "Question",
+      "name": "Was Looker Studio renamed back to Data Studio?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Google renamed Looker Studio back to Data Studio in April 2026. It is the same report builder, and both names are still used by the people searching for it, which is why this page uses both." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Reportly connect to Looker Studio or to Search Console directly?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It reads the CSV file you download from Search Console yourself. There is no connector, no Google sign-in and no API key, and the file never leaves your browser." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the report exactly one page?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The print stylesheet is built for A4 and the report is laid out as a single page: four KPIs with month-over-month deltas, a six-month trend, your commentary, top queries and top pages. Anything longer belongs in a separate document you write." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can my client get a live link instead of a PDF?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Reportly makes a file, not a dashboard. A client who wants to filter the numbers themselves is better served by a Looker Studio or Data Studio report, and the two can be used side by side." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Reportly cost for several clients?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The Freelancer plan is $29 a month for ten client slots with unlimited reports per client; Starter is $19 for three and Studio is $49 for thirty. The trial runs 14 days with three clients, no card, and after it ends one client stays free." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "Looker Studio alternative", "item": "https://saemi8007-ux.github.io/reportly/looker-studio-alternative.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#compare">Compare</a></li>
+        <li aria-current="page">Looker Studio alternative</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Alternative &middot; Looker Studio / Data Studio
+      </p>
+      <h1>A Looker Studio alternative for the one page you actually send.</h1>
+      <p class="hero__lede">Looker Studio is free, and it is good at what it does: a dashboard you explore on screen. A monthly client report is a different object &mdash; one page, your logo, the same layout every month, small enough to read on a phone. <strong>Reportly makes that page from a Search Console CSV</strong>, without a report file to maintain per client.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Start the 14-day free trial
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">$29 a month &mdash; subscribe</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Runs in your browser
+      </p>
+      <ul class="hero__facts">
+        <li><strong>1 CSV</strong><span>in, one A4 page out</span></li>
+        <li><strong>0</strong><span>connectors to re-authorize</span></li>
+        <li><strong>$29</strong><span>a month across ten clients</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><s>an afternoon</s> <b>ten minutes</b> <span>/ client &middot; every month</span></div>
+    <p class="anchor__copy">The dashboard stays free. The PDF is the part that takes the afternoon.</p>
+    <a class="anchor__link" href="#how">See the three steps
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ============ WHAT IT DOES WELL ============ -->
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>First, the honest part</p>
+      <h2>If you need a dashboard, Looker Studio is the right answer.</h2>
+      <p>Nothing on this page argues otherwise. Here is what the free tool already gives you, so you can tell whether the problem you have is the one Reportly solves.</p>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>Free for creators and viewers.</strong> The paid tier, sold as Data Studio Pro, is $9 per user per project per month and adds organization-owned content, more delivery schedules, team workspaces and Google Cloud support.</li>
+        <li><strong>A native Search Console connector.</strong> Point it at a property and chart clicks, impressions, CTR and position without touching a file. Search Console data through the connector refreshes on a fixed 12-hour cycle, which is more than enough for a monthly report.</li>
+        <li><strong>Interactive charts and filters.</strong> A client who wants to break the numbers down by country or device can do exactly that, and a report that answers its own follow-up questions saves you an email.</li>
+        <li><strong>Scheduled email delivery.</strong> On the free tier one schedule per report sends a PDF attachment once a day to up to 50 recipients; Pro raises that to 200 schedules per report and hourly delivery.</li>
+      </ul>
+      <p>None of that is the problem. The problem is the last mile: turning the thing on screen into the one-page document that goes in the email.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHERE THE AFTERNOON GOES ============ -->
+<section class="section section--white">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The last mile</p>
+      <h2>Where the monthly PDF spends your time.</h2>
+      <p>These are the four costs that show up in every "we report in Data Studio" workflow, and none of them is a bug in the tool.</p>
+    </div>
+    <div class="duo">
+      <div class="pick pick--alt">
+        <p class="pick__tag">Cost 1</p>
+        <h3>A report file per client, forever</h3>
+        <p>A dashboard is built for a client, so the copy-and-repoint routine repeats: duplicate the report, swap the data source, reset the filters, rename the pages. Ten clients means ten files that all have to keep working, and on the free tier they belong to whoever created them.</p>
+      </div>
+      <div class="pick pick--alt">
+        <p class="pick__tag">Cost 2</p>
+        <h3>Screen layout, paper problem</h3>
+        <p>A report page is a canvas built for a browser. You can set a custom canvas size, but every chart and table then has to be laid out again for it, and the PDF comes out as that canvas rendered &mdash; margins, page breaks and a strict one-page limit are not what a dashboard builder is designed around.</p>
+      </div>
+      <div class="pick pick--alt">
+        <p class="pick__tag">Cost 3</p>
+        <h3>The schedule sends what is on screen</h3>
+        <p>Scheduled delivery is genuinely useful, but it emails the report as you built it: every page you selected, in the report's default filters, with a preview of the first pages in the body. If the client needs one page they can read on a phone, that still has to be designed first.</p>
+      </div>
+      <div class="pick pick--alt">
+        <p class="pick__tag">Cost 4</p>
+        <h3>Access is a Google question</h3>
+        <p>Sharing usually means Google accounts and permissions, and a client who has never opened a dashboard needs a walkthrough. A PDF needs none of that: it opens in the mail app, forwards to the marketing manager, and looks the same on a phone as on a laptop.</p>
+      </div>
+    </div>
+    <div class="verdict" style="margin-top:34px">
+      <strong>The short version:</strong> Looker Studio answers "can I see the numbers?" Reportly answers "what do I send on the 2nd?" They are different questions, and the second one is where freelancers lose evenings.
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="section section--paper" id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Side by side</p>
+      <h2>Free dashboard, paid dashboard, one-page PDF.</h2>
+      <p>All three leave the numbers correct. The difference is the shape of what comes out and how much of your month it takes.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Reportly compared with Looker Studio and Data Studio Pro</caption>
+        <thead>
+          <tr>
+            <th scope="col">&nbsp;</th>
+            <th scope="col" class="us">Reportly</th>
+            <th scope="col">Looker Studio</th>
+            <th scope="col">Data Studio Pro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Price</th>
+            <td class="us">$29/mo, 10 clients</td>
+            <td>Free</td>
+            <td>$9 per user per project / month</td>
+          </tr>
+          <tr>
+            <th scope="row">What it is</th>
+            <td class="us">A report generator</td>
+            <td>A dashboard builder</td>
+            <td>The same builder, for teams</td>
+          </tr>
+          <tr>
+            <th scope="row">What comes out</th>
+            <td class="us">One A4 page, as a PDF</td>
+            <td>A live report, plus a PDF of the canvas</td>
+            <td>A live report, plus a PDF of the canvas</td>
+          </tr>
+          <tr>
+            <th scope="row">One page, on purpose</th>
+            <td class="us"><span class="yes">Yes</span> &mdash; it is the product</td>
+            <td>No &mdash; a canvas you size yourself</td>
+            <td>No &mdash; a canvas you size yourself</td>
+          </tr>
+          <tr>
+            <th scope="row">Setup per client</th>
+            <td class="us">Client name and a CSV</td>
+            <td>A report file with its own data source</td>
+            <td>A report file with its own data source</td>
+          </tr>
+          <tr>
+            <th scope="row">Client access</th>
+            <td class="us">The PDF you email</td>
+            <td>Google account and a share link</td>
+            <td>Google account and a share link</td>
+          </tr>
+          <tr>
+            <th scope="row">Where the numbers sit</th>
+            <td class="us">Your browser, local storage</td>
+            <td>Google's systems, read through the connector</td>
+            <td>Google's systems, read through the connector</td>
+          </tr>
+          <tr>
+            <th scope="row">Data sources</th>
+            <td class="us">Search Console CSV only</td>
+            <td>Search Console connector, plus many others</td>
+            <td>Search Console connector, plus many others</td>
+          </tr>
+          <tr>
+            <th scope="row">Scheduled delivery</th>
+            <td class="us">No &mdash; you send the PDF</td>
+            <td>1 schedule per report, once a day</td>
+            <td>Up to 200 schedules per report, hourly</td>
+          </tr>
+          <tr>
+            <th scope="row">Free trial</th>
+            <td class="us">14 days, 3 clients, no card</td>
+            <td>It is free</td>
+            <td>30 days on the Pro tier</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare__note">Looker Studio and Data Studio Pro details, including the $9 per user per project per month price, the free-tier delivery limits and the fixed 12-hour refresh on Search Console data, were read from Google's documentation and pricing page in November 2026. Check them before you rely on a limit.</p>
+  </div>
+</section>
+
+<!-- ============ KEEP BOTH ============ -->
+<section class="section section--white">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The sensible setup</p>
+      <h2>Keep the dashboard. Replace the scramble.</h2>
+      <p>Most freelancers who write to us do not cancel anything. They keep the Data Studio report for the client who asks questions and send the PDF to the other nine.</p>
+    </div>
+    <div class="prose">
+      <p>Two tools can read the same source without disagreeing, because both start from the same Search Console property: the connector queries it, and the CSV is exported from it. The numbers in the PDF are the numbers in your export, not a second version of the truth.</p>
+      <p>What changes is the first of the month. Instead of resizing a canvas ten times, you export ten CSVs, drop each one into a client that already carries the logo, color and name, print to A4, and send. The dashboard stays where it is, for the client who wants it.</p>
+      <div class="callout" style="margin-top:26px">
+        <span class="label">One warning worth having</span>
+        <p>Reportly does not read Looker Studio, and it does not log in to Search Console. It reads the CSV you download yourself. If a workflow depends on the connector pulling data automatically, that workflow still needs the connector.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section class="section section--paper" id="how">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>How it works</p>
+        <h2>Three steps to the PDF.</h2>
+      </div>
+      <p>No connector, no OAuth screen, no data source to repair. The app is a static page in your browser, so there is nothing to install and nothing to keep online.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="step__top"><span class="step__num">1</span><span class="step__tag">Once per month</span></div>
+        <h3>Export the CSV</h3>
+        <p>In Search Console: Performance &rarr; Search results, full previous month, Queries or Pages, then Export &rarr; CSV. Export the month before too and the report compares the two instead of saying "first month".</p>
+        <div class="step__snippet">Performance &rarr; Export &rarr; <span>CSV</span></div>
+      </article>
+      <article class="step">
+        <div class="step__top"><span class="step__num">2</span><span class="step__tag">Once per client</span></div>
+        <h3>Drop it on the page</h3>
+        <p>The client already has a name, an agency name, a logo and a hex color. The CSV fills four KPIs with deltas, a six-month trend, top queries and top pages, and the page updates while you type the commentary.</p>
+        <div class="step__mini"><span class="step__dot"></span><span>KPI &middot; trend &middot; <b>two tables</b></span></div>
+      </article>
+      <article class="step">
+        <div class="step__top"><span class="step__num">3</span><span class="step__tag">Every month</span></div>
+        <h3>Print to A4</h3>
+        <p>Print &rarr; Save as PDF, A4, default margins. The print stylesheet hides the app and keeps the report on exactly one page, brand color included. Name the file for the client and the month.</p>
+        <div class="step__mini"><span class="step__dot"></span><span>One page &middot; <b>A4</b> &middot; no badge on paid plans</span></div>
+      </article>
+    </div>
+    <p class="footnote">The app opens with three synthetic sample clients so you can see a finished report before touching your own data. A synthetic report is labelled as sample data on the sheet, so it can never be mistaken for a client's numbers.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--white" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>What freelancers ask about this one.</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Is Looker Studio still free?</summary>
+        <p>Yes. Looker Studio is free for report creators and viewers. The paid tier, now sold as Data Studio Pro, is $9 per user per project per month and adds organization-owned content, more delivery schedules, team workspaces and Google Cloud support.</p>
+      </details>
+      <details>
+        <summary>Was Looker Studio renamed back to Data Studio?</summary>
+        <p>Google renamed Looker Studio back to Data Studio in April 2026. It is the same report builder, and both names are still used by the people searching for it, which is why this page uses both.</p>
+      </details>
+      <details>
+        <summary>Does Reportly connect to Looker Studio or to Search Console directly?</summary>
+        <p>No. It reads the CSV file you download from Search Console yourself. There is no connector, no Google sign-in and no API key, and the file never leaves your browser.</p>
+      </details>
+      <details>
+        <summary>Is the report exactly one page?</summary>
+        <p>Yes. The print stylesheet is built for A4 and the report is laid out as a single page: four KPIs with month-over-month deltas, a six-month trend, your commentary, top queries and top pages. Anything longer belongs in a separate document you write.</p>
+      </details>
+      <details>
+        <summary>Can my client get a live link instead of a PDF?</summary>
+        <p>No. Reportly makes a file, not a dashboard. A client who wants to filter the numbers themselves is better served by a Looker Studio or Data Studio report, and the two can be used side by side.</p>
+      </details>
+      <details>
+        <summary>How much does Reportly cost for several clients?</summary>
+        <p>The Freelancer plan is $29 a month for ten client slots with unlimited reports per client; Starter is $19 for three and Studio is $49 for thirty. The trial runs 14 days with three clients, no card, and after it ends one client stays free.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>Send next month's report from a page, not a canvas.</h2>
+      <p class="early__lede">Keep the dashboard for the client who wants it. Build the PDF for the ones who just want the numbers on time.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One CSV in, one A4 page out</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No connector to re-authorize, no Google login</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ten client slots for $29 a month when you are ready</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">It opens with a sample client. Nothing to install, nothing to sign up for.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Start the 14-day free trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and product details checked November 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Search Console CSV to a Branded Client PDF - Reportly</title>
+<meta name="description" content="How to export Search Console performance data and turn it into a branded one-page A4 PDF a client will read: the 1,000-row cap, the 16-month window, month-over-month deltas and the commentary worth writing.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/google-search-console-pdf-report.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="Turn a Search Console CSV into a branded client PDF">
+<meta property="og:description" content="The whole path from Search Console export to a one-page A4 report: what the export leaves out, which numbers to read first, and what to write above them.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/google-search-console-pdf-report.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Turn a Search Console CSV into a branded client PDF">
+<meta name="twitter:description" content="The whole path from Search Console export to a one-page A4 report: what the export leaves out, which numbers to read first, and what to write above them.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where is the export button in Search Console?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open Performance, choose Search results, set the date range, pick the Queries or Pages tab, then use the Export button above the table. It offers Google Sheets, Microsoft Excel and CSV; CSV is the format Reportly reads." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my Search Console export stop at 1,000 rows?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Google caps the export from the Search Console interface at 1,000 rows of representative examples. On a large site the file is a sample of queries rather than every query. The Search Analytics API, and the Looker Studio or Data Studio connector built on it, can return up to 50,000 rows a day per site and search type." }
+    },
+    {
+      "@type": "Question",
+      "name": "How far back does Search Console data go?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sixteen months. Data older than that is deleted, so if you report monthly, keep each CSV you export, or the comparison you wanted a year from now will not exist." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I export Queries or Pages?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Both are useful and they answer different questions. Queries show what people typed; Pages show which URLs earned the clicks. Export Queries for a standard monthly report and Pages when a client asks which page is carrying the site." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare this month with last month?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export both months and import the previous one as well; Reportly then shows real month-over-month deltas. Without a second file the report says First month instead of inventing a comparison." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my client's data uploaded anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not with Reportly. The app is a static site, the CSV is read in the browser tab and the workspace is stored in local storage on your computer. There is no account, no upload and no server copy." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need the Search Console API to make the report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The CSV export is enough, and it needs no API key, no OAuth consent screen and no access to the client's Google account, which is also the easiest answer when a client asks who has access to their property." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "Search Console CSV to client PDF", "item": "https://saemi8007-ux.github.io/reportly/google-search-console-pdf-report.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#how">Guides</a></li>
+        <li aria-current="page">Search Console CSV to a client PDF</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Practical guide &middot; 6 minutes
+      </p>
+      <h1>Turn a Google Search Console CSV export into a branded client PDF.</h1>
+      <p class="hero__lede">Search Console already holds the numbers your client is paying for. The export takes a minute; the report is the part that gets postponed to the end of the month. Here is the whole path &mdash; including the three limits Google does not print on the export button, and the two paragraphs that make the page worth opening.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Build the PDF from a CSV
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">$29 a month &mdash; subscribe</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Nothing uploaded
+      </p>
+      <ul class="hero__facts">
+        <li><strong>1,000</strong><span>rows is the cap on a UI export</span></li>
+        <li><strong>16 months</strong><span>of history, then it is gone</span></li>
+        <li><strong>1 page</strong><span>A4, the shape clients read</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><s>a deck</s> <b>1 page</b> <span>/ client &middot; every month</span></div>
+    <p class="anchor__copy">Four numbers, one trend, two paragraphs, your logo. That is the whole report.</p>
+    <a class="anchor__link" href="#layout">Skip to the layout
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ============ STEP 1 ============ -->
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="prose">
+      <p class="eyebrow"><span class="dot"></span>Step 1</p>
+      <h2>Export the right rows, for the right dates.</h2>
+      <p>The export button is easy to find and easy to use wrongly. Two choices matter more than the rest: the date range and the tab you export from.</p>
+      <ol>
+        <li>Open the property in Search Console and choose <strong>Performance &rarr; Search results</strong>.</li>
+        <li>Set the date range to the <strong>full previous calendar month</strong>. "Last 28 days" does not line up with a monthly report: it starts on a different weekday every month and overlaps two of them, which is how a flat month starts looking like growth.</li>
+        <li>Pick the tab you want: <strong>Queries</strong> for what people typed, <strong>Pages</strong> for which URLs earned the clicks. One export covers one tab.</li>
+        <li>Press <strong>Export</strong> above the table and choose <strong>CSV</strong> (Google Sheets and Excel are also offered).</li>
+        <li>Repeat for the month before if you want the report to show month-over-month changes. Two files per client, saved with the month in the filename, are enough.</li>
+      </ol>
+      <p>The file has one row per query or page, with clicks, impressions, CTR and average position. CTR arrives as a percentage such as <em>8.18%</em>, and large sites sometimes ship thousands separators inside quoted fields &mdash; any spreadsheet and any decent parser handles both, but it is worth knowing before you assume a column is broken.</p>
+      <div class="verdict" style="margin-top:28px">
+        <strong>Naming worth copying:</strong> <span style="font-variant-numeric:tabular-nums">client-seo-2026-10.csv</span> and <span style="font-variant-numeric:tabular-nums">client-seo-2026-09.csv</span>. A year from now, when Search Console has deleted the older data, those two files are the archive.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIMITS ============ -->
+<section class="section section--white">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>What the export leaves out</p>
+      <h2>Three limits nobody mentions at the export button.</h2>
+      <p>None of these stops a monthly report. All three change what you should say about the numbers in it.</p>
+    </div>
+    <div class="duo">
+      <div class="pick">
+        <p class="pick__tag">Limit 1</p>
+        <h3>1,000 rows</h3>
+        <p>An export from the Search Console interface is capped at 1,000 rows of representative examples. For a small site that is everything; for a big one it is a sample, ordered by clicks and impressions. The Search Analytics API &mdash; and the Looker Studio or Data Studio connector built on it &mdash; can return up to 50,000 rows a day per site and search type.</p>
+        <p class="pick__foot">What to say: "Top 1,000 queries by clicks" is honest. "Every query your site ranks for" is not.</p>
+      </div>
+      <div class="pick">
+        <p class="pick__tag">Limit 2</p>
+        <h3>Queries Google hides</h3>
+        <p>Queries made by only a handful of people over a couple of months are anonymized and left out of the table, though they still count in chart totals. So the row sums and the headline total rarely match exactly, and neither number is wrong.</p>
+        <p class="pick__foot">What to say: report the totals from the chart, and treat the table as the queries worth acting on.</p>
+      </div>
+      <div class="pick">
+        <p class="pick__tag">Limit 3</p>
+        <h3>16 months of history</h3>
+        <p>Search Console keeps sixteen months of performance data and deletes what falls off the end. The year-over-year comparison you plan to build in eighteen months will need a CSV you saved today.</p>
+        <p class="pick__foot">What to say: nothing &mdash; but keep the exports. It costs a folder and saves the quarter.</p>
+      </div>
+      <div class="pick">
+        <p class="pick__tag">Also true</p>
+        <h3>The newest days are provisional</h3>
+        <p>The last day or two of data can still change, and Search Console marks preliminary data on the chart. A report built on the 1st about the month before is safe; a report built on the 2nd about yesterday is a guess with a chart on it.</p>
+        <p class="pick__foot">What to say: report closed months, not the current one.</p>
+      </div>
+    </div>
+    <p class="footnote">Row cap, anonymized queries and the sixteen-month window are documented by Google in Search Console Help and on the Search Central blog; the 12-hour refresh applies to the Looker Studio connector. Limits and wording were read in November 2026 and can change.</p>
+  </div>
+</section>
+
+<!-- ============ READING IT ============ -->
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="prose">
+      <p class="eyebrow"><span class="dot"></span>Step 2</p>
+      <h2>Read the file before you format it.</h2>
+      <p>A report is not a spreadsheet with a logo. Before anything goes on the page, find the one or two things that actually happened, because that is what the commentary is for.</p>
+      <ul>
+        <li><strong>Clicks and impressions moving in different directions.</strong> Impressions up with clicks flat is a title and description problem, not a ranking problem. Clicks up with impressions flat means the copy did the work &mdash; worth telling the client, because it is the cheapest win in SEO.</li>
+        <li><strong>Average position between 4 and 10.</strong> These are the queries one good edit away from the top three. A handful of them named in the report is more useful than a list of the winners.</li>
+        <li><strong>The page that carries the site.</strong> Usually one page earns most of the clicks. If that page is a blog post and the money page is on page three, the client needs to hear it from you first.</li>
+        <li><strong>Branded versus non-branded queries.</strong> If a client's name is in most of the top rows, growth is demand, not discovery. Say so before the client works it out at renewal.</li>
+        <li><strong>What you changed last month.</strong> Keep a two-line work log per client. The single most common reason a report feels thin is that nobody wrote down what shipped.</li>
+      </ul>
+      <p>Pick two findings. A third is a list, and lists get skimmed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMENTARY ============ -->
+<section class="section section--white">
+  <div class="wrap">
+    <div class="prose">
+      <p class="eyebrow"><span class="dot"></span>Step 3</p>
+      <h2>Write two paragraphs a client will read.</h2>
+      <p>The numbers are the same in every reporting tool. The paragraph above them is the only part that sounds like a person, and it is the part clients quote back to you when they renew.</p>
+      <div class="callout">
+        <span class="label">A structure that works</span>
+        <p><strong>What changed:</strong> "October: clicks rose 14% to 1,284 while impressions were flat, so the gain came from titles and meta descriptions rather than new rankings."</p>
+        <p><strong>Why:</strong> "Average position for 'emergency plumber portland' moved from 6.1 to 3.2 after the service page rewrite went live on 6 October."</p>
+        <p><strong>What is next:</strong> "Next month: two comparison pages for 'water heater repair cost', and a fix for the four pages still returning soft 404s."</p>
+      </div>
+      <p>When the month is bad, the same three sentences still work. Clients do not cancel over a down month; they cancel over a down month they found out about themselves. Name the drop, name the cause you can see, name what you are doing about it, and put the date you will report again.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYOUT ============ -->
+<section class="section section--paper" id="layout">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>Step 4</p>
+        <h2>Lay it out on one page.</h2>
+      </div>
+      <p>A4, portrait, one page. If it does not fit, something on it is not for the client &mdash; usually the thing you were proudest of building.</p>
+    </div>
+    <div class="duo">
+      <div class="pick pick--us">
+        <p class="pick__tag">On the page</p>
+        <h3>What earns its space</h3>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your logo, the client's name, the month &mdash; at the top, unmissable.</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Four KPIs with the change from last month: clicks, impressions, CTR, average position.</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A six-month trend, so one month is read in context.</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Top eight queries and top six pages: enough to scan, short enough to read.</li>
+          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your two paragraphs, in your voice, dated with the month they belong to.</li>
+        </ul>
+      </div>
+      <div class="pick pick--alt">
+        <p class="pick__tag">Off the page</p>
+        <h3>What gets a client to stop reading</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Screenshots of dashboards, pasted at whatever size they came out.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>A thirty-page printout of every chart the tool can draw.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Percentages with no base: "+300%" on two clicks is not news.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>A comparison with no previous month in it, presented as growth.</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Someone else's footer, because the tool was on a free plan.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:46px;font-size:20px">The five-minute check before you hit send</h3>
+    <ul class="checklist" style="margin-top:18px">
+      <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>The month is the month.</b> The report date says October, and the data is October &mdash; not "last 28 days".</span></li>
+      <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>The deltas have a source.</b> Every "vs last month" comes from an imported previous file, not from memory.</span></li>
+      <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>The client's name is spelled the way they spell it.</b> Including the ampersand.</span></li>
+      <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>The PDF is one page</b> and opens on a phone without pinching.</span></li>
+      <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>The file is named</b> <span style="font-variant-numeric:tabular-nums">client-seo-2026-10.pdf</span>, so it is still findable in a year.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DO IT IN REPORTLY ============ -->
+<section class="section section--white">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>Step 5, if you want it automated</p>
+        <h2>Drop the CSV on the page and print.</h2>
+      </div>
+      <p>Reportly is the app this guide was written from. It reads the export, lays out the page described above and prints it at A4 &mdash; no spreadsheet in between.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="step__top"><span class="step__num">1</span><span class="step__tag">Import</span></div>
+        <h3>This month, and last</h3>
+        <p>Drop the CSV into the client. Add the previous month's file and the KPIs switch from "First month" to real deltas. The importer takes Queries or Pages exports, tolerates quoted fields and thousands separators, and rejects a file without a Clicks column instead of guessing.</p>
+        <div class="step__snippet">gsc-queries-oct.csv &rarr; <span>imported</span></div>
+      </article>
+      <article class="step">
+        <div class="step__top"><span class="step__num">2</span><span class="step__tag">Brand</span></div>
+        <h3>Logo, color, name</h3>
+        <p>Upload the logo once and set one hex color. Every client after that inherits the brand and the footer; each client keeps its own name, notes and imports, and the notes are saved per month, so March still sounds like March.</p>
+        <div class="step__swatches">
+          <i style="background:#1f5be0"></i>
+          <i style="background:#0f172a"></i>
+          <i style="background:#0b7a4b"></i>
+          <i style="background:#b25e09"></i>
+          <small>any hex</small>
+        </div>
+      </article>
+      <article class="step">
+        <div class="step__top"><span class="step__num">3</span><span class="step__tag">Send</span></div>
+        <h3>Print to A4</h3>
+        <p>Print &rarr; Save as PDF, A4, default margins. The print stylesheet removes the app and keeps the report on one page. Ten client slots cost $29 a month; the trial gives you 14 days and three clients to try it on real numbers.</p>
+        <div class="step__mini"><span class="step__dot"></span><span>One page &middot; <b>A4</b> &middot; your logo on top</span></div>
+      </article>
+    </div>
+    <div class="hero__cta" style="margin-top:34px">
+      <a class="btn btn--primary btn--lg" href="app/index.html">Open the report builder</a>
+      <a class="btn btn--ghost btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month</a>
+    </div>
+    <p class="footnote">Nothing is uploaded: the app is a static site, the CSV stays in the tab and the workspace sits in your browser's local storage. Back up the workspace to a file to move it to another computer.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--paper" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>The export questions, answered.</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Where is the export button in Search Console?</summary>
+        <p>Open Performance, choose Search results, set the date range, pick the Queries or Pages tab, then use the Export button above the table. It offers Google Sheets, Microsoft Excel and CSV; CSV is the format Reportly reads.</p>
+      </details>
+      <details>
+        <summary>Why does my Search Console export stop at 1,000 rows?</summary>
+        <p>Google caps the export from the Search Console interface at 1,000 rows of representative examples. On a large site the file is a sample of queries rather than every query. The Search Analytics API, and the Looker Studio or Data Studio connector built on it, can return up to 50,000 rows a day per site and search type.</p>
+      </details>
+      <details>
+        <summary>How far back does Search Console data go?</summary>
+        <p>Sixteen months. Data older than that is deleted, so if you report monthly, keep each CSV you export, or the comparison you wanted a year from now will not exist.</p>
+      </details>
+      <details>
+        <summary>Should I export Queries or Pages?</summary>
+        <p>Both are useful and they answer different questions. Queries show what people typed; Pages show which URLs earned the clicks. Export Queries for a standard monthly report and Pages when a client asks which page is carrying the site.</p>
+      </details>
+      <details>
+        <summary>Can I compare this month with last month?</summary>
+        <p>Yes. Export both months and import the previous one as well; Reportly then shows real month-over-month deltas. Without a second file the report says First month instead of inventing a comparison.</p>
+      </details>
+      <details>
+        <summary>Is my client's data uploaded anywhere?</summary>
+        <p>Not with Reportly. The app is a static site, the CSV is read in the browser tab and the workspace is stored in local storage on your computer. There is no account, no upload and no server copy.</p>
+      </details>
+      <details>
+        <summary>Do I need the Search Console API to make the report?</summary>
+        <p>No. The CSV export is enough, and it needs no API key, no OAuth consent screen and no access to the client's Google account, which is also the easiest answer when a client asks who has access to their property.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>Your next report is one export away.</h2>
+      <p class="early__lede">Download this month's CSV, open the builder, and see the page before you decide anything. The trial covers three clients for 14 days with no card.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Reads the CSV you already know how to export</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prints exactly one A4 page, no app chrome</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ten client slots for $29 a month when you are ready</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">The app opens with a sample client already filled in.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Open Reportly
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Search Console limits read November 2026; check Google's documentation before relying on them.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>
