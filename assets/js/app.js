@@ -524,13 +524,15 @@
   }
 
   /* The one-time Founding Lifetime offer at the top of the plan panel. Hidden
-     once the workspace is on that plan, and while config.js has no link. */
+     for a licensed workspace (a lifetime key looks like a Freelancer key, so the
+     panel cannot tell the two apart and must not re-offer what was bought) and
+     while config.js has no link. */
   function renderFounding() {
     var box = byId("foundingOffer");
     if (!box) return;
     var offer = Lic.foundingOffer ? Lic.foundingOffer() : null;
     var status = Lic.status(ws);
-    if (!offer || !offer.checkout || (status.licensed && status.plan === "founding")) {
+    if (!offer || !offer.checkout || status.licensed) {
       box.hidden = true;
       return;
     }
