@@ -554,7 +554,9 @@
       portalHint.textContent = "Receipts, card updates and cancellation are handled by Polar.";
     } else {
       portal.hidden = true;
-      portalHint.textContent = "Receipts, card updates and cancellation open here once checkout is connected.";
+      portalHint.textContent = Lic.configured()
+        ? "Receipts, card updates and cancellation are handled by Polar; the link is in your purchase email."
+        : "Receipts, card updates and cancellation open here once checkout is connected.";
     }
   }
 
