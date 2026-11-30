@@ -5,7 +5,7 @@
   "use strict";
 
   var C = window.REPORTLY.core;
-  var state = { lists: [], kinds: [], names: [] };
+  var state = { lists: [], kinds: [], names: [], raw: [] };
 
   function byId(id) { return document.getElementById(id); }
 
@@ -66,6 +66,7 @@
 
     results.hidden = false;
     empty.hidden = top.length > 0;
+    byId("fwBridge").hidden = top.length === 0;
     var kindLabel = state.kinds.indexOf("queries") >= 0 ? "Queries export" : "Pages export";
     byId("fwMeta").textContent = kindLabel + " \u00b7 " + state.names.join(" + ");
 
@@ -83,9 +84,10 @@
   }
 
   function reset() {
-    state = { lists: [], kinds: [], names: [] };
+    state = { lists: [], kinds: [], names: [], raw: [] };
     byId("fwResults").hidden = true;
     byId("fwReset").hidden = true;
+    byId("fwBridge").hidden = true;
     byId("fwRows").innerHTML = "";
     setStatus("Waiting for a file. Nothing has been sent anywhere.", false);
   }
@@ -95,10 +97,11 @@
   function handleFiles(files) {
     var list = Array.prototype.slice.call(files || []);
     if (!list.length) return;
-    state = { lists: [], kinds: [], names: [] };
+    state = { lists: [], kinds: [], names: [], raw: [] };
     var errors = [];
     Promise.all(list.map(function (file) {
       return C.readFile(file).then(function (text) {
+        state.raw.push({ name: file.name, text: text, size: file.size });
         return C.parseCsv(text, file.name);
       }).catch(function (err) {
         errors.push(err.message);
@@ -127,7 +130,7 @@
       return res.text();
     }).then(function (text) {
       var parsed = C.parseCsv(text, "sample-queries.csv");
-      state = { lists: [], kinds: [], names: [] };
+      state = { lists: [], kinds: [], names: [], raw: [{ name: "sample-queries.csv", text: text, size: text.length }] };
       collect([parsed]);
       render();
       setStatus("Sample export loaded \u00b7 " + fmt(parsed.rows) + " rows \u00b7 synthetic data, not a real site.", false);
@@ -161,6 +164,24 @@
     });
     byId("fwSample").addEventListener("click", loadSample);
     byId("fwReset").addEventListener("click", reset);
+
+    /* Hand the parsed CSV to the app: the file text travels in this tab's
+       sessionStorage, so the report builder opens with the numbers already in
+       it and still nothing is uploaded. */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-handoff]"), function (link) {
+      link.addEventListener("click", function handoffClick() {
+        var payload = (state.raw || []).filter(function (item) {
+          return item && typeof item.text === "string" && item.text.length;
+        });
+        if (!payload.length) return;
+        link.removeEventListener("click", handoffClick);
+        try {
+          window.sessionStorage.setItem("reportly.handoff.csv", JSON.stringify(payload));
+        } catch (err) {
+          link.addEventListener("click", handoffClick);
+        }
+      });
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);

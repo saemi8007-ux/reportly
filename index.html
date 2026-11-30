@@ -151,11 +151,14 @@
       <p class="hero__lede">Reportly lays each client's Search Console numbers into a branded, one-page PDF. <strong>$29 a month for ten clients</strong> &mdash; AgencyAnalytics charges $200 for the same ten.</p>
       <p class="hero__lede hero__lede--privacy">Stop fighting broken Looker Studio PDFs or pasting client CSVs into ChatGPT. Everything runs in the tab: <strong>100% in-browser, zero server upload</strong>, which is what makes an NDA review easy.</p>
       <div class="hero__cta">
-        <a class="btn btn--primary btn--lg" href="app/index.html">
-          Open the report builder
+        <a class="btn btn--lime btn--lg" href="app/index.html?import=1" data-cta="hero-csv">
+          Test with my CSV &mdash; 10 sec
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn--quiet btn--lg" href="#pricing">See pricing</a>
+        <a class="btn btn--quiet btn--lg" href="assets/pdf/reportly-sample-report.pdf" target="_blank" rel="noopener" data-cta="hero-sample">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.2 1.8H4.6a1.6 1.6 0 0 0-1.6 1.6v9.2a1.6 1.6 0 0 0 1.6 1.6h6.8a1.6 1.6 0 0 0 1.6-1.6V5.4L9.2 1.8z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 2v3.4h3.4M5.7 11.4h4.6M5.7 8.9h2.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Open the sample PDF
+        </a>
       </div>
       <p class="hero__note">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -183,66 +186,27 @@
     </div>
 
     <div class="hero__visual">
-      <div class="mock" aria-hidden="true">
-        <div class="mock__paper mock__paper--back"></div>
-        <div class="mock__paper">
-          <div class="mock__top">
-            <div class="mock__brand">
-              <span class="mock__logo">FD</span>
-              <div>
-                <strong>Fieldwork Digital</strong>
-                <span>Monthly SEO report</span>
-              </div>
-            </div>
-            <div class="mock__meta">
-              <b>Northgate Plumbing</b>
-              October 2026
-            </div>
-          </div>
-          <div class="mock__kpis">
-            <div class="mock__kpi"><span>Clicks</span><b>1,284</b><em class="up">+18.2%</em></div>
-            <div class="mock__kpi"><span>Impr.</span><b>31.4k</b><em class="up">+12.7%</em></div>
-            <div class="mock__kpi"><span>CTR</span><b>4.09%</b><em class="up">+0.31</em></div>
-            <div class="mock__kpi"><span>Position</span><b>9.8</b><em class="up">-1.4</em></div>
-          </div>
-          <div class="mock__chart">
-            <div class="mock__chart-head"><span>Clicks &middot; last 6 months</span><i>Oct 2026</i></div>
-            <svg viewBox="0 0 320 86" width="100%" role="presentation">
-              <defs>
-                <linearGradient id="heroArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1f5be0" stop-opacity="0.26"/>
-                  <stop offset="100%" stop-color="#1f5be0" stop-opacity="0.02"/>
-                </linearGradient>
-              </defs>
-              <g stroke="#eef0f6" stroke-width="1">
-                <line x1="10" y1="20" x2="310" y2="20"/>
-                <line x1="10" y1="42" x2="310" y2="42"/>
-                <line x1="10" y1="64" x2="310" y2="64"/>
-                <line x1="10" y1="84" x2="310" y2="84"/>
-              </g>
-              <path d="M10 58 C 30 52, 50 56, 70 53.5 C 90 51, 110 49, 130 47 C 150 45, 170 52, 190 49 C 210 46, 230 40, 250 35 C 270 30, 292 24, 310 20 L 310 84 L 10 84 Z" fill="url(#heroArea)"/>
-              <path d="M10 58 C 30 52, 50 56, 70 53.5 C 90 51, 110 49, 130 47 C 150 45, 170 52, 190 49 C 210 46, 230 40, 250 35 C 270 30, 292 24, 310 20" fill="none" stroke="#1f5be0" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="310" cy="20" r="3.2" fill="#1f5be0" stroke="#fff" stroke-width="1.6"/>
-            </svg>
-            <div class="mock__x"><span>May</span><span>Jul</span><span>Sep</span><span>Oct</span></div>
-          </div>
-          <div class="mock__rows">
-            <div class="mock__row head"><span>Top query</span><span>Clicks</span><span>CTR</span><span>Pos.</span></div>
-            <div class="mock__row"><b>emergency plumber portland</b><span>218</span><span>6.4%</span><span>3.2</span></div>
-            <div class="mock__row"><b>water heater repair near me</b><span>164</span><span>5.1%</span><span>4.8</span></div>
-            <div class="mock__row"><b>drain cleaning cost</b><span>121</span><span>3.8%</span><span>6.1</span></div>
-          </div>
-          <div class="mock__foot"><span>Prepared by Fieldwork Digital</span><span>Northgate Plumbing &middot; Confidential</span></div>
+      <figure class="shot">
+        <div class="shot__stack">
+          <a class="shot__page" href="assets/pdf/reportly-sample-report.pdf" target="_blank" rel="noopener" aria-label="Open the one-page A4 sample report as a PDF">
+            <picture>
+              <source srcset="assets/img/sample-report-a4.webp" type="image/webp">
+              <img src="assets/img/sample-report-a4.png" width="1312" height="1855" fetchpriority="high" decoding="async" alt="A one-page A4 SEO report for Northgate Plumbing &amp; Drain, October 2026, branded Fieldwork Digital: four KPI tiles for clicks, impressions, CTR and average position with month-over-month changes, a six-month clicks chart, a written summary, a quick-win keyword box, and tables of the top queries and pages.">
+            </picture>
+          </a>
         </div>
-        <div class="mock__badge">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.8" stroke="currentColor" stroke-width="1.4"/><path d="M2.4 4.4L8 8.6l5.6-4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          A4 &middot; one page &middot; PDF
-        </div>
-        <div class="mock__chip"><i></i>PDF</div>
-      </div>
+        <figcaption class="shot__meta">
+          <span class="shot__cap">The actual output: one Search Console CSV in, one A4 page out.</span>
+          <span class="shot__row">
+            <span class="shot__tag">A4 &middot; one page &middot; PDF</span>
+            <a class="shot__link" href="assets/pdf/reportly-sample-report.pdf" target="_blank" rel="noopener">Open the sample PDF
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </span>
+        </figcaption>
+      </figure>
     </div>
-  </div>
-</section>
+  </section>
 
 <div class="anchor">
   <div class="wrap anchor__inner">
@@ -436,12 +400,14 @@
           <div><h3>PDF or one interactive file</h3><p>Print the A4 sheet, or send a single HTML file the client opens offline &mdash; same layout, no login, on the phone in their hand.</p></div>
         </li>
       </ul>
-      <div style="margin-top:30px"><a class="btn btn--primary" href="app/index.html">Build one now
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <div class="inside__actions"><a class="btn btn--primary" href="app/index.html">Build one now
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost" href="assets/pdf/reportly-sample-report.pdf" target="_blank" rel="noopener">Open this sample as a PDF
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
     <div class="inside__shot">
       <div class="inside__frame">
-        <img src="assets/img/report-sample.png" width="1230" height="2177" alt="A sample white-label monthly SEO report titled Northgate Plumbing, October 2026, showing clicks, impressions, CTR and average position with month-over-month changes, a six-month trend chart, and tables of top queries and pages." decoding="async">
+        <img src="assets/img/sample-report-a4.png" width="1312" height="1855" alt="A one-page A4 SEO report for Northgate Plumbing &amp; Drain, October 2026, branded Fieldwork Digital: four KPI tiles with month-over-month changes, a six-month clicks chart, a written summary, a quick-win keyword box, and tables of the top queries and pages." loading="lazy" decoding="async">
       </div>
       <p class="inside__caption">The actual output, rendered from the sample plumbing data in the app.</p>
     </div>

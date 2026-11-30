@@ -166,3 +166,45 @@
 .wins__table { table-layout: fixed; }
 .wins__table th.wins__rank,
 .wins__table td.wins__rank { text-align: left; width: 42px; }
+
+/* ---------- Bridge: this list is one box on the client report ---------- */
+.bridge {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding: 20px;
+  border: 1px solid #cfdcf5;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #f5f9ff 0%, #e9f0ff 100%);
+}
+.bridge[hidden] { display: none; }
+.bridge__shot {
+  display: block;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 16px 26px -16px rgba(11, 18, 32, 0.55), 0 0 0 1px rgba(11, 18, 32, 0.06);
+}
+.bridge__shot img { display: block; width: 100%; height: auto; }
+.bridge__kicker {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-deep);
+}
+.bridge h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 20px; letter-spacing: -0.02em; }
+.bridge p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--body); max-width: 700px; }
+.bridge__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.bridge__fine { font-size: 12px; color: var(--muted); }
+.bridge__fine a { color: var(--brand-deep); font-weight: 600; }
+
+@media (max-width: 680px) {
+  .bridge { grid-template-columns: 1fr; padding: 18px; gap: 0; }
+  .bridge__shot { display: none; }
+  .bridge__cta { margin-top: 16px; }
+  .bridge__cta .btn { width: 100%; justify-content: center; }
+}

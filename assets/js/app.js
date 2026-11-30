@@ -1181,6 +1181,53 @@
 
   /* ---------------- boot ---------------- */
 
+  /* Arriving from the free quick-win finder: the CSV the visitor dropped there
+     is waiting in this tab's sessionStorage, so the report opens with their own
+     numbers instead of the sample. Only applied to an untouched sample client,
+     so a real workspace is never overwritten. */
+  function applyHandoff() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("from") !== "quickwins") return false;
+    var raw = null;
+    try {
+      raw = JSON.parse(window.sessionStorage.getItem("reportly.handoff.csv") || "null");
+      window.sessionStorage.removeItem("reportly.handoff.csv");
+    } catch (err) {
+      raw = null;
+    }
+    if (!raw || !raw.length) return false;
+    var client = Store.activeClient(ws);
+    if (!client || !client.source || client.source.kind !== "preset") return false;
+    var files = [];
+    raw.forEach(function (item) {
+      if (!item || typeof item.text !== "string" || !item.text.length) return;
+      files.push(new File([item.text], item.name || "search-console.csv", { type: "text/csv" }));
+    });
+    if (!files.length) return false;
+    importFiles(files, false);
+    window.setTimeout(function () {
+      toast("Your CSV is in the report. Set the client name on the left, then Export PDF.");
+    }, 1600);
+    return true;
+  }
+
+  /* ?import=1 from the landing hero: open the edit panel and point at the drop
+     zone, so "test with my CSV" is two taps on a phone instead of a hunt. */
+  function focusImport() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("import") !== "1") return;
+    window.setTimeout(function () {
+      var body = byId("panelBody");
+      if (body && body.classList.contains("is-collapsed")) openPanel();
+      var zone = byId("dropzone");
+      if (!zone) return;
+      var rect = zone.getBoundingClientRect();
+      var visible = rect.top >= 0 && rect.bottom <= (window.innerHeight || 0);
+      if (!visible && zone.scrollIntoView) zone.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (zone.focus) zone.focus({ preventScroll: true });
+    }, 120);
+  }
+
   function seedInitial() {
     if (!ws.clients.length) {
       var client = Store.presetClient("plumbing");
@@ -1224,6 +1271,7 @@
     applyUrlParams();
     saveNow();
     renderAll();
+    if (!applyHandoff()) focusImport();
 
     if (!Store.save(ws)) {
       toast("This browser is blocking local storage. Your work will not be saved between visits.");
