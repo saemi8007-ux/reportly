@@ -1133,11 +1133,13 @@ table.compare .dim { color: var(--muted); font-size: 13px; }
 }
 
 .pain__grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pain__grid--six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .guide-card--free { border-style: dashed; border-color: rgba(31, 91, 224, 0.4); background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%); }
 .guide-card--free .guide-card__kicker { color: var(--brand-deep); }
 
 @media (max-width: 1080px) {
   .pain__grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pain__grid--six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .noup { grid-template-columns: 1fr; }
@@ -1145,4 +1147,5 @@ table.compare .dim { color: var(--muted); font-size: 13px; }
 }
 @media (max-width: 600px) {
   .pain__grid--four { grid-template-columns: 1fr; }
+  .pain__grid--six { grid-template-columns: 1fr; }
 }
