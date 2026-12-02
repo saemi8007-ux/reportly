@@ -270,6 +270,10 @@ button, input, textarea, select {
 .footer__findstack a { color: rgba(255, 255, 255, 0.62); }
 .footer__findstack a:hover { color: #fff; }
 
+.footer__lifto { margin-top: 16px; }
+.footer__lifto a { display: inline-block; line-height: 0; }
+.footer__lifto img { display: block; width: 200px; height: 54px; }
+
 @media (max-width: 860px) {
   .section { padding: 76px 0; }
   .section--tight { padding: 60px 0; }

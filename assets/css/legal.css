@@ -60,6 +60,10 @@
   line-height: 1.65;
 }
 .legal__findstack { margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+.legal__lifto { margin-top: 14px; }
+.legal__lifto a { display: inline-block; line-height: 0; }
+.legal__lifto img { display: block; width: 200px; height: 54px; }
 .legal__footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 20px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 .notfound { text-align: center; padding: 120px 0 140px; }
