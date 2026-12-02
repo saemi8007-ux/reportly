@@ -266,6 +266,9 @@ button, input, textarea, select {
   font-size: 13px;
   flex-wrap: wrap;
 }
+.footer__findstack { margin-top: 18px; font-size: 13px; }
+.footer__findstack a { color: rgba(255, 255, 255, 0.62); }
+.footer__findstack a:hover { color: #fff; }
 
 @media (max-width: 860px) {
   .section { padding: 76px 0; }
