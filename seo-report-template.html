@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Report Template: The One-Page Monthly Report - Reportly</title>
+<meta name="description" content="A monthly SEO report template for freelancers: four KPIs with real deltas, a six-month trend, top queries and pages, quick wins, and two paragraphs of commentary on one A4 page.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/seo-report-template.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="SEO report template: one A4 page, eight sections">
+<meta property="og:description" content="What belongs on a monthly SEO report, what to leave off, a downloadable example page, and the shortest path from a Search Console export to a branded PDF.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/seo-report-template.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEO report template: one A4 page, eight sections">
+<meta name="twitter:description" content="What belongs on a monthly SEO report, what to leave off, a downloadable example page, and the shortest path from a Search Console export to a branded PDF.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should a monthly SEO report include?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Eight blocks are enough: the client and the reporting period, four KPIs with their month-over-month change, a six-month trend, the top queries, the top pages, the quick wins sitting between positions 4 and 15, two paragraphs of commentary, and three things you will do next month. Everything else is an appendix nobody asked for." }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should an SEO report be?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For a monthly retainer, one page. A client reads the page that fits on the screen; the second and third page mainly prove that work happened, which the commentary does better in three sentences. Keep the full export in the file you send alongside it, not in the report itself." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the numbers in the template come from?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Google Search Console. Performance, Search results, the previous month, the Queries or Pages tab, then Export and CSV. The interface export stops at 1,000 rows and the property keeps 16 months of data, which is why the template shows the top rows and a six-month trend rather than every keyword." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free version of this template I can download?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The page linked on this guide is the sample report exported from the app, with synthetic sample data clearly labelled as such on the sheet. Download it, keep the section order, and replace the figures with your client's export. Nothing is emailed to you and no account is needed to look at it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I rebuild the template in Google Sheets, Excel or Word?",
+      "acceptedAnswer": { "@type": "Answer", "text": "You can, and many freelancers do. A spreadsheet template gives you the KPI table quickly and leaves the layout, the chart and the printing to you; a document template gives you the layout and leaves the numbers to copy by hand. The structure below is the same in either case, which is why it is worth fixing before you choose the tool." }
+    },
+    {
+      "@type": "Question",
+      "name": "What should be left out of an SEO report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Four things: every row of the export pasted in as an appendix, screenshots of the tools you used, metrics that no decision depends on, and any sentence you could not explain out loud to the client in one line. If a number does not change what you will do next month, it belongs in the file, not on the page." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "SEO report template", "item": "https://saemi8007-ux.github.io/reportly/seo-report-template.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#compare">Guides</a></li>
+        <li aria-current="page">SEO report template</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Guide &middot; Monthly SEO report
+      </p>
+      <h1>An SEO report template that fits on one page.</h1>
+      <p class="hero__lede">Most SEO report templates are a spreadsheet with forty rows and no decision in them. This one is a single A4 page: <strong>four KPIs against last month, a six-month trend, the queries and pages that moved, the quick wins already sitting at positions 4 to 15, and two paragraphs in plain words</strong>. Below is the structure, a downloadable example page, and the shortest path from a Search Console export to a finished report each month.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Start the 14-day free trial
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">$29 a month &mdash; subscribe</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Runs in your browser
+      </p>
+      <ul class="hero__facts">
+        <li><strong>1 A4 page</strong><span>per client, per month</span></li>
+        <li><strong>4 KPIs</strong><span>with honest deltas</span></li>
+        <li><strong>6 months</strong><span>of trend behind them</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><b>Free template</b> <span>/ the sample page, as a PDF</span></div>
+    <p class="anchor__copy">The structure below is the sample report exported from the app, filled with synthetic sample data that is labelled as such on the sheet. Download it, keep the section order, and swap in your own numbers.</p>
+    <a class="anchor__link" href="assets/pdf/reportly-sample-report.pdf">Download the example page
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ============ THE EIGHT BLOCKS ============ -->
+<section class="section section--paper" id="structure">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The structure</p>
+      <h2>Eight blocks, in this order, on one page.</h2>
+      <p>The order matters more than the design. A client reads top to bottom and stops when the page stops being about their business, so the numbers come first and the promises last.</p>
+    </div>
+    <div class="prose">
+      <ol>
+        <li><strong>Who, what, when.</strong> Client name, the month covered, the period it is compared against, and your logo or theirs. Without the comparison period a reader cannot tell a good month from a season.</li>
+        <li><strong>Four KPIs, each with its delta.</strong> Clicks, impressions, click-through rate and average position, this month against last. Show the change as a number and an arrow, and never round a fall into a rise: if clicks are down 12%, the page says down 12%.</li>
+        <li><strong>A six-month trend.</strong> One small chart with the last six months of clicks, so a single month is read as part of a line rather than on its own. A month that looks flat is often the third month of a climb.</li>
+        <li><strong>The queries that moved.</strong> Five to eight rows: query, clicks, impressions, average position. Pick the rows that explain the month &mdash; a new page ranking, a brand term rising, a commercial term slipping &mdash; not simply the top eight by clicks.</li>
+        <li><strong>The pages that earned it.</strong> The landing pages behind those clicks, with the same three columns. This is the block a client forwards to their sales team, because it names the page the enquiry came through.</li>
+        <li><strong>Quick wins.</strong> Queries at average positions 4 to 15 with real impressions: close enough to page one that a small push moves them, far enough that the gain is worth the work. Report the position, impressions and clicks from the file; do not estimate the traffic a move would bring.</li>
+        <li><strong>Two paragraphs of commentary.</strong> What changed, and what you did that contributed to it. Written in the client's language, with the numbers as evidence rather than as the subject. This is the part clients quote back at renewal time.</li>
+        <li><strong>Three things next month.</strong> Short, specific, and chosen from the quick-win list. A report that ends in a plan reads as work in progress; a report that ends in a table reads as an invoice.</li>
+      </ol>
+      <div class="callout" style="margin-top:26px">
+        <span class="label">The test to apply before sending</span>
+        <p>Read the page as the client: can you say, in one sentence each, what happened, why it happened and what comes next? If any of the three needs a second sentence, the page is carrying something that belongs in the appendix.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT TO LEAVE OFF ============ -->
+<section class="section section--white">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The other half of a template</p>
+      <h2>What to leave off, on purpose.</h2>
+      <p>A template is a decision about what the client will not see. These four are the usual reasons a report grows past one page.</p>
+    </div>
+    <div class="duo">
+      <div class="pick">
+        <p class="pick__tag">Leave off</p>
+        <h3>The whole export as an appendix</h3>
+        <p>Hundreds of rows prove the export worked, not that the month went well. Send the CSV alongside the report if someone asked for it; keep it out of the page.</p>
+      </div>
+      <div class="pick">
+        <p class="pick__tag">Leave off</p>
+        <h3>Screenshots of the tools you used</h3>
+        <p>A screenshot of an interface tells the client which tool you bought. A two-column table tells them what happened. Same space, different question answered.</p>
+      </div>
+      <div class="pick">
+        <p class="pick__tag">Leave off</p>
+        <h3>Metrics no decision depends on</h3>
+        <p>Domain authority, crawl counts, the number of pages indexed: they belong in a quarterly review, if anywhere. Monthly, they compete with the four numbers that matter.</p>
+      </div>
+      <div class="pick">
+        <p class="pick__tag">Leave off</p>
+        <h3>Sentences you cannot explain out loud</h3>
+        <p>If a line needs a second sentence of jargon to defend it, cut it now. Reports are read months later, by someone who has forgotten the context you had when you wrote it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHERE THE NUMBERS COME FROM ============ -->
+<section class="section section--paper" id="export">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>The data behind the template</p>
+        <h2>Search Console, in four clicks.</h2>
+      </div>
+      <p>No connector, no OAuth screen and no second copy of the numbers. The export is the source, and the template is only a way of laying it out.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <div class="step__top"><span class="step__num">1</span><span class="step__tag">In Search Console</span></div>
+        <h3>Performance, then Search results</h3>
+        <p>Pick the property, open Performance and stay on the Search results tab. Set the date range to the month you are reporting and compare it with the previous month.</p>
+        <div class="step__snippet">Performance &rarr; <span>Search results</span></div>
+      </article>
+      <article class="step">
+        <div class="step__top"><span class="step__num">2</span><span class="step__tag">One tab at a time</span></div>
+        <h3>Queries, then Pages</h3>
+        <p>Export the Queries tab and the Pages tab as CSV. The interface export stops at 1,000 rows per export and keeps 16 months of history, so the file is already an extract rather than the whole history.</p>
+        <div class="step__mini"><span class="step__dot"></span><span><b>1,000</b> rows &middot; <b>16</b> months</span></div>
+      </article>
+      <article class="step">
+        <div class="step__top"><span class="step__num">3</span><span class="step__tag">In the template</span></div>
+        <h3>Drop, check, write, send</h3>
+        <p>The KPIs, the trend, the top rows and the quick-win list come from the file. The commentary does not: the numbers can be generated, but the two paragraphs that explain them are the reason the client keeps paying.</p>
+        <div class="step__mini"><span class="step__dot"></span><span>CSV in &middot; <b>page out</b></span></div>
+      </article>
+    </div>
+    <p class="footnote">Search Console export limits and the 16-month window were read from Google's Search Console help pages in December 2026. The interface export is a CSV, an Excel file or a Sheets copy; the API and the bulk export have their own, larger limits.</p>
+  </div>
+</section>
+
+<!-- ============ FORMATS ============ -->
+<section class="section section--white" id="formats">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Where to keep the template</p>
+      <h2>Four places the same page can live.</h2>
+      <p>The structure above does not care what produces it. What changes is how much of the month you spend doing the layout again.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ways to keep a monthly SEO report template</caption>
+        <thead>
+          <tr>
+            <th scope="col">Format</th>
+            <th scope="col">What you get</th>
+            <th scope="col">What it costs</th>
+            <th scope="col">What you still do by hand</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Spreadsheet template</th>
+            <td>A KPI table and a chart you keep per client</td>
+            <td>Your time</td>
+            <td>Paste the totals, rebuild the chart, lay out the page for printing</td>
+          </tr>
+          <tr>
+            <th scope="row">Word or Docs template</th>
+            <td>A layout that looks the same every month</td>
+            <td>Your time</td>
+            <td>Copy four figures and a table, redo the chart, re-export the PDF</td>
+          </tr>
+          <tr>
+            <th scope="row">Reporting platform</th>
+            <td>Connected data sources, scheduled delivery, dashboards</td>
+            <td>$139 to $200 a month at ten clients (DashThis, AgencyAnalytics)</td>
+            <td>Write the commentary; layout the report if it is not a dashboard</td>
+          </tr>
+          <tr>
+            <th scope="row">Reportly</th>
+            <td>The page above, from the CSV, with your logo and colour</td>
+            <td>$29 a month for ten clients</td>
+            <td>Export the CSV and write the two paragraphs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare__note">DashThis at ten dashboards is $139 a month on annual billing ($164 monthly); AgencyAnalytics at ten clients is $200 a month on annual billing ($250 monthly). Prices read from the vendors' pricing pages in December 2026 &mdash; check them before quoting anything to a client.</p>
+    <div class="verdict" style="margin-top:28px">
+      <strong>The template is the cheap part.</strong> Every row above can produce a page that looks like the one in the download. The difference is whether you rebuild it from scratch each month or fill it from the export.
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT FILLS ============ -->
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Filling the template</p>
+      <h2>The client card is set once. The CSV changes every month.</h2>
+      <p>Reportly keeps the parts of the template that do not change &mdash; name, logo, brand colour, agency line &mdash; and fills the parts that do.</p>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>One card per client.</strong> Name, agency name, brand colour and an optional logo, downscaled to 240 pixels so it prints cleanly. Every month reuses it.</li>
+        <li><strong>One drop per month.</strong> A Queries CSV and a Pages CSV can be dropped together; each file is recognised from its header and the two land side by side on the same page. A previous-month export is optional and, when you add it, turns the deltas into real comparisons rather than estimates.</li>
+        <li><strong>A first draft of the commentary.</strong> On import the summary is written from the numbers &mdash; clicks and their change, impressions, CTR, average position, the leading quick win &mdash; and marked as auto-written, so a note you typed is never overwritten.</li>
+        <li><strong>One page out.</strong> Print to PDF with the A4 stylesheet, or export a single self-contained HTML file the client can open offline. Paid plans carry no &ldquo;Made with Reportly&rdquo; line in the footer.</li>
+      </ul>
+      <p>None of it is uploaded: the workspace lives in the browser's local storage on your machine, and the report is generated there too. The app never logs in to Search Console, so the export stays a step you take each month &mdash; the template removes the layout, not the source of truth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--white" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>What people ask about this template.</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What should a monthly SEO report include?</summary>
+        <p>Eight blocks are enough: the client and the reporting period, four KPIs with their month-over-month change, a six-month trend, the top queries, the top pages, the quick wins sitting between positions 4 and 15, two paragraphs of commentary, and three things you will do next month. Everything else is an appendix nobody asked for.</p>
+      </details>
+      <details>
+        <summary>How long should an SEO report be?</summary>
+        <p>For a monthly retainer, one page. A client reads the page that fits on the screen; the second and third page mainly prove that work happened, which the commentary does better in three sentences. Keep the full export in the file you send alongside it, not in the report itself.</p>
+      </details>
+      <details>
+        <summary>Where do the numbers in the template come from?</summary>
+        <p>Google Search Console. Performance, Search results, the previous month, the Queries or Pages tab, then Export and CSV. The interface export stops at 1,000 rows and the property keeps 16 months of data, which is why the template shows the top rows and a six-month trend rather than every keyword.</p>
+      </details>
+      <details>
+        <summary>Is there a free version of this template I can download?</summary>
+        <p>Yes. The page linked on this guide is the sample report exported from the app, with synthetic sample data clearly labelled as such on the sheet. Download it, keep the section order, and replace the figures with your client's export. Nothing is emailed to you and no account is needed to look at it.</p>
+      </details>
+      <details>
+        <summary>Can I rebuild the template in Google Sheets, Excel or Word?</summary>
+        <p>You can, and many freelancers do. A spreadsheet template gives you the KPI table quickly and leaves the layout, the chart and the printing to you; a document template gives you the layout and leaves the numbers to copy by hand. The structure below is the same in either case, which is why it is worth fixing before you choose the tool.</p>
+      </details>
+      <details>
+        <summary>What should be left out of an SEO report?</summary>
+        <p>Four things: every row of the export pasted in as an appendix, screenshots of the tools you used, metrics that no decision depends on, and any sentence you could not explain out loud to the client in one line. If a number does not change what you will do next month, it belongs in the file, not on the page.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>Next month's report, from the CSV to one page.</h2>
+      <p class="early__lede">Open the app with a sample client, drop in an export and see whether the template fits the way you already report.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Four KPIs, a six-month trend and the quick-win list, from one export</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your logo, your colour, one A4 page, no badge on a paid plan</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ten client slots for $29 a month when you are ready</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">It opens with a sample client. Nothing to install, nothing to sign up for.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Start the 14-day free trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__founding"><b>Founding member:</b> $69 once for lifetime access, ten clients &mdash; first 30 spots. <a href="https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib" data-checkout="founding-once" data-checkout-label="Get lifetime access">Get lifetime access</a></p>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="dashthis-alternative.html">DashThis alternative</a></li>
+          <li><a href="swydo-alternative.html">Swydo alternative</a></li>
+          <li><a href="whatagraph-alternative.html">Whatagraph alternative</a></li>
+          <li><a href="agencyanalytics-vs-dashthis.html">AgencyAnalytics vs DashThis</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+          <li><a href="seo-report-template.html">SEO report template</a></li>
+          <li><a href="white-label-seo-report.html">White-label SEO reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and product details checked December 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+    <p class="footer__findstack"><a href="https://findstack.com/products/reportly/reviews" target="_blank" rel="noopener">Reportly on Findstack</a></p>
+    <p class="footer__lifto"><a href="https://liftoapp.com/product/reportly" target="_blank" rel="noopener noreferrer"><img src="https://liftoapp.com/badges/featured-dark.svg" alt="Featured on Lifto" width="200" height="54" /></a></p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>
