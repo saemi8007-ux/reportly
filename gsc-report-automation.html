@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSC Report Automation: What Can Actually Be Automated - Reportly</title>
+<meta name="description" content="A Search Console report is three jobs: collect, lay out, deliver. Which GSC report automation is real, which needs a server, and what each route costs at ten clients.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/gsc-report-automation.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="GSC report automation: three jobs, two of them automated">
+<meta property="og:description" content="Collection and delivery can run without you. The layout is the hour nobody bills. Five routes compared, what breaks first, and where a browser page fits.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/gsc-report-automation.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GSC report automation: three jobs, two of them automated">
+<meta name="twitter:description" content="Collection and delivery can run without you. The layout is the hour nobody bills. Five routes compared, what breaks first, and where a browser page fits.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I automate a Search Console report without a developer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Two of the three jobs, yes. A Data Studio (the name Looker Studio went back to in April 2026) schedule sends a PDF of a report built on a Search Console connector, on the free tier: one schedule per report, once a day, up to 50 recipients. A reporting platform does the same three jobs for a monthly fee. Laying the page out so a client reads it still needs either a template on one of those platforms or a tool like Reportly that assembles the page from your export." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Reportly connect to Search Console or email the report for me?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No to both, and the site does not claim otherwise. It is a static page that runs in your browser: you export the CSV from Search Console and drop it in, then print or export the finished page and send it through your own email. Nothing is fetched, nothing is scheduled, and no credential for a client property exists to expire." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much of a Search Console export can I actually get?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The interface export stops at 1,000 rows per download, and a property keeps 16 months of data. The Search Console API returns far more rows for the same query, which is why automated collection tends to be API-based. If a report needs a two-year trend, that cannot be backfilled: the data no longer exists in the property." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does automating a search report cost at ten clients?",
+      "acceptedAnswer": { "@type": "Answer", "text": "On the free Data Studio tier, nothing. Pro is $9 per user per project per month. Reporting platforms run from $69 a month for ten data sources on Swydo to $139 for ten dashboards on DashThis and $200 for ten clients on AgencyAnalytics, both billed annually at those figures. Reportly is $29 a month for ten clients, or $69 once for lifetime access while the founding spots last." }
+    },
+    {
+      "@type": "Question",
+      "name": "What breaks first when a report runs on a schedule?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The credential, then the quota. A connector holds a login for each property, and when a client moves site or a token is revoked the report keeps arriving with empty numbers instead of failing loudly. Data Studio also counts scheduled recipients against a quota of 200 a day and 800 a month on an individual account, 500 and 3,000 on Google Workspace, and the account stops sending without telling you." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I automate only the page and keep my own delivery?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, and that is the split this product is built for. Keep the export and the send, which take about ten minutes, and drop the layout, which takes the afternoon. You still have a file in your own mailbox that shows exactly what the client received." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "GSC report automation", "item": "https://saemi8007-ux.github.io/reportly/gsc-report-automation.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#compare">Guides</a></li>
+        <li aria-current="page">GSC report automation</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Guide &middot; Automation
+      </p>
+      <h1>GSC report automation: three jobs, and only two of them run without you.</h1>
+      <p class="hero__lede">&ldquo;Automate the Search Console report&rdquo; is usually three jobs at once: pull the numbers out, lay them out as something a client reads, and put it in their inbox on the first of the month. Collection and delivery can run without you today, on a free tier or a monthly bill. The layout is the part that still waits for a person &mdash; and the part that eats the afternoon. A browser page does that step with no login and no server: <strong>$29 a month for ten clients</strong>, or $69 once while the founding spots last.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Start the 14-day free trial
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Runs in your browser
+      </p>
+      <ul class="hero__facts">
+        <li><strong>3 jobs</strong><span>collect, lay out, deliver</span></li><li><strong>1,000 rows</strong><span>the export cap</span></li><li><strong>16 months</strong><span>kept by Search Console</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><s>Manual</s> <b>four steps</b></div>
+    <p class="anchor__copy">The step this product automates is the layout: a Search Console CSV in, a branded A4 page out. The generator guide walks the four steps and what it refuses to read.</p>
+    <a class="anchor__link" href="seo-report-generator.html">See the layout step
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+
+<!-- ============ THE THREE JOBS ============ -->
+<section class="section section--paper" id="jobs">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The three jobs</p>
+      <h2>One phrase, three separate jobs.</h2>
+      <p>They fail in different ways, they are bought separately, and only two of them need to happen while you are not looking.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The three jobs inside a Search Console report and whether each can run unattended</caption>
+        <thead>
+          <tr>
+            <th scope="col">Job</th>
+            <th scope="col">What it involves</th>
+            <th scope="col">Runs without you?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1. Collect</th>
+            <td>Getting the rows: an API call per property, or a CSV export from Performance &rsaquo; Search results.</td>
+            <td>Yes &mdash; a credential you have to keep alive, or a download you do by hand.</td>
+          </tr>
+          <tr>
+            <th scope="row">2. Lay out</th>
+            <td>Four KPIs, a trend, the top queries and pages, the quick wins, your commentary, your logo, one A4 page.</td>
+            <td>Only when something other than a person assembles it.</td>
+          </tr>
+          <tr>
+            <th scope="row">3. Deliver</th>
+            <td>A PDF in an inbox on a date, or a link the client has to remember to open.</td>
+            <td>Yes &mdash; a sending account and a schedule.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout" style="margin-top:26px">
+      <span class="label">The middle job is the one that eats the month</span>
+      <p>A server can fetch and send. It cannot decide which sentence belongs above those clicks, and it will not notice that the top query changed. Automating the layout means the page is assembled for you and the judgement stays yours &mdash; which is a different claim from &ldquo;the report writes itself&rdquo;, and a more useful one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROUTES ============ -->
+<section class="section section--white">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Routes</p>
+      <h2>Five routes, and what each one actually automates.</h2>
+      <p>Every route below produces something a client reads once a month. What differs is how many of the three jobs leave your desk, and what the leaving costs.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Five ways to automate a Search Console report, what each automates and what each costs at ten clients</caption>
+        <thead>
+          <tr>
+            <th scope="col">Route</th>
+            <th scope="col">Automates</th>
+            <th scope="col">At ten clients</th>
+            <th scope="col">First thing to break</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Data Studio schedule (free)</th>
+            <td>Collect and deliver: a report built on a Search Console connector, emailed as a PDF on a schedule.</td>
+            <td>Nothing.</td>
+            <td>One schedule per report, once a day, 50 recipients.</td>
+          </tr>
+          <tr>
+            <th scope="row">Data Studio Pro</th>
+            <td>The same, with up to 200 schedules per report, hourly delivery and no email quota.</td>
+            <td>$9 per user per project, per month.</td>
+            <td>Pro is bought through a Google Cloud or Workspace organisation, not a personal account.</td>
+          </tr>
+          <tr>
+            <th scope="row">All-in-one reporting platform</th>
+            <td>All three: integrations, templates and scheduled delivery in one bill.</td>
+            <td>$69 (Swydo, ten sources) up to $200 (AgencyAnalytics, annual, ten clients).</td>
+            <td>The bill, and a template that belongs to the platform rather than to you.</td>
+          </tr>
+          <tr>
+            <th scope="row">Your own script</th>
+            <td>All three, in theory: API to a sheet, a template, a scheduled mail.</td>
+            <td>$0 in cash, hours in upkeep.</td>
+            <td>The token expires quietly, or the mail starts landing in spam.</td>
+          </tr>
+          <tr>
+            <th scope="row">Reportly</th>
+            <td class="us"><strong>The layout only</strong>: a CSV in, a branded A4 page out, PDF or offline HTML.</td>
+            <td class="us"><strong>$29</strong> a month for ten clients, or $69 once.</td>
+            <td>Nothing scheduled &mdash; you still export the CSV and send the file.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare__note">Scheduling limits, the free-tier quotas and the Pro price are from Google&rsquo;s Data Studio documentation, checked December 2026. Swydo, DashThis and AgencyAnalytics prices are the figures printed across this site&rsquo;s comparison pages, checked December 2026; Reportly prices are the two on every page.</p>
+    <div class="verdict" style="margin-top:28px">
+      <strong>There is no single winner here.</strong> If you sell a dashboard a client logs into, a platform is the right bill and this product is the wrong tool &mdash; each comparison page says so in its own words. If the deliverable is one page a month, the cheapest automation is the one that removes the layout and leaves you the ten minutes of export and send.
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT BREAKS ============ -->
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The honest part</p>
+      <h2>What breaks first, in the order it usually does.</h2>
+      <p>Automation does not remove the work; it moves the work to the day something stops working. This is the list of things that stop.</p>
+    </div>
+    <div class="prose">
+      <h3>1. The credential</h3>
+      <p>A connector holds a login for each property. When a client moves their site, offboards the account that granted access, or Google revokes a refresh token after a password change, the schedule keeps running and the numbers go to zero. Nothing errors. The client reads an empty report on the second of the month and asks what happened.</p>
+
+      <h3>2. The quota</h3>
+      <p>Data Studio counts scheduled recipients per sender account: 200 a day and 800 a month on an individual account, 500 and 3,000 on Google Workspace, and no limit on Pro. There is no screen that shows how close you are. When the line is crossed the emails simply stop, which is the one failure mode that looks exactly like nothing being wrong.</p>
+
+      <h3>3. The 1,000-row cap</h3>
+      <p>The interface export stops at 1,000 rows, so the long tail &mdash; often the part where the opportunity is &mdash; never reaches a report built from a download. The API returns far more, which is why any serious collection step is API-based rather than export-based.</p>
+
+      <h3>4. The 16-month window</h3>
+      <p>A property keeps 16 months of data. A report that suddenly needs a two-year trend cannot be backfilled, no matter which tool is asked for it; the honest answer is that the comparison does not exist yet.</p>
+
+      <h3>5. The layout</h3>
+      <p>Every month, every client, one more chance to print last month&rsquo;s logo, leave the previous month&rsquo;s name in the header, or paste the wrong table under the right heading. This is the failure that automation in this category usually does not cover, because most tools stop at the dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE HOUR ============ -->
+<section class="section section--white">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The arithmetic</p>
+      <h2>The hour nobody bills.</h2>
+      <p>Layout is invisible work: it never appears on an invoice, and every minute of it is a minute not spent on a client&rsquo;s site.</p>
+    </div>
+    <div class="prose">
+      <p>Run it on a modest assumption &mdash; eight clients, forty minutes of assembling the page for each, once a month. That is five hours and twenty minutes a month, or about sixty-four hours a year, spent producing a document that is thrown away twelve times a year. Automating collection and delivery leaves every one of those hours exactly where it was.</p>
+      <p>The app takes the mechanical part of it. Dropping the export fills the four KPIs and their change, the six-month trend, the top queries and pages, and the quick-win list for positions 4 to 15. The brand colour, logo and agency line are already on the client card from the first month. Printing returns the A4 page; Export HTML returns a single file a client can open offline. What is left to write is the part that made the retainer worth paying for.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHERE IT FITS ============ -->
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Where this fits</p>
+      <h2>Automate the page, keep the ten minutes.</h2>
+      <p>The split is deliberate, so it is worth stating plainly on both sides.</p>
+    </div>
+    <div class="duo">
+      <div class="pick pick--us">
+        <p class="pick__tag">Automates</p>
+        <h3>The page, from a CSV</h3>
+        <p>Client card, brand colour, logo, four KPIs with deltas, a six-month trend, the top rows, the quick wins and the two paragraphs you edited &mdash; arranged on one A4 sheet and printed or exported as one file.</p>
+      </div>
+      <div class="pick pick--alt">
+        <p class="pick__tag">Does not automate</p>
+        <h3>Collection or delivery</h3>
+        <p>No Search Console login, no OAuth token, no scheduled email. If those two are the parts you want gone, use a Data Studio schedule or a reporting platform and use this for the page &mdash; or use neither and keep one bill.</p>
+      </div>
+      <div class="pick pick--us">
+        <p class="pick__tag">Why no server</p>
+        <h3>Nothing to expire</h3>
+        <p>There is no credential to revoke, no quota to hit, and no copy of a client&rsquo;s export outside the tab it was dropped in. The failure modes in the section above mostly need a server to exist.</p>
+      </div>
+      <div class="pick pick--alt">
+        <p class="pick__tag">What it costs you</p>
+        <h3>Two steps a month</h3>
+        <p>Export the CSV; send the file. About ten minutes for a portfolio of ten, and you keep a copy of exactly what the client received &mdash; which is the first thing anyone asks for when a number is disputed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--paper" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>Questions about automating the report.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Can I automate a Search Console report without a developer?</summary>
+        <p>Two of the three jobs, yes. A Data Studio (the name Looker Studio went back to in April 2026) schedule sends a PDF of a report built on a Search Console connector, on the free tier: one schedule per report, once a day, up to 50 recipients. A reporting platform does the same three jobs for a monthly fee. Laying the page out so a client reads it still needs either a template on one of those platforms or a tool like Reportly that assembles the page from your export.</p>
+      </details>
+      <details>
+        <summary>Does Reportly connect to Search Console or email the report for me?</summary>
+        <p>No to both, and the site does not claim otherwise. It is a static page that runs in your browser: you export the CSV from Search Console and drop it in, then print or export the finished page and send it through your own email. Nothing is fetched, nothing is scheduled, and no credential for a client property exists to expire.</p>
+      </details>
+      <details>
+        <summary>How much of a Search Console export can I actually get?</summary>
+        <p>The interface export stops at 1,000 rows per download, and a property keeps 16 months of data. The Search Console API returns far more rows for the same query, which is why automated collection tends to be API-based. If a report needs a two-year trend, that cannot be backfilled: the data no longer exists in the property.</p>
+      </details>
+      <details>
+        <summary>What does automating a search report cost at ten clients?</summary>
+        <p>On the free Data Studio tier, nothing. Pro is $9 per user per project per month. Reporting platforms run from $69 a month for ten data sources on Swydo to $139 for ten dashboards on DashThis and $200 for ten clients on AgencyAnalytics, both billed annually at those figures. Reportly is $29 a month for ten clients, or $69 once for lifetime access while the founding spots last.</p>
+      </details>
+      <details>
+        <summary>What breaks first when a report runs on a schedule?</summary>
+        <p>The credential, then the quota. A connector holds a login for each property, and when a client moves site or a token is revoked the report keeps arriving with empty numbers instead of failing loudly. Data Studio also counts scheduled recipients against a quota of 200 a day and 800 a month on an individual account, 500 and 3,000 on Google Workspace, and the account stops sending without telling you.</p>
+      </details>
+      <details>
+        <summary>Can I automate only the page and keep my own delivery?</summary>
+        <p>Yes, and that is the split this product is built for. Keep the export and the send, which take about ten minutes, and drop the layout, which takes the afternoon. You still have a file in your own mailbox that shows exactly what the client received.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>Try the layout step on your own export.</h2>
+      <p class="early__lede">Open the app, drop a Search Console CSV, and compare the page with the afternoon you usually spend on one. No card, no signup, nothing uploaded.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One A4 page from a Search Console export</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your logo, your colour, your agency line</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup, no upload, no badge on a paid plan</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">It opens with a sample client. Nothing to install, nothing to sign up for.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Start the 14-day free trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__founding"><b>Founding member:</b> $69 once for lifetime access, ten clients &mdash; first 30 spots. <a href="https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib" data-checkout="founding-once" data-checkout-label="Get lifetime access">Get lifetime access</a></p>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="dashthis-alternative.html">DashThis alternative</a></li>
+          <li><a href="swydo-alternative.html">Swydo alternative</a></li>
+          <li><a href="whatagraph-alternative.html">Whatagraph alternative</a></li>
+          <li><a href="agencyanalytics-vs-dashthis.html">AgencyAnalytics vs DashThis</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+          <li><a href="seo-report-template.html">SEO report template</a></li>
+          <li><a href="white-label-seo-report.html">White-label SEO reports</a></li>
+          <li><a href="client-seo-report-example.html">Client SEO report example</a></li>
+          <li><a href="seo-report-generator.html">SEO report generator</a></li>
+          <li><a href="gsc-report-automation.html">GSC report automation</a></li>
+          <li><a href="monthly-seo-report-for-clients.html">Monthly SEO report for clients</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and product details checked December 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+    <p class="footer__findstack"><a href="https://findstack.com/products/reportly/reviews" target="_blank" rel="noopener">Reportly on Findstack</a></p>
+    <p class="footer__lifto"><a href="https://liftoapp.com/product/reportly" target="_blank" rel="noopener noreferrer"><img src="https://liftoapp.com/badges/featured-dark.svg" alt="Featured on Lifto" width="200" height="54" /></a></p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>
