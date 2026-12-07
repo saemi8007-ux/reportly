@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Report KPIs: the Eight Numbers Worth the Page - Reportly</title>
+<meta name="description" content="Which numbers belong on a monthly SEO report, six that flatter it without answering anything, five deltas that mislead, and what to write when one falls.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/seo-report-kpis.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="SEO report KPIs: eight numbers, and the way each one lies">
+<meta property="og:description" content="Clicks, impressions, CTR, average position, quick wins, top queries, top pages and next actions. What each counts, where it comes from, and what to leave off.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/seo-report-kpis.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEO report KPIs: eight numbers, and the way each one lies">
+<meta name="twitter:description" content="Clicks, impressions, CTR, average position, quick wins, top queries, top pages and next actions. What each counts, where it comes from, and what to leave off.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many KPIs should an SEO report have?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Four on the top row and eight numbers on the page. The top row answers whether the month was better, how much of it was visible, how many people came, and whether the pages we worked on are the ones that moved. Everything past that is evidence, not headline. A page with twenty numbers has not chosen anything, so the client chooses for you &mdash; usually the one number that fell." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is average position the same as a ranking?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is a mean over every search where a page of the site appeared, so it can be a decimal and it can hide two very different situations: one page ranking 3rd for ten queries, or ten pages ranking 1st and 40th. It is a directional number for the whole site, not a rank for a keyword. A single keyword&rsquo;s position is what the position filter on that query shows." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can impressions go up while clicks go down?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because impressions count appearances, not visits. If a new batch of pages starts appearing at positions 30 to 60, impressions rise by tens of thousands and clicks barely move &mdash; and the average position gets worse at the same time. The three numbers are one sentence together: we are being seen for more searches, from further down, and the new visibility has not turned into visits yet." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should branded clicks be reported separately?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If the brand gets searched, yes. Branded clicks respond to a van, a radio spot or a review, not to the work you did on the pages, and mixing them in flatters a month where nothing shipped. Search Console filters the query dimension by a regex, so a brand filter and a non-brand row are two lines of the same export." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is bounce rate an SEO KPI?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is a website metric, not a search one. Search Console does not measure it, and if it comes from an analytics property that does not match the same date range and the same property as the export, the two numbers cannot be read together. Keep it off the search report, or print it with its source on the line." }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I put on the page when a number falls?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The number, the change in absolute terms, the part of the query mix that explains it, and the next action. &ldquo;Clicks fell 12%&rdquo; is a fact the client already suspected; &ldquo;clicks fell 12%, concentrated in two branded queries that stopped being searched, while the service pages gained 9%&rdquo; is a report." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "SEO report KPIs", "item": "https://saemi8007-ux.github.io/reportly/seo-report-kpis.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#compare">Guides</a></li>
+        <li aria-current="page">SEO report KPIs</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Guide &middot; Measurement
+      </p>
+      <h1>An SEO report has room for eight numbers. Choosing them is the report.</h1>
+      <p class="hero__lede">Most monthly reports are a data dump with a headline bolted on: forty rows, six charts, and no sentence that says whether the month was good. The eight numbers below are the ones that survive a skim by somebody who has four minutes and a phone. Each comes with the way it can mislead, and six numbers that are usually on the page but should not be.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Start the 14-day free trial
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Runs in your browser
+      </p>
+      <ul class="hero__facts">
+        <li><strong>8 numbers</strong><span>and where each comes from</span></li><li><strong>6 to leave</strong><span>off the page</span></li><li><strong>1 sentence</strong><span>under every block</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><s>Eight numbers</s> <b>eight blocks</b></div>
+    <p class="anchor__copy">The template puts these numbers in the order a client reads them. This page is about choosing the numbers; that one is about laying them out.</p>
+    <a class="anchor__link" href="seo-report-template.html">See the page they sit on
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+
+<!-- ============ THE EIGHT ============ -->
+<section class="section section--paper" id="eight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The eight</p>
+      <h2>The numbers, what each one counts, and the way it lies.</h2>
+      <p>Five of these come out of a Search Console export and one is a filtered view of it. Two are not numbers at all: a list of next actions and the line that says who prepared the page. That is deliberate &mdash; a report with no actions is a statement, and a statement does not renew a retainer.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The eight numbers on a monthly SEO report, what each counts, its source, and the reading that goes wrong</caption>
+        <thead>
+          <tr>
+            <th scope="col">Number</th>
+            <th scope="col">What it counts</th>
+            <th scope="col">Source</th>
+            <th scope="col">How it lies</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Clicks</th>
+            <td>Visits that started with a click on a Google search result for the site</td>
+            <td>Search Console, Performance report</td>
+            <td>One runaway page can carry the total, so the site looks healthy while nine service pages are flat.</td>
+          </tr>
+          <tr>
+            <th scope="row">Impressions</th>
+            <td>Times a link to the site appeared in results for a search</td>
+            <td>Search Console</td>
+            <td>Grows when new pages appear at position 50. It measures presence, not progress.</td>
+          </tr>
+          <tr>
+            <th scope="row">CTR</th>
+            <td>Clicks divided by impressions, for the same rows and the same dates</td>
+            <td>Search Console</td>
+            <td>Computed across two different query mixes it compares nothing. A brand-heavy month has a different CTR from a discovery month.</td>
+          </tr>
+          <tr>
+            <th scope="row">Average position</th>
+            <td>The mean position of the site&rsquo;s results across the searches it appeared for</td>
+            <td>Search Console</td>
+            <td>Averages a 1st place and a 40th into 20.5, and one new page ranking everywhere drags it without any page improving.</td>
+          </tr>
+          <tr>
+            <th scope="row">Quick-win queries</th>
+            <td>Queries at positions 4 to 15 with real impressions: close enough to move</td>
+            <td>A filtered Search Console export</td>
+            <td>It is a to-do list, not an outcome. A count of them on the top row measures how much work is left, not what was done.</td>
+          </tr>
+          <tr>
+            <th scope="row">Top queries</th>
+            <td>The five queries with the most clicks, and their position</td>
+            <td>Search Console, Queries export</td>
+            <td>The five rows are the top of a table that stops at 1,000 rows; the long tail is not in the file at all.</td>
+          </tr>
+          <tr>
+            <th scope="row">Top pages</th>
+            <td>The four pages with the most clicks</td>
+            <td>Search Console, Pages export</td>
+            <td>A page can carry clicks from queries nobody expected, and a query export hides which page earned them unless you open both.</td>
+          </tr>
+          <tr>
+            <th scope="row">Next actions</th>
+            <td>Three things you will do before the next report, each with a page or a query</td>
+            <td>Your own note, written before the month ends</td>
+            <td>The only block a client can hold you to, which is exactly why it belongs on the page.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare__note">Definitions follow Search Console&rsquo;s own Performance report, checked December 2026: clicks, impressions, CTR and average position are computed over the rows and dates selected, and the export stops at 1,000 rows with 16 months of history. The five-query and four-page counts are what Reportly prints when both exports are dropped in; with one export it prints eight of one kind.</p>
+  </div>
+</section>
+
+<!-- ============ WHICH NUMBER LEADS ============ -->
+<section class="section section--white" id="lead">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The top row</p>
+      <h2>Which number leads depends on the business, not on the tool.</h2>
+      <p>The top row is four numbers the owner would ask for if they rang you. That is a different set for a plumber and a subscription software company, and printing the same four everywhere is the quiet reason clients skim.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The four numbers worth the top row, by client type</caption>
+        <thead>
+          <tr>
+            <th scope="col">Client</th>
+            <th scope="col">The four that lead</th>
+            <th scope="col">The one that explains them</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Local service business</th>
+            <td>Calls, direction requests, calls from the site, service-page clicks</td>
+            <td>Two of those come from the Business Profile, not from Search Console. Say so on the page.</td>
+          </tr>
+          <tr>
+            <th scope="row">Ecommerce</th>
+            <td>Clicks to category pages, clicks to product pages, non-brand clicks, quick-win queries on categories</td>
+            <td>A single bestseller can hide the category work; split the page export by section.</td>
+          </tr>
+          <tr>
+            <th scope="row">B2B lead generation</th>
+            <td>Non-brand clicks, form starts if you track them, service-page impressions, average position on the ten money queries</td>
+            <td>The enquiry lands weeks after the click, so the report measures the top of the funnel and says so.</td>
+          </tr>
+          <tr>
+            <th scope="row">Publisher or content site</th>
+            <td>Clicks, impressions, pages with impressions but no clicks, quick-win queries</td>
+            <td>Clicks per article, not clicks per site, is the number the editor can act on.</td>
+          </tr>
+          <tr>
+            <th scope="row">Subscription software</th>
+            <td>Non-brand clicks, signup-page clicks, impressions on comparison queries, quick-win queries</td>
+            <td>Brand searches belong on a separate line, or the growth looks invented.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="verdict" style="margin-top:28px">
+      <strong>The test for a top row.</strong> Read the four numbers to somebody who did not see the month. If they cannot say whether it was better than last month, one of the four is decoration.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIX THAT DO NOT EARN IT ============ -->
+<section class="section section--paper" id="drop">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Off the page</p>
+      <h2>Six numbers that look like KPIs and are not.</h2>
+      <p>None of these is fake. Each is either a score somebody else invented, a count that moves for reasons the work did not cause, or a metric from a different tool than the one the page is built on.</p>
+    </div>
+    <div class="prose">
+      <h3>1. The number of keywords ranked</h3>
+      <p>It changes when the tool&rsquo;s index changes, when a page&rsquo;s position crosses whatever threshold the tool counts, and when you add a tracked keyword. Two tools looking at the same site disagree by hundreds. What the client can act on is the position of the ten queries they care about, printed next to their clicks.</p>
+
+      <h3>2. Domain authority, domain rating, or any score out of 100</h3>
+      <p>These are third-party estimates of link strength, not measurements from Google, and they are comparable only within one vendor&rsquo;s scale. A move from 24 to 27 is not a business outcome. Referring domains won by a page that earns enquiries is.</p>
+
+      <h3>3. An &ldquo;SEO score&rdquo; out of 100</h3>
+      <p>It is a checklist average: title length, meta description, heading order, image alt text. Two sites with the same score can sit at opposite ends of the results page. Print the checklist as a to-do list if you like, but do not put its average where a result should go.</p>
+
+      <h3>4. Total backlinks</h3>
+      <p>A count without referring domains, relevance and the traffic those links carry rewards directories and scrapers. One link from a trade body that the client&rsquo;s customers read is worth more than nine hundred from sites nobody visits, and the total says none of that.</p>
+
+      <h3>5. &ldquo;Traffic value&rdquo;</h3>
+      <p>It multiplies clicks by what those keywords would cost in ads. When average cost per click rises, the number rises with the same traffic &mdash; so it can report growth in a month where nothing improved, and a fall in a month where clicks went up. If you show it, show clicks beside it.</p>
+
+      <h3>6. Bounce rate, from somewhere else</h3>
+      <p>Search Console does not measure it. If it comes from an analytics property whose filters and date range do not match the export, the page mixes two sources and the client cannot reconcile it with anything they see themselves. Either report it on its own page with its source named, or leave it out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIVE DELTAS ============ -->
+<section class="section section--white" id="deltas">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The deltas</p>
+      <h2>Five ways a month-over-month change misleads, before anyone is dishonest.</h2>
+      <p>Every one of these has produced a confident sentence in a real report. Check the five before you write the sentence.</p>
+    </div>
+    <div class="prose">
+      <h3>A different query mix</h3>
+      <p>Impressions up, average position down, clicks flat. Nothing got worse: a batch of new queries entered the table from further down the results. Read the query table before the KPI row.</p>
+
+      <h3>An outlier</h3>
+      <p>One page picked up a mention and now ranks for a term the client&rsquo;s customers do not search. The total looks like a good month; the service pages did not move. Sort the page export by clicks and look at the top row.</p>
+
+      <h3>Two months of different length</h3>
+      <p>Thirty-one days against twenty-eight is ten per cent of difference in every total before any work is counted. Compare per day, or compare the same number of days from each month.</p>
+
+      <h3>A partially covered previous month</h3>
+      <p>If last month&rsquo;s export was pulled on the 28th and this month&rsquo;s on the 1st, the &ldquo;increase&rdquo; includes three days that were never counted. Pull both exports after the month closes, from the same report, with the same filters.</p>
+
+      <h3>A swap that nets out</h3>
+      <p>Clicks flat at 1,200 can mean 400 clicks moved from a page that was replaced to the page that replaced it, which is a good month. It can also mean 400 clicks were lost from a page that broke and another 400 were gained from one that got lucky. The total cannot tell you which; the page table can.</p>
+    </div>
+    <div class="callout">
+      <span class="label">One habit worth keeping</span>
+      <p>Write the sentence before you look at the diff. Then look at the diff and check whether the sentence survives. A report written the other way round tends to describe the numbers instead of the month.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT TO WRITE ============ -->
+<section class="section section--paper" id="write">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Wording</p>
+      <h2>What to write when a number falls.</h2>
+      <p>Three pairs, each with a number from a worked example. The weak version is what a data dump writes; the better one says what happened and what comes next.</p>
+    </div>
+    <div class="prose">
+      <h3>Clicks down, everything else steady</h3>
+      <p><em>Weak:</em> &ldquo;Clicks were down 12% this month.&rdquo;</p>
+      <p><em>Better:</em> &ldquo;Clicks fell 12% (1,840 to 1,620) while impressions held and average position improved from 18.4 to 16.9. The loss is in two branded queries that were searched less often, not in the service pages, which gained 9 clicks between them.&rdquo;</p>
+
+      <h3>Pieces moved, the total did not</h3>
+      <p><em>Weak:</em> &ldquo;Traffic is stable.&rdquo;</p>
+      <p><em>Better:</em> &ldquo;Clicks are flat at 1,210, but 380 of them moved from the old services page to the city page we split out on the 9th. The new page is now the one earning the enquiries, and the old one is a redirect.&rdquo;</p>
+
+      <h3>Positions improved, clicks did not follow yet</h3>
+      <p><em>Weak:</em> &ldquo;Rankings improved.&rdquo;</p>
+      <p><em>Better:</em> &ldquo;Eleven queries moved from positions 11 to 20 into the top ten. The three with the most impressions are emergency drain, boiler service and bathroom fitter; the first is the page we rewrote on the 9th and the other two follow with the same pattern in October.&rdquo;</p>
+    </div>
+    <p class="compare__note" style="margin-top:18px">The figures above are a worked example, not a client&rsquo;s numbers. The shape of the sentence is the part worth copying.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--paper" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>Questions about the numbers.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How many KPIs should an SEO report have?</summary>
+        <p>Four on the top row and eight numbers on the page. The top row answers whether the month was better, how much of it was visible, how many people came, and whether the pages we worked on are the ones that moved. Everything past that is evidence, not headline. A page with twenty numbers has not chosen anything, so the client chooses for you &mdash; usually the one number that fell.</p>
+      </details>
+      <details>
+        <summary>Is average position the same as a ranking?</summary>
+        <p>No. It is a mean over every search where a page of the site appeared, so it can be a decimal and it can hide two very different situations: one page ranking 3rd for ten queries, or ten pages ranking 1st and 40th. It is a directional number for the whole site, not a rank for a keyword. A single keyword&rsquo;s position is what the position filter on that query shows.</p>
+      </details>
+      <details>
+        <summary>Why can impressions go up while clicks go down?</summary>
+        <p>Because impressions count appearances, not visits. If a new batch of pages starts appearing at positions 30 to 60, impressions rise by tens of thousands and clicks barely move &mdash; and the average position gets worse at the same time. The three numbers are one sentence together: we are being seen for more searches, from further down, and the new visibility has not turned into visits yet.</p>
+      </details>
+      <details>
+        <summary>Should branded clicks be reported separately?</summary>
+        <p>If the brand gets searched, yes. Branded clicks respond to a van, a radio spot or a review, not to the work you did on the pages, and mixing them in flatters a month where nothing shipped. Search Console filters the query dimension by a regex, so a brand filter and a non-brand row are two lines of the same export.</p>
+      </details>
+      <details>
+        <summary>Is bounce rate an SEO KPI?</summary>
+        <p>It is a website metric, not a search one. Search Console does not measure it, and if it comes from an analytics property that does not match the same date range and the same property as the export, the two numbers cannot be read together. Keep it off the search report, or print it with its source on the line.</p>
+      </details>
+      <details>
+        <summary>What do I put on the page when a number falls?</summary>
+        <p>The number, the change in absolute terms, the part of the query mix that explains it, and the next action. &ldquo;Clicks fell 12%&rdquo; is a fact the client already suspected; &ldquo;clicks fell 12%, concentrated in two branded queries that stopped being searched, while the service pages gained 9%&rdquo; is a report.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>Put the eight numbers on one page.</h2>
+      <p class="early__lede">Open the app with a Search Console export and the page appears with your logo. No card, no signup, nothing uploaded.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One A4 page from a Search Console export</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your logo, your colour, your agency line</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup, no upload, no badge on a paid plan</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">It opens with a sample client. Nothing to install, nothing to sign up for.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Start the 14-day free trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__founding"><b>Founding member:</b> $69 once for lifetime access, ten clients &mdash; first 30 spots. <a href="https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib" data-checkout="founding-once" data-checkout-label="Get lifetime access">Get lifetime access</a></p>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="dashthis-alternative.html">DashThis alternative</a></li>
+          <li><a href="swydo-alternative.html">Swydo alternative</a></li>
+          <li><a href="whatagraph-alternative.html">Whatagraph alternative</a></li>
+          <li><a href="agencyanalytics-vs-dashthis.html">AgencyAnalytics vs DashThis</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+          <li><a href="seo-report-template.html">SEO report template</a></li>
+          <li><a href="local-seo-report-template.html">Local SEO report template</a></li>
+          <li><a href="white-label-seo-report.html">White-label SEO reports</a></li>
+          <li><a href="client-seo-report-example.html">Client SEO report example</a></li>
+          <li><a href="seo-report-generator.html">SEO report generator</a></li>
+          <li><a href="gsc-report-automation.html">GSC report automation</a></li>
+          <li><a href="monthly-seo-report-for-clients.html">Monthly SEO report for clients</a></li>
+          <li><a href="seo-reporting-tools-for-freelancers.html">Reporting tools for freelancers</a></li>
+          <li><a href="seo-report-kpis.html">SEO report KPIs</a></li>
+          <li><a href="seo-report-frequency.html">How often to send SEO reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and product details checked December 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+    <p class="footer__findstack"><a href="https://findstack.com/products/reportly/reviews" target="_blank" rel="noopener">Reportly on Findstack</a></p>
+    <p class="footer__lifto"><a href="https://liftoapp.com/product/reportly" target="_blank" rel="noopener noreferrer"><img src="https://liftoapp.com/badges/featured-dark.svg" alt="Featured on Lifto" width="200" height="54" /></a></p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>
