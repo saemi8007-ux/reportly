@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Console Clicks vs Sessions: Eight Reasons the Numbers Differ - Reportly</title>
+<meta name="description" content="Clicks are counted in Google's results, sessions on your page. Eight documented reasons the two numbers diverge, which gap is worth chasing, and how to print both.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/search-console-clicks-vs-sessions.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="Search Console clicks vs sessions: why the two numbers never match">
+<meta property="og:description" content="Consent, bots, canonical URLs, time zone, attribution, PDFs, image traffic and tags. The eight documented causes, the threshold, and the caption that ends the argument.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/search-console-clicks-vs-sessions.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Search Console clicks vs sessions: why the two numbers never match">
+<meta name="twitter:description" content="Consent, bots, canonical URLs, time zone, attribution, PDFs, image traffic and tags. The eight documented causes, the threshold, and the caption that ends the argument.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why are Search Console clicks and Analytics sessions different?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because they measure different events. A click is counted in Google&rsquo;s results when somebody selects your link; a session is counted on your site when a page loads and a tracking tag fires. Between those two moments a consent banner can stop the tag, a redirect can add a hop, a third-party browser can strip the referrer, and a bot that analytics filters out can still be in the click count. The totals were never going to match, and Google&rsquo;s own documentation says so." }
+    },
+    {
+      "@type": "Question",
+      "name": "How big a gap is normal?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There is no published normal, but small gaps (under roughly a tenth) are ordinary and not worth a week of investigation. A gap of a quarter or more usually has one dominant cause rather than eight small ones: a missing tag on a section of the site, a consent tool that fires after the page view, a time zone set far from Pacific Time, or a campaign that sent clicks to a URL which redirects." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which one is right?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Neither is wrong, and each is the authority for its own question. Search Console is the source of truth for what happened in Google&rsquo;s results &mdash; impressions, clicks, queries, positions. Analytics is the source of truth for what happened after the landing page &mdash; engagement, events, revenue. Print each for its own question and resist the ratio." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the daily chart shifted by a day?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Search Console labels every day in Pacific Time, in every view except the 24-hour one, and that cannot be changed. Analytics uses the property&rsquo;s own time zone. A site serving Australia, Korea or Europe will see a day-by-day mismatch of several hours&rsquo; worth of traffic at both ends of the range, even when the monthly totals are close." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do PDFs and other files count?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Search Console includes non-HTML results such as PDFs by default when they are shown or clicked in Search. Analytics only counts pages where a tag loaded, so a size guide PDF that earns a thousand clicks a month can be invisible in sessions unless enhanced measurement is on." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I put both numbers on the client report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, side by side, with one line saying they measure different things. Hiding one of them invites the client to find it later and ask why the two disagree; printing both with a caption costs two rows and answers the question before it is asked. What the report should not contain is a percentage called &ldquo;match rate&rdquo;, which implies one of them is wrong." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "Search Console clicks vs sessions", "item": "https://saemi8007-ux.github.io/reportly/search-console-clicks-vs-sessions.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#compare">Guides</a></li>
+        <li aria-current="page">Search Console clicks vs sessions</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Guide &middot; Measurement
+      </p>
+      <h1>Clicks are counted in Google&rsquo;s results. Sessions are counted after your page loads.</h1>
+      <p class="hero__lede">The two numbers describe the same visit from opposite ends, so they will not match and were never meant to. Google&rsquo;s documentation lists eight reasons they diverge; this page is those eight in the order they usually explain a real gap, the threshold at which a gap is worth chasing, and what to write on the client page when the two numbers are printed next to each other.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Start the 14-day free trial
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Runs in your browser
+      </p>
+      <ul class="hero__facts">
+        <li><strong>8 reasons</strong><span>from Google&rsquo;s own list</span></li><li><strong>2&ndash;3 days</strong><span>of lag on the data</span></li><li><strong>1 rule</strong><span>never divide one by the other</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><s>Two numbers</s> <b>one caption</b></div>
+    <p class="anchor__copy">That guide picks the eight numbers a report can carry. This one is about the pair that gets argued over most, and the sentence that ends the argument.</p>
+    <a class="anchor__link" href="seo-report-kpis.html">The page with the caption
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+
+<!-- ============ TWO EVENTS ============ -->
+<section class="section section--paper" id="two-events">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The events</p>
+      <h2>One visit, counted twice, from opposite ends.</h2>
+      <p>A click can exist without a session, and a session can exist without a click. Once you can name those two cases, most of the gap explains itself.</p>
+    </div>
+    <div class="prose">
+      <h3>A click with no session</h3>
+      <p>Somebody taps your result, the page takes four seconds to load and they leave before the tag fires. Somebody taps, the site redirects through three hops and the tag loads on the fourth. Somebody is a bot that Google counts and analytics filters. Somebody declines the cookie banner and the tag never runs. In each case: one click in Search Console, zero sessions in analytics.</p>
+
+      <h3>A session with no click</h3>
+      <p>The opposite happens too, which is why the gap can go the other way. A visitor arrives from Google, leaves, and returns from a bookmark twenty minutes later; that is one click and two sessions, because a session ends after thirty minutes of inactivity by default. The same person opening your site in a second tab is another session. So sessions can exceed clicks in a month, and that is not a data error either.</p>
+
+      <h3>Two clicks, one session</h3>
+      <p>Somebody searches, clicks your category page, comes back to Google, clicks a product page: two clicks, and if the second happens within the session window, one session. A store sees this constantly in the days before a purchase, which is one reason a store&rsquo;s session count sits below its click count.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EIGHT REASONS ============ -->
+<section class="section section--white" id="reasons">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The list</p>
+      <h2>Eight reasons, in the order they usually explain a gap.</h2>
+      <p>This list is adapted from Google&rsquo;s own guidance on comparing the two tools, last updated January 2026 and checked again in December 2026. The direction column is what the reason does to sessions.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Eight documented reasons Search Console clicks and Analytics sessions differ, which way each pushes the count, and the first thing to check</caption>
+        <thead>
+          <tr>
+            <th scope="col">Reason</th>
+            <th scope="col">Direction</th>
+            <th scope="col">What it looks like</th>
+            <th scope="col">Check first</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Tag implementation</th>
+            <td>Sessions down</td>
+            <td>One section of the site has no tag, or a template lost it in a release</td>
+            <td>Open three URLs from the click report and watch whether the page view registers</td>
+          </tr>
+          <tr>
+            <th scope="row">Consent and tracking choice</th>
+            <td>Sessions down</td>
+            <td>The banner loads before the tag; declined visitors are invisible</td>
+            <td>Consent-mode settings, and the share of visitors who decline</td>
+          </tr>
+          <tr>
+            <th scope="row">Time zone</th>
+            <td>Days shift</td>
+            <td>Totals are close, the daily chart is offset by hours</td>
+            <td>Property time zone against Pacific Time</td>
+          </tr>
+          <tr>
+            <th scope="row">Attribution</th>
+            <td>Sessions down</td>
+            <td>A returning visitor&rsquo;s second visit is credited to direct or email</td>
+            <td>Which model the property uses, and how much traffic is &ldquo;direct&rdquo;</td>
+          </tr>
+          <tr>
+            <th scope="row">Canonical URLs</th>
+            <td>Rows differ</td>
+            <td>Variants and filtered URLs appear once in Search Console, many times in analytics</td>
+            <td>The URL list in both tools, sorted by clicks</td>
+          </tr>
+          <tr>
+            <th scope="row">Traffic breakdowns</th>
+            <td>Totals drift</td>
+            <td>Search Console splits web, image, video, news and Discover; analytics splits by channel</td>
+            <td>Whether image or video traffic is inside one total and outside the other</td>
+          </tr>
+          <tr>
+            <th scope="row">Non-HTML pages</th>
+            <td>Sessions down</td>
+            <td>A PDF earns clicks and never appears as a landing page</td>
+            <td>The page report filtered to <code>.pdf</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Bot traffic</th>
+            <td>Sessions down</td>
+            <td>Analytics strips known bots; Search Console does not necessarily</td>
+            <td>The ratio in a month with a promotion, when crawling spikes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare__note">Eight reasons, one page. When a client asks why the numbers differ, the answer is one of these rows, not a general apology about &ldquo;different tools&rdquo;.</p>
+  </div>
+</section>
+
+<!-- ============ HOW BIG ============ -->
+<section class="section section--paper" id="how-big">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The threshold</p>
+      <h2>Which gap deserves a week of work.</h2>
+      <p>A working rule from real reconciliations, not a published benchmark. Treat it as the order in which to look, not as a target.</p>
+    </div>
+    <div class="prose">
+      <h3>Under a tenth</h3>
+      <p>Leave it. Consent, bots, redirects and the session window produce a permanent few per cent, and chasing it costs more than the number is worth. Note it once on the page and move on.</p>
+
+      <h3>A tenth to a quarter</h3>
+      <p>Usually one reason with a name. Check the daily chart first: if the monthly totals are close but the days are offset, it is the time zone and there is nothing to fix. If the days line up and the totals do not, check the tag on one section of the site and the consent share.</p>
+
+      <h3>More than a quarter</h3>
+      <p>Something broke. A release that dropped the tag from a template, a consent tool that started blocking before the page view, a redirect chain from a domain migration, or a campaign that sent paid-looking traffic into an organic report. Find the week it started and read the deploy log for that week.</p>
+    </div>
+    <div class="callout">
+      <span class="label">The direction tells you where to look</span>
+      <p>Sessions below clicks points at the site: tags, consent, bots, non-HTML pages. Sessions above clicks points at the person: returning visits, several tabs, and an attribution model that credits the second visit somewhere else.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKED MONTH ============ -->
+<section class="section section--white" id="worked">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>An illustration</p>
+      <h2>Twelve thousand clicks, ten thousand sessions.</h2>
+      <p>A synthetic month, built to show the arithmetic. The proportions are plausible for a content site with a consent banner; they are not a benchmark for anyone else&rsquo;s site.</p>
+    </div>
+    <div class="prose">
+      <h3>Start with the month</h3>
+      <p>Search Console: 12,400 clicks, 1.9 million impressions, average position 14.2. Analytics: 9,860 sessions from Google organic. The gap is 2,540 visits, about a fifth, which is the &ldquo;one named reason&rdquo; band.</p>
+
+      <h3>Take the reasons in order</h3>
+      <p>Bots: analytics removes known crawlers, Search Console does not always, and the site is crawled daily. Consent: the banner is set to block until a choice is made, and the decline rate sits in the first weeks of the month. Non-HTML: the size-guide PDFs earn several hundred clicks and have no tag. Canonicals: the shop&rsquo;s filter URLs collapse in Search Console and multiply in analytics, which moves rows rather than totals. Time zone: the daily lines are offset by a few hours, and the month totals absorb most of it.</p>
+
+      <h3>The sentence that closes it</h3>
+      <p>&ldquo;Clicks 12,400, sessions 9,860; the difference is consent (blocked before choice), untagged PDFs and known bots, all of which sit on the analytics side, and the daily lines are offset because Search Console reports in Pacific Time.&rdquo; One sentence, no defensiveness, and the client stops looking for a bug.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT TO WRITE ============ -->
+<section class="section section--paper" id="write">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The page</p>
+      <h2>Three sentences for the month the client circles the two numbers.</h2>
+      <p>Every long retainer has one. The report gets better when the sentence is already written before the question arrives.</p>
+    </div>
+    <div class="prose">
+      <h3>&ldquo;These are different measurements, not two versions of one.&rdquo;</h3>
+      <p>Clicks are counted in the search results; sessions are counted on the site. Both are correct for their own question, and the report uses each for what it can answer.</p>
+
+      <h3>&ldquo;The gap this month is mostly consent and bots.&rdquo;</h3>
+      <p>Name the share and the reason. A number without a cause reads as an excuse; a cause without a number reads as a guess. One line, both halves.</p>
+
+      <h3>&ldquo;Nothing here needs fixing; here is what I would fix instead.&rdquo;</h3>
+      <p>Reconciling the gap is not the work. The work is the page that gained impressions and not clicks, or the category that dropped two places. Point at it in the same message and the conversation moves back to the job.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO PRINT ============ -->
+<section class="section section--white" id="print">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The layout</p>
+      <h2>Print both, side by side, with the caption.</h2>
+      <p>Two columns, one date range, one line underneath. It is the least dramatic layout and the one that survives a year of monthly questions.</p>
+    </div>
+    <div class="prose">
+      <h3>The columns</h3>
+      <p>Left: clicks, impressions, CTR, average position, with the month-on-month delta. Right: sessions from Google organic, engaged sessions or conversion rate, and revenue where it exists. Same dates on both, export date in the footer.</p>
+
+      <h3>The caption</h3>
+      <p><i>Clicks are counted in Google Search; sessions are counted on the site. Search Console reports in Pacific Time and excludes rare queries from the table while keeping them in totals. Analytics excludes known bots and visitors who declined tracking.</i> Four clauses, and the argument is over before it starts.</p>
+
+      <h3>What never goes on the page</h3>
+      <p>A &ldquo;match rate&rdquo;, a click-to-session ratio presented as a health score, or a red arrow next to the smaller number. Each implies one tool is failing, so the client spends the meeting on the tool instead of the site.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--paper" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>Questions about the gap.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Why are Search Console clicks and Analytics sessions different?</summary>
+        <p>Because they measure different events. A click is counted in Google&rsquo;s results when somebody selects your link; a session is counted on your site when a page loads and a tracking tag fires. Between those two moments a consent banner can stop the tag, a redirect can add a hop, a third-party browser can strip the referrer, and a bot that analytics filters out can still be in the click count. The totals were never going to match, and Google&rsquo;s own documentation says so.</p>
+      </details>
+      <details>
+        <summary>How big a gap is normal?</summary>
+        <p>There is no published normal, but small gaps (under roughly a tenth) are ordinary and not worth a week of investigation. A gap of a quarter or more usually has one dominant cause rather than eight small ones: a missing tag on a section of the site, a consent tool that fires after the page view, a time zone set far from Pacific Time, or a campaign that sent clicks to a URL which redirects.</p>
+      </details>
+      <details>
+        <summary>Which one is right?</summary>
+        <p>Neither is wrong, and each is the authority for its own question. Search Console is the source of truth for what happened in Google&rsquo;s results &mdash; impressions, clicks, queries, positions. Analytics is the source of truth for what happened after the landing page &mdash; engagement, events, revenue. Print each for its own question and resist the ratio.</p>
+      </details>
+      <details>
+        <summary>Why is the daily chart shifted by a day?</summary>
+        <p>Search Console labels every day in Pacific Time, in every view except the 24-hour one, and that cannot be changed. Analytics uses the property&rsquo;s own time zone. A site serving Australia, Korea or Europe will see a day-by-day mismatch of several hours&rsquo; worth of traffic at both ends of the range, even when the monthly totals are close.</p>
+      </details>
+      <details>
+        <summary>Do PDFs and other files count?</summary>
+        <p>Yes. Search Console includes non-HTML results such as PDFs by default when they are shown or clicked in Search. Analytics only counts pages where a tag loaded, so a size guide PDF that earns a thousand clicks a month can be invisible in sessions unless enhanced measurement is on.</p>
+      </details>
+      <details>
+        <summary>Should I put both numbers on the client report?</summary>
+        <p>Yes, side by side, with one line saying they measure different things. Hiding one of them invites the client to find it later and ask why the two disagree; printing both with a caption costs two rows and answers the question before it is asked. What the report should not contain is a percentage called &ldquo;match rate&rdquo;, which implies one of them is wrong.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>Both numbers, one page, one caption.</h2>
+      <p class="early__lede">Search Console gives the clicks; the report puts them next to the sessions and the revenue without pretending they are the same thing. Fourteen days, no card, nothing uploaded.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One A4 page from a Search Console export</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your logo, your colour, your agency line</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup, no upload, no badge on a paid plan</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">It opens with a sample client. Nothing to install, nothing to sign up for.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Start the 14-day free trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__founding"><b>Founding member:</b> $69 once for lifetime access, ten clients &mdash; first 30 spots. <a href="https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib" data-checkout="founding-once" data-checkout-label="Get lifetime access">Get lifetime access</a></p>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="dashthis-alternative.html">DashThis alternative</a></li>
+          <li><a href="swydo-alternative.html">Swydo alternative</a></li>
+          <li><a href="whatagraph-alternative.html">Whatagraph alternative</a></li>
+          <li><a href="agencyanalytics-vs-dashthis.html">AgencyAnalytics vs DashThis</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+          <li><a href="seo-report-template.html">SEO report template</a></li>
+          <li><a href="local-seo-report-template.html">Local SEO report template</a></li>
+          <li><a href="white-label-seo-report.html">White-label SEO reports</a></li>
+          <li><a href="client-seo-report-example.html">Client SEO report example</a></li>
+          <li><a href="seo-report-generator.html">SEO report generator</a></li>
+          <li><a href="gsc-report-automation.html">GSC report automation</a></li>
+          <li><a href="monthly-seo-report-for-clients.html">Monthly SEO report for clients</a></li>
+          <li><a href="seo-reporting-tools-for-freelancers.html">Reporting tools for freelancers</a></li>
+          <li><a href="seo-report-kpis.html">SEO report KPIs</a></li>
+          <li><a href="seo-report-frequency.html">How often to send SEO reports</a></li>
+          <li><a href="ecommerce-seo-report.html">Ecommerce SEO report</a></li>
+          <li><a href="search-console-clicks-vs-sessions.html">Clicks vs sessions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and product details checked December 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+    <p class="footer__findstack"><a href="https://findstack.com/products/reportly/reviews" target="_blank" rel="noopener">Reportly on Findstack</a></p>
+    <p class="footer__lifto"><a href="https://liftoapp.com/product/reportly" target="_blank" rel="noopener noreferrer"><img src="https://liftoapp.com/badges/featured-dark.svg" alt="Featured on Lifto" width="200" height="54" /></a></p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>

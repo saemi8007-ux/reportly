@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecommerce SEO Report: Categories, Products and the Missing Revenue - Reportly</title>
+<meta name="description" content="How to report SEO for an online store: split category and product pages in Search Console, join revenue on landing pages, handle a sell-out, and drop six numbers.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/ecommerce-seo-report.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="Ecommerce SEO report: the category earns the demand, the product converts it">
+<meta property="og:description" content="Two page types, four questions and one revenue join. What to print for a store each month, where Search Console stops, and the numbers to leave off.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/ecommerce-seo-report.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ecommerce SEO report: the category earns the demand, the product converts it">
+<meta name="twitter:description" content="Two page types, four questions and one revenue join. What to print for a store each month, where Search Console stops, and the numbers to leave off.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should an ecommerce SEO report contain?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Two click rows, one revenue row and one sentence per page type. Category-page clicks and product-page clicks from Search Console, the revenue on the same landing pages from Analytics, and a line under each block saying what changed on the site that month. Store months are decided by stock, price and season much more than by rankings, so a page that only shows clicks reads as a weather report." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I get revenue for an SEO report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not from Search Console &mdash; it has no revenue, cart or conversion dimension. Revenue comes from the analytics property, grouped by landing page, then narrowed to Google organic sessions. Print the source and the attribution model on the page, because the same month read with two models gives two different totals and the client will eventually see the other one." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I split category pages and product pages in Search Console?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, with a page filter using a regex on the page URL. Most catalogue platforms keep category pages on one path (&lt;code&gt;/collections/&lt;/code&gt;, &lt;code&gt;/category/&lt;/code&gt;, &lt;code&gt;/c/&lt;/code&gt;) and products on another (&lt;code&gt;/products/&lt;/code&gt;, &lt;code&gt;/product/&lt;/code&gt;, &lt;code&gt;/p/&lt;/code&gt;). Once the two are separated, save each filter as its own row set and export both; a single blended number hides which half of the store moved." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Search Console show fewer product URLs than my shop has?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because Search Console reports the URL Google treated as canonical and showed in the results, while analytics reports every URL that loaded a tracking tag. Colour and size variants, filtered listings and pages reached through campaign parameters collapse into one row in Search Console and appear many times in Analytics. A shop with 400 products can easily have 4,000 rows in one tool and 900 in the other." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should out-of-stock products stay in the report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, as their own line. A product that goes out of stock keeps its impressions and loses its clicks and its conversion, and hiding it makes the store look healthier than it is. Report the impressions, the drop in clicks, and what replaced the page: a back-in-stock note with product markup, a redirect to the nearest variant, or nothing." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an average position for a category page useful?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only as a direction. A category is a set of queries with different intents, so one mean position blends a ranking of 3 for the brand term with a ranking of 40 for the generic one. Use the category&rsquo;s clicks and its top five queries instead, and keep the position number for the single query you are actually trying to move." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "Ecommerce SEO report", "item": "https://saemi8007-ux.github.io/reportly/ecommerce-seo-report.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#compare">Guides</a></li>
+        <li aria-current="page">Ecommerce SEO report</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Guide &middot; Ecommerce
+      </p>
+      <h1>A store needs two SEO reports: the category that earns the demand, and the product that converts it.</h1>
+      <p class="hero__lede">Search Console will tell you which shelf Google showed and how many people clicked. It will not tell you what anyone bought, and that is the number the client is paid on. This page is what you send instead of the forty-row export: how to split the catalogue, where to join the revenue, what to print in the month a hero product sells out, and the six numbers that make a bad store month look fine.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Start the 14-day free trial
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Runs in your browser
+      </p>
+      <ul class="hero__facts">
+        <li><strong>2 page types</strong><span>with two different jobs</span></li><li><strong>1 join</strong><span>Search Console to revenue</span></li><li><strong>6 numbers</strong><span>to leave off a store report</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><s>Ten rows</s> <b>two jobs</b></div>
+    <p class="anchor__copy">The template is one client, one month, one page. This guide is what changes when that client sells stock and the month is measured in orders.</p>
+    <a class="anchor__link" href="seo-report-template.html">See the page they sit on
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+
+<!-- ============ TWO JOBS ============ -->
+<section class="section section--paper" id="two-jobs">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The split</p>
+      <h2>A category page answers a search. A product page closes it.</h2>
+      <p>They fail for different reasons, they are fixed by different people, and a single line called &ldquo;organic traffic&rdquo; hides which of the two broke.</p>
+    </div>
+    <div class="prose">
+      <h3>The category earns the visit</h3>
+      <p>Somebody types &ldquo;waterproof walking shoes&rdquo; and Google shows a listing page. That page&rsquo;s job is to be the best answer for a whole family of queries, so its numbers are clicks, impressions and the queries it appears for. When it falls, the cause is usually content or internal linking: the listing stopped being the strongest page for the term, or a competitor built a better one.</p>
+
+      <h3>The product earns the order</h3>
+      <p>The same visitor lands on a product next, or searches the model name directly. That page&rsquo;s job is to survive the comparison: price, delivery, stock, the photograph, the review count. Its numbers are clicks and conversion, and when it falls it is often not an SEO problem at all &mdash; it is a stock problem wearing an SEO costume.</p>
+
+      <h3>Why the split changes the sentence</h3>
+      <p>&ldquo;Clicks are down 18%&rdquo; is a store-level fact with no owner. &ldquo;Category clicks are up 6% and product clicks are down 21%, concentrated in the three lines that went out of stock in week two&rdquo; names the cause and the fix in one sentence, and it is the sentence a store owner can act on before the next delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT THE CLIENT ASKS ============ -->
+<section class="section section--white" id="questions">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The page</p>
+      <h2>Four questions, four sources.</h2>
+      <p>A store client asks the same four things every month. Each one lives in a different tool, which is why the report has to join them rather than pick a favourite.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The four questions a store client asks, where each answer lives, and what the report prints</caption>
+        <thead>
+          <tr>
+            <th scope="col">The question</th>
+            <th scope="col">Where the answer lives</th>
+            <th scope="col">What the page prints</th>
+            <th scope="col">What it will not tell you</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Are we visible for what people search to buy?</th>
+            <td>Search Console, Queries and Pages, filtered to the category path</td>
+            <td>Category clicks, the five queries that moved, the pages that gained or lost the most</td>
+            <td>Whether the people who clicked could afford the product</td>
+          </tr>
+          <tr>
+            <th scope="row">Did the visits turn into orders?</th>
+            <td>The analytics property, landing page &times; revenue, narrowed to Google organic</td>
+            <td>Revenue and orders on organic landing pages, with the attribution model named</td>
+            <td>Which search query produced each order</td>
+          </tr>
+          <tr>
+            <th scope="row">Which products lost their place?</th>
+            <td>Search Console, Pages, filtered to the product path, compared month on month</td>
+            <td>The products with the largest click loss, next to their stock status</td>
+            <td>Whether a competitor undercut you, or the page simply stopped being shown</td>
+          </tr>
+          <tr>
+            <th scope="row">Is it the page or the price?</th>
+            <td>Impressions and CTR from Search Console, conversion from analytics</td>
+            <td>Impressions flat, CTR down, conversion flat &mdash; which of the three moved first</td>
+            <td>Anything, if the two tools use different date ranges or time zones</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare__note">Four rows, four sources, one page. The rule that keeps it honest: every number carries the tool and the date range it came from, in the line under the block.</p>
+  </div>
+</section>
+
+<!-- ============ SPLIT THE EXPORT ============ -->
+<section class="section section--paper" id="split">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The export</p>
+      <h2>Split the Page report before you read it.</h2>
+      <p>One filter does most of the work. Matching the path is enough for a first cut; refine it per platform once you know how the shop builds its URLs.</p>
+    </div>
+    <div class="prose">
+      <h3>The two filters</h3>
+      <p>In the Performance report, add a page filter with &ldquo;matches regex&rdquo;, then type the path that belongs to each half of the catalogue. A typical shop:</p>
+      <ul>
+        <li><b>Categories:</b> <code>/collections/</code> or <code>/category/</code> or <code>/c/</code> or <code>/shop/</code></li>
+        <li><b>Products:</b> <code>/products/</code> or <code>/product/</code> or <code>/p/</code> or <code>/item/</code></li>
+      </ul>
+      <p>Save each as its own view and export both. Do the same for the blog path once it exists: editorial clicks behave like neither of the other two, and mixing them in makes every product month look better than it was.</p>
+
+      <h3>What collapses, and why the count is lower</h3>
+      <p>Search Console reports the URL Google treated as canonical. A product with forty colour variants, a listing with six filter combinations, a page reached with campaign parameters: all of it reports under the address Google showed in the results. Analytics does the opposite and counts every URL that loaded the tag. So the shop has 400 products, Search Console has 900 rows and Analytics has 4,000, and nobody is wrong.</p>
+
+      <h3>The filter that finds the money</h3>
+      <p>Sort the product export by click loss, not by clicks. The largest absolute losses in week one are almost always the lines that went out of stock, a template change that dropped internal links, or a redirect that started pointing two products at one page. The top of the click table is the range that was already working; the losses are where the month went.</p>
+    </div>
+    <div class="callout">
+      <span class="label">Working rule</span>
+      <p>Print the category total, the product total and the difference. If the three do not add up to the site total, there is another page type in the export you have not named yet &mdash; the blog, the brand pages, or the old URL pattern that still gets clicks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHERE GSC STOPS ============ -->
+<section class="section section--white" id="limits">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The limits</p>
+      <h2>What Search Console will never tell a store.</h2>
+      <p>Knowing the edge of the tool is what stops a report from implying something it cannot support.</p>
+    </div>
+    <div class="prose">
+      <h3>No revenue, no cart, no stock</h3>
+      <p>Search Console has clicks, impressions, CTR, position, and dimensions such as query, page, country and device. There is no revenue, no order, no add-to-cart and no stock level. Every store report that shows money is joining two tools, and the join has to be visible on the page.</p>
+
+      <h3>No sessions, and no bots filtered</h3>
+      <p>A click is counted when somebody clicks a result in Google. A session is counted when a page on your site loads and a tag fires. The two are not the same event, and Google&rsquo;s own documentation lists the reasons they diverge: consent, attribution, canonical URLs, time zone, non-HTML pages, and bot traffic that analytics removes and Search Console does not.</p>
+
+      <h3>A thousand rows, and not all of them</h3>
+      <p>The interface table stops at 1,000 rows, and rare queries are withheld for privacy while still being counted in the chart totals. For a large catalogue that means the page table is a sample of the long tail with a total that is not the sum of the rows. Say so on the page instead of letting the client add them up.</p>
+
+      <h3>Two to three days of lag</h3>
+      <p>Data for the last two days is preliminary and can change. A store report pulled on the first of the month is missing the tail of the previous month, which is where a late sale usually sits. Export after the month has closed, and print the export date.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOINING REVENUE ============ -->
+<section class="section section--paper" id="join">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The join</p>
+      <h2>Join revenue to the landing page, and show your working.</h2>
+      <p>Three decisions decide whether the revenue row is honest: which channel, which attribution, and which page dimension.</p>
+    </div>
+    <div class="prose">
+      <h3>Channel: Google organic only</h3>
+      <p>Filter to session source Google and medium organic. If the filter is left off, the revenue row includes paid shopping, email and direct, and the SEO report quietly takes credit for the newsletter.</p>
+
+      <h3>Attribution: name it</h3>
+      <p>The default model is the closest thing to a fair comparison with Search Console, which counts every click. Write the model on the page in six words. A client who later reads a different model in the platform will find a smaller number, and the only defence is that your page said which one it used.</p>
+
+      <h3>Page: landing page, not page</h3>
+      <p>Organic revenue grouped by landing page answers &ldquo;what did the pages we work on earn?&rdquo;. Grouped by any page it answers &ldquo;which page was open when they paid&rdquo;, which is a different question and flatters the cart. Use the landing page dimension, then narrow to the category and product paths you already filtered in Search Console, so the two halves of the report cover the same URLs.</p>
+
+      <h3>The line that prevents the argument</h3>
+      <p>Under the revenue block, one small line: <i>Revenue from sessions with source google / medium organic, landing-page dimension, default attribution, month to date, exported 3 December.</i> It costs one row and it ends the conversation about why the numbers differ from the shop dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STOCK ============ -->
+<section class="section section--white" id="stock">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The bad month</p>
+      <h2>The month a hero product sells out.</h2>
+      <p>It happens to every store, usually in the biggest month. The report has one job: show what the search demand did while the page could not sell.</p>
+    </div>
+    <div class="prose">
+      <h3>Three lines, not a paragraph of apology</h3>
+      <p>Impressions on the product and its category: unchanged or up. Clicks: down, with the date the stock fell. Revenue on those landing pages: down by the amount the product used to earn. That is the whole story, and it is not your fault or the client&rsquo;s &mdash; it is a supply fact that belongs in a report because it explains a number the client will otherwise blame on the work.</p>
+
+      <h3>What the page should have done</h3>
+      <p>A sold-out page that keeps its URL keeps its rankings. Marking it unavailable in product structured data, keeping the page live with a back-in-stock note, and linking the nearest alternative all protect the position. Deleting the page or redirecting it to the homepage throws away the ranking that took a year to build, and it is the most common own goal in a catalogue.</p>
+
+      <h3>Report the replacement, not just the loss</h3>
+      <p>If the traffic moved to a sibling product, say so with the number. &ldquo;The line sold out on the 9th; the two alternatives took 62% of its clicks and 41% of its revenue&rdquo; is a report a merchandiser will read. It also proves the internal links work, which is the part you control.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIX TO LEAVE OFF ============ -->
+<section class="section section--paper" id="leave-off">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The trim</p>
+      <h2>Six numbers that flatter a store month.</h2>
+      <p>Each of these appears in store reports because it is easy to produce, and each of them makes the page longer without making a decision easier.</p>
+    </div>
+    <div class="prose">
+      <h3>1. Site-wide impressions</h3>
+      <p>A catalogue shows for hundreds of thousands of searches it will never win. The total rises with every new product page and means nothing. Category impressions, and impressions on the pages you changed, are the numbers with a decision behind them.</p>
+
+      <h3>2. Revenue per click, computed across tools</h3>
+      <p>Dividing revenue from analytics by clicks from Search Console produces a number that looks precise and is built from two different measurements. Print revenue per session from one tool, or revenue per landing page, and leave the cross-tool ratio out.</p>
+
+      <h3>3. Branded clicks as growth</h3>
+      <p>A television spot, a review, a seasonal search: branded clicks respond to everything except the work on the pages. Report them as their own line with the non-brand row next to it, or the month looks successful because the brand was on the radio.</p>
+
+      <h3>4. Average order value inside an organic report</h3>
+      <p>It is a merchandising and pricing metric. If it moved, the cause is the basket, not the search result. Keep it in the analytics platform where the person who can change it will see it.</p>
+
+      <h3>5. One average position for a category</h3>
+      <p>A category ranks for a hundred queries with different intents, so a single mean position describes none of them. Use the top five queries and their own positions, and keep the mean for the one query you are trying to move.</p>
+
+      <h3>6. The click-to-session ratio</h3>
+      <p>There is no correct value for it, because clicks and sessions are not the same event. A shop with consent banners, PDF size guides and a heavy redirect chain will always look worse than one without. If the two numbers are on the page, they sit side by side with the reasons, not in a ratio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE PAGE ============ -->
+<section class="section section--white" id="page">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The layout</p>
+      <h2>Nine blocks, in the order a store owner reads them.</h2>
+      <p>The order matters more than the volume. Revenue first if the client is the owner; clicks first if the client is the marketing manager and the owner reads the revenue line anyway.</p>
+    </div>
+    <div class="prose">
+      <h3>Top of the page</h3>
+      <p>1. The month in one sentence. 2. Category clicks, with the delta. 3. Product clicks, with the delta. 4. Revenue on organic landing pages, with the method line. 5. The five queries that moved most, and what sits above you for each.</p>
+
+      <h3>Middle</h3>
+      <p>6. The three pages that gained and the three that lost the most clicks, with stock status in the same row. 7. What shipped: the pages, links or fixes that went live this month. 8. What is blocked, and on whom.</p>
+
+      <h3>Bottom</h3>
+      <p>9. Next month, in three actions. A store report that ends without three actions becomes a monthly invoice attachment within a quarter, and the client starts judging the work by the number at the top of the page.</p>
+    </div>
+    <div class="callout">
+      <span class="label">One page</span>
+      <p>The temptation with a catalogue is a spreadsheet. A one-page summary plus a linked export is the version that gets read. The spreadsheet is the appendix, never the report.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--paper" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>Questions from a store retainer.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>What should an ecommerce SEO report contain?</summary>
+        <p>Two click rows, one revenue row and one sentence per page type. Category-page clicks and product-page clicks from Search Console, the revenue on the same landing pages from Analytics, and a line under each block saying what changed on the site that month. Store months are decided by stock, price and season much more than by rankings, so a page that only shows clicks reads as a weather report.</p>
+      </details>
+      <details>
+        <summary>Where do I get revenue for an SEO report?</summary>
+        <p>Not from Search Console &mdash; it has no revenue, cart or conversion dimension. Revenue comes from the analytics property, grouped by landing page, then narrowed to Google organic sessions. Print the source and the attribution model on the page, because the same month read with two models gives two different totals and the client will eventually see the other one.</p>
+      </details>
+      <details>
+        <summary>Can I split category pages and product pages in Search Console?</summary>
+        <p>Yes, with a page filter using a regex on the page URL. Most catalogue platforms keep category pages on one path (&lt;code&gt;/collections/&lt;/code&gt;, &lt;code&gt;/category/&lt;/code&gt;, &lt;code&gt;/c/&lt;/code&gt;) and products on another (&lt;code&gt;/products/&lt;/code&gt;, &lt;code&gt;/product/&lt;/code&gt;, &lt;code&gt;/p/&lt;/code&gt;). Once the two are separated, save each filter as its own row set and export both; a single blended number hides which half of the store moved.</p>
+      </details>
+      <details>
+        <summary>Why does Search Console show fewer product URLs than my shop has?</summary>
+        <p>Because Search Console reports the URL Google treated as canonical and showed in the results, while analytics reports every URL that loaded a tracking tag. Colour and size variants, filtered listings and pages reached through campaign parameters collapse into one row in Search Console and appear many times in Analytics. A shop with 400 products can easily have 4,000 rows in one tool and 900 in the other.</p>
+      </details>
+      <details>
+        <summary>Should out-of-stock products stay in the report?</summary>
+        <p>Yes, as their own line. A product that goes out of stock keeps its impressions and loses its clicks and its conversion, and hiding it makes the store look healthier than it is. Report the impressions, the drop in clicks, and what replaced the page: a back-in-stock note with product markup, a redirect to the nearest variant, or nothing.</p>
+      </details>
+      <details>
+        <summary>Is an average position for a category page useful?</summary>
+        <p>Only as a direction. A category is a set of queries with different intents, so one mean position blends a ranking of 3 for the brand term with a ranking of 40 for the generic one. Use the category&rsquo;s clicks and its top five queries instead, and keep the position number for the single query you are actually trying to move.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>One page per store, from the export they already have.</h2>
+      <p class="early__lede">Drop the Search Console file into the app, add the revenue line you pulled from analytics, and the month becomes an A4 page with your logo on it. No card, no signup, nothing uploaded.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One A4 page from a Search Console export</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your logo, your colour, your agency line</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup, no upload, no badge on a paid plan</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">It opens with a sample client. Nothing to install, nothing to sign up for.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Start the 14-day free trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__founding"><b>Founding member:</b> $69 once for lifetime access, ten clients &mdash; first 30 spots. <a href="https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib" data-checkout="founding-once" data-checkout-label="Get lifetime access">Get lifetime access</a></p>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="dashthis-alternative.html">DashThis alternative</a></li>
+          <li><a href="swydo-alternative.html">Swydo alternative</a></li>
+          <li><a href="whatagraph-alternative.html">Whatagraph alternative</a></li>
+          <li><a href="agencyanalytics-vs-dashthis.html">AgencyAnalytics vs DashThis</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+          <li><a href="seo-report-template.html">SEO report template</a></li>
+          <li><a href="local-seo-report-template.html">Local SEO report template</a></li>
+          <li><a href="white-label-seo-report.html">White-label SEO reports</a></li>
+          <li><a href="client-seo-report-example.html">Client SEO report example</a></li>
+          <li><a href="seo-report-generator.html">SEO report generator</a></li>
+          <li><a href="gsc-report-automation.html">GSC report automation</a></li>
+          <li><a href="monthly-seo-report-for-clients.html">Monthly SEO report for clients</a></li>
+          <li><a href="seo-reporting-tools-for-freelancers.html">Reporting tools for freelancers</a></li>
+          <li><a href="seo-report-kpis.html">SEO report KPIs</a></li>
+          <li><a href="seo-report-frequency.html">How often to send SEO reports</a></li>
+          <li><a href="ecommerce-seo-report.html">Ecommerce SEO report</a></li>
+          <li><a href="search-console-clicks-vs-sessions.html">Clicks vs sessions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and product details checked December 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+    <p class="footer__findstack"><a href="https://findstack.com/products/reportly/reviews" target="_blank" rel="noopener">Reportly on Findstack</a></p>
+    <p class="footer__lifto"><a href="https://liftoapp.com/product/reportly" target="_blank" rel="noopener noreferrer"><img src="https://liftoapp.com/badges/featured-dark.svg" alt="Featured on Lifto" width="200" height="54" /></a></p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>
