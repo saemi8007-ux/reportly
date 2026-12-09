@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Report for a SaaS Client: Brand, Signups and Page Templates - Reportly</title>
+<meta name="description" content="How to report SEO for a SaaS product: split brand and non-brand, join clicks to signups, read performance by page template, and the five numbers a product team acts on.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/seo-report-for-saas.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="SEO report for SaaS: from a query to a trial to the pipeline">
+<meta property="og:description" content="Two readers, two rows for brand search, four tools in one funnel. What to put on a one-page SaaS report, and the numbers to leave off it.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/seo-report-for-saas.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEO report for SaaS: from a query to a trial to the pipeline">
+<meta name="twitter:description" content="Two readers, two rows for brand search, four tools in one funnel. What to put on a one-page SaaS report, and the numbers to leave off it.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is SEO reporting for a SaaS product different from ecommerce?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A store has one conversion page repeated hundreds of times; a product has a handful of pages that convert and a large set that never will. So the report is read by template rather than by URL, the conversion lives in the product database instead of the analytics property, and the interval between a click and money is weeks or months rather than a checkout. Brand search also matters more, because brand queries rise with paid campaigns, launches and press, and they can make a flat month look like growth." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should brand queries be left out of the SEO report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Left out of the headline, never out of the page. Brand clicks measure whether anyone is looking for you, and they move for reasons that are not SEO: a paid brand campaign, a podcast, a funding announcement. Non-brand clicks are the part search work earned. Print both rows, print the non-brand share, and put the ratio next to the delta so a month that grew only on brand reads as exactly that." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I connect Search Console clicks to signups?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In two steps, both outside Search Console, which has no conversion data. First, in the analytics property, take landing pages filtered to Google organic and attach the signup event. Second, in the product or billing system, count signups by signup date and source. Then name the attribution model on the page, because last-click and data-driven credit the same signup to different pages and the client will eventually compare your page with their dashboard." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which pages deserve their own row in a SaaS SEO report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Comparison pages (&ldquo;X vs Y&rdquo;, &ldquo;best X&rdquo;, &ldquo;X alternatives&rdquo;), integration pages, documentation, glossary or programmatic pages, blog how-tos and the pricing page. Each is written for a different job and fails in a different way, so one blended traffic line hides which template is working. Five rows is enough for most products; twenty is a spreadsheet with a summary stapled on." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the sales cycle is three months?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Report the cohort, not the month. A signup that arrives in October and closes in January belongs to October&rsquo;s row, so the page shows signups and pipeline created by signup month, with closed revenue as a lagging line underneath. Judging SEO by closed-won in the current month measures a campaign from the previous quarter and calls the current one a failure." }
+    },
+    {
+      "@type": "Question",
+      "name": "What belongs on a one-page SaaS SEO report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Five blocks: non-brand clicks with the brand/non-brand split, organic sessions to trial conversion with the model named, trials attributed to organic, a five-row template table, and three experiments for next month with an owner and a date. Everything else &mdash; impressions, average position, estimated traffic value &mdash; is evidence when a number is questioned, not a headline on its own." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "SEO report for SaaS", "item": "https://saemi8007-ux.github.io/reportly/seo-report-for-saas.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#compare">Guides</a></li>
+        <li aria-current="page">SEO report for SaaS</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Guide &middot; SaaS
+      </p>
+      <h1>A product team cannot act on clicks. Give them the query, the signup and the page template in one line.</h1>
+      <p class="hero__lede">Most pages on a SaaS site will never earn a signup directly, and the pages that do are rarely the ones being written that month. Search Console sees the click and stops. This page is how to carry the number from the query to the trial to the pipeline without pretending one tool owns all three &mdash; and which five numbers survive a product review.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Start the 14-day free trial
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Runs in your browser
+      </p>
+      <ul class="hero__facts">
+        <li><strong>3 joins</strong><span>query, signup, pipeline</span></li><li><strong>2 rows</strong><span>brand and non-brand</span></li><li><strong>5 numbers</strong><span>worth a slide</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><s>Four tools</s> <b>one page</b></div>
+    <p class="anchor__copy">The template is the sheet the numbers sit on. This guide is which numbers a product company needs on it, and where each one is actually counted.</p>
+    <a class="anchor__link" href="seo-report-template.html">How the page is built
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+
+<!-- ============ TWO READERS ============ -->
+<section class="section section--paper" id="readers">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Two readers</p>
+      <h2>The founder wants the pipeline. The content lead wants the next page.</h2>
+      <p>One report, two questions, and they are answered in different halves of the same sheet. A report written only for one of them gets forwarded with &ldquo;thoughts?&rdquo; and read by nobody.</p>
+    </div>
+    <div class="prose">
+      <h3>What the buyer asks</h3>
+      <p>Is the organic channel earning demand or inheriting it? That is a question about the split between branded and non-branded search, about the conversion rate on organic landing pages, and about how much of the pipeline was touched by a page nobody paid for. It is answered with four numbers and a sentence, and it is the half that decides whether the retainer continues.</p>
+
+      <h3>What the content lead asks</h3>
+      <p>Which page do I fix next, and what is broken about it? That is a question about templates and queries: the comparison page that lost three positions after a competitor rewrote theirs, the integration page with impressions and no clicks, the doc page that ranks for the error message and converts nobody because the fix is one line above the fold. It is answered by five rows and one example.</p>
+
+      <h3>Why one page works for both</h3>
+      <p>The buyer reads the top third and stops. The content lead reads the table and the last block. Neither needs the other&rsquo;s detail, and putting the detail in an appendix keeps the page at one side of A4 &mdash; the length that gets read in the ten minutes before the call.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The two readers of a SaaS SEO report, their question, and the block that answers it</caption>
+        <thead>
+          <tr>
+            <th scope="col">Reader</th>
+            <th scope="col">The question</th>
+            <th scope="col">The block</th>
+            <th scope="col">What would waste their time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Founder or CMO</th>
+            <td>Is organic earning demand or inheriting it?</td>
+            <td>Brand / non-brand split, organic trial conversion, pipeline touched</td>
+            <td>A keyword list sorted by volume</td>
+          </tr>
+          <tr>
+            <th scope="row">Content lead</th>
+            <td>Which template do we fix next?</td>
+            <td>Five-row template table with clicks, conversion and the failing example</td>
+            <td>A single site-wide traffic chart</td>
+          </tr>
+          <tr>
+            <th scope="row">Product marketing</th>
+            <td>Are the comparison pages keeping up?</td>
+            <td>Comparison row: clicks, position on the head term, trials</td>
+            <td>Average position across the whole site</td>
+          </tr>
+          <tr>
+            <th scope="row">Finance</th>
+            <td>What did the retainer produce?</td>
+            <td>Trials and pipeline by signup month, with the lag named</td>
+            <td>Any number without a source line</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRAND ============ -->
+<section class="section section--white" id="brand">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The split</p>
+      <h2>Brand search is a press release wearing an SEO costume.</h2>
+      <p>It is the most common way a flat month gets reported as growth. The fix is one filter and one extra row, not an argument about attribution.</p>
+    </div>
+    <div class="prose">
+      <h3>What counts as a brand query</h3>
+      <p>The company name, the product names, the founder&rsquo;s name if anyone searches it, the common misspellings, and the old name if the company was renamed. In Search Console, the Queries report accepts a regex filter on the query: one pattern listing those terms, anchored loosely enough to catch them inside longer queries. Save the filter, then export the filtered table and the unfiltered one. The difference is the number the report is about.</p>
+
+      <h3>Why it moves without any SEO</h3>
+      <p>A paid brand campaign raises branded clicks in Search Console even though the organic listing did not change, because people who see the ad search the name later. A launch, a conference talk, a review thread or a podcast does the same. None of it is wrong; none of it is the work the retainer pays for, and a report that blends it teaches the client to read the wrong number.</p>
+
+      <h3>The line that keeps it honest</h3>
+      <p>Print brand clicks, non-brand clicks, and the non-brand share of the total, each with its month-on-month delta. When the share falls while total clicks rise, that is the month to explain before it is asked about: it usually means the brand got louder and the category did not. When the share rises with non-brand flat, the content programme is standing still behind a good PR month.</p>
+    </div>
+    <div class="callout">
+      <span class="label">A pattern that catches too much</span>
+      <p>A brand name that is also a common word &mdash; <i>notion</i>, <i>linear</i>, <i>amplitude</i>, <i>retool</i> &mdash; will pull in unrelated searches. Read the filtered table once before trusting it, and exclude the obvious false friends with a second pattern rather than reporting a number you have not looked at.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUNNEL ============ -->
+<section class="section section--paper" id="funnel">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The join</p>
+      <h2>Four tools hold one funnel, and each one blames the next.</h2>
+      <p>The page is where they meet. Knowing where each join breaks is most of the work; the arithmetic is a lookup.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The four stages of a SaaS organic funnel, where each is measured, and how the join fails</caption>
+        <thead>
+          <tr>
+            <th scope="col">Stage</th>
+            <th scope="col">Counted in</th>
+            <th scope="col">What the page prints</th>
+            <th scope="col">How the join usually breaks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Search result click</th>
+            <td>Search Console, Queries and Pages</td>
+            <td>Clicks and impressions, split brand and non-brand</td>
+            <td>Anonymised queries and the 1,000-row table cap</td>
+          </tr>
+          <tr>
+            <th scope="row">Visit</th>
+            <td>The analytics property, landing page &times; session</td>
+            <td>Sessions from Google organic on the same landing pages</td>
+            <td>Consent banners, tagged URLs counted as paid, SPA routes that never fire a page view</td>
+          </tr>
+          <tr>
+            <th scope="row">Signup or trial</th>
+            <td>Product database or an analytics event</td>
+            <td>Signups on organic landing pages, model named</td>
+            <td>Cross-domain auth, &ldquo;direct&rdquo; absorbing untagged returns, one person counted twice</td>
+          </tr>
+          <tr>
+            <th scope="row">Pipeline</th>
+            <td>CRM, by source or by first touch</td>
+            <td>Qualified pipeline by signup month, with the lag named</td>
+            <td>Sales editing the source field, or none recorded at all</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <h3>The three sentences that do the joining</h3>
+      <p><i>Organic clicks fell 8% and organic sessions fell 14%; the difference is the consent banner that shipped on the 4th and blocked the tag before the choice.</i> <i>Trials from organic rose 11% while sessions were flat; the comparison pages converted twice as well after the pricing table was rewritten.</i> <i>Pipeline closed in March came from signups in November, so this month&rsquo;s number is a report on the autumn content, not on the spring.</i> Each one names the tool that moved and the reason, which is the only thing the reader cannot get from a screenshot.</p>
+
+      <h3>What to do when there is no product event</h3>
+      <p>Small products often have no signup event wired at all. Then the honest block is demo requests and contact form submissions, counted from the form tool or the inbox, matched to landing pages by hand for one month. Ten rows matched by hand is a better page than a dashboard with an estimated conversion rate, and it takes an hour once.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEMPLATES ============ -->
+<section class="section section--white" id="templates">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The rows</p>
+      <h2>Report by template, because that is where the decisions live.</h2>
+      <p>Hundreds of URLs collapse into six jobs. A template row tells the content lead what to write next; a URL list tells them what already happened.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">SaaS page templates, the question each answers, the number it is judged on, and how it usually fails</caption>
+        <thead>
+          <tr>
+            <th scope="col">Template</th>
+            <th scope="col">The question it answers</th>
+            <th scope="col">Judged on</th>
+            <th scope="col">How it fails</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Comparison and alternative pages</th>
+            <td>&ldquo;Which of these two should I buy?&rdquo;</td>
+            <td>Clicks on the head term, trials per 1,000 sessions</td>
+            <td>Out of date pricing on the competitor&rsquo;s side; a table that is a feature dump</td>
+          </tr>
+          <tr>
+            <th scope="row">Integrations</th>
+            <td>&ldquo;Does it work with the tool I already use?&rdquo;</td>
+            <td>Impressions to clicks, then activation</td>
+            <td>One thin page per app, no screenshot of the actual connection</td>
+          </tr>
+          <tr>
+            <th scope="row">Documentation</th>
+            <td>&ldquo;How do I fix this error?&rdquo;</td>
+            <td>Clicks, and the share of sessions that return within 30 days</td>
+            <td>Ranked for an error message, answers a different question, converts nobody</td>
+          </tr>
+          <tr>
+            <th scope="row">Glossary and programmatic pages</th>
+            <td>&ldquo;What does this term mean?&rdquo;</td>
+            <td>Coverage: how many of the terms in the category rank at all</td>
+            <td>Ten thousand pages of produced-by-formula text, indexed and ignored</td>
+          </tr>
+          <tr>
+            <th scope="row">Blog how-tos</th>
+            <td>&ldquo;How do I do this job?&rdquo;</td>
+            <td>Clicks, assisted trials, email capture</td>
+            <td>Volume-chasing topics with no path to the product</td>
+          </tr>
+          <tr>
+            <th scope="row">Pricing and home</th>
+            <td>&ldquo;What does it cost and is it for me?&rdquo;</td>
+            <td>Brand and near-brand clicks, trials per session</td>
+            <td>Reported as an SEO win when the traffic was a launch</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare__note">Six rows, one page. The bottom-right cell is why the report is read by template: the same clicks number means six different things depending on which row it sits in.</p>
+  </div>
+</section>
+
+<!-- ============ THE PAGE ============ -->
+<section class="section section--paper" id="page">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The page</p>
+      <h2>Five numbers, and the six that are only evidence.</h2>
+      <p>The test for every number: can the reader name the person who would do something different if it moved. If not, it goes in the appendix.</p>
+    </div>
+    <div class="prose">
+      <h3>The five</h3>
+      <p><b>Non-brand clicks</b> with the brand/non-brand split on the same line. <b>Organic sessions to trial</b> on landing pages, with the attribution model named underneath. <b>Trials attributed to organic</b>, by signup month. <b>A five-row template table</b> with clicks, conversion and the one example page that explains the row. <b>Three experiments</b> for next month, each with an owner and a date. That is a page somebody can argue with, which is the point.</p>
+
+      <h3>The six that are only evidence</h3>
+      <p>Total impressions (dominated by a handful of informational queries), average position (a mean of different intents), estimated traffic value (a price for traffic nobody was going to buy), MQL counts from all channels, social and PR clicks filed under organic, and any chart with two y-axes. Keep them one click away for the question that needs them; do not let them be the first thing read.</p>
+
+      <h3>Naming the model</h3>
+      <p>One line under the conversion block: <i>Signups are counted in the product database by signup date and first organic landing page; the analytics property is on data-driven attribution, which is why the same signup may appear under a different page there.</i> The client&rsquo;s dashboard will disagree with the page eventually. The sentence is what makes the disagreement a detail instead of a mistake.</p>
+    </div>
+    <div class="callout">
+      <span class="label">The sentence that saves the meeting</span>
+      <p>&ldquo;Non-brand clicks are flat, trials from organic are up 11%, and the whole gain is on the comparison pages after the pricing rewrite &mdash; so the next three are comparisons, not blog posts.&rdquo; Number, cause, decision. Nothing on the page needs to be read for the meeting to work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAG ============ -->
+<section class="section section--white" id="lag">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The quiet quarter</p>
+      <h2>The month a big content push does nothing.</h2>
+      <p>It usually did something; it just did not do the thing the page measures. Report the leading indicators next to the flat number and the quarter stops looking wasted.</p>
+    </div>
+    <div class="prose">
+      <h3>What happens before a click</h3>
+      <p>A page is published, then crawled, then indexed, then shown for a widening set of queries, and only then clicked at a rate worth reporting. On a young domain that is weeks; on a site with crawl budget pressure it can be a quarter. The clicks chart is the last thing to move and the least useful thing to watch while waiting.</p>
+
+      <h3>Four numbers that move first</h3>
+      <p>Indexed URLs from the new template in the page report. Impressions on those URLs, even at position 40. The number of distinct queries they appear for. And the branded and near-branded search volume for the category, which tells you whether the content is being read by people who then look for the product by name. A page with rising impressions, a widening query set and no clicks is doing its first job; a page with nothing after six weeks has a different problem.</p>
+
+      <h3>The sentence for the flat month</h3>
+      <p>&ldquo;Fourteen of the sixteen new pages are indexed, the template is showing for 240 queries it did not show for in October, and clicks arrive at position 8 and above &mdash; so November is when the first three should cross.&rdquo; It reports the same flat month, names the mechanism, and gives the client a date to hold you to.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--paper" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>Questions from a product retainer.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How is SEO reporting for a SaaS product different from ecommerce?</summary>
+        <p>A store has one conversion page repeated hundreds of times; a product has a handful of pages that convert and a large set that never will. So the report is read by template rather than by URL, the conversion lives in the product database instead of the analytics property, and the interval between a click and money is weeks or months rather than a checkout. Brand search also matters more, because brand queries rise with paid campaigns, launches and press, and they can make a flat month look like growth.</p>
+      </details>
+      <details>
+        <summary>Should brand queries be left out of the SEO report?</summary>
+        <p>Left out of the headline, never out of the page. Brand clicks measure whether anyone is looking for you, and they move for reasons that are not SEO: a paid brand campaign, a podcast, a funding announcement. Non-brand clicks are the part search work earned. Print both rows, print the non-brand share, and put the ratio next to the delta so a month that grew only on brand reads as exactly that.</p>
+      </details>
+      <details>
+        <summary>How do I connect Search Console clicks to signups?</summary>
+        <p>In two steps, both outside Search Console, which has no conversion data. First, in the analytics property, take landing pages filtered to Google organic and attach the signup event. Second, in the product or billing system, count signups by signup date and source. Then name the attribution model on the page, because last-click and data-driven credit the same signup to different pages and the client will eventually compare your page with their dashboard.</p>
+      </details>
+      <details>
+        <summary>Which pages deserve their own row in a SaaS SEO report?</summary>
+        <p>Comparison pages (&ldquo;X vs Y&rdquo;, &ldquo;best X&rdquo;, &ldquo;X alternatives&rdquo;), integration pages, documentation, glossary or programmatic pages, blog how-tos and the pricing page. Each is written for a different job and fails in a different way, so one blended traffic line hides which template is working. Five rows is enough for most products; twenty is a spreadsheet with a summary stapled on.</p>
+      </details>
+      <details>
+        <summary>What if the sales cycle is three months?</summary>
+        <p>Report the cohort, not the month. A signup that arrives in October and closes in January belongs to October&rsquo;s row, so the page shows signups and pipeline created by signup month, with closed revenue as a lagging line underneath. Judging SEO by closed-won in the current month measures a campaign from the previous quarter and calls the current one a failure.</p>
+      </details>
+      <details>
+        <summary>What belongs on a one-page SaaS SEO report?</summary>
+        <p>Five blocks: non-brand clicks with the brand/non-brand split, organic sessions to trial conversion with the model named, trials attributed to organic, a five-row template table, and three experiments for next month with an owner and a date. Everything else &mdash; impressions, average position, estimated traffic value &mdash; is evidence when a number is questioned, not a headline on its own.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>One page, from a Search Console export, in the shape a product team reads.</h2>
+      <p class="early__lede">The tool does the layout, the branding and the PDF; the joins in this guide are the part you decide once and reuse every month. Fourteen days, no card, nothing uploaded.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One A4 page from a Search Console export</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your logo, your colour, your agency line</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup, no upload, no badge on a paid plan</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">It opens with a sample client. Nothing to install, nothing to sign up for.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Start the 14-day free trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__founding"><b>Founding member:</b> $69 once for lifetime access, ten clients &mdash; first 30 spots. <a href="https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib" data-checkout="founding-once" data-checkout-label="Get lifetime access">Get lifetime access</a></p>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="dashthis-alternative.html">DashThis alternative</a></li>
+          <li><a href="swydo-alternative.html">Swydo alternative</a></li>
+          <li><a href="whatagraph-alternative.html">Whatagraph alternative</a></li>
+          <li><a href="agencyanalytics-vs-dashthis.html">AgencyAnalytics vs DashThis</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+          <li><a href="seo-report-template.html">SEO report template</a></li>
+          <li><a href="local-seo-report-template.html">Local SEO report template</a></li>
+          <li><a href="white-label-seo-report.html">White-label SEO reports</a></li>
+          <li><a href="client-seo-report-example.html">Client SEO report example</a></li>
+          <li><a href="seo-report-generator.html">SEO report generator</a></li>
+          <li><a href="gsc-report-automation.html">GSC report automation</a></li>
+          <li><a href="monthly-seo-report-for-clients.html">Monthly SEO report for clients</a></li>
+          <li><a href="seo-reporting-tools-for-freelancers.html">Reporting tools for freelancers</a></li>
+          <li><a href="seo-report-kpis.html">SEO report KPIs</a></li>
+          <li><a href="seo-report-frequency.html">How often to send SEO reports</a></li>
+          <li><a href="ecommerce-seo-report.html">Ecommerce SEO report</a></li>
+          <li><a href="search-console-clicks-vs-sessions.html">Clicks vs sessions</a></li>
+          <li><a href="seo-report-for-saas.html">SEO report for SaaS</a></li>
+          <li><a href="seo-report-presentation.html">Presenting an SEO report</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and product details checked December 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+    <p class="footer__findstack"><a href="https://findstack.com/products/reportly/reviews" target="_blank" rel="noopener">Reportly on Findstack</a></p>
+    <p class="footer__lifto"><a href="https://liftoapp.com/product/reportly" target="_blank" rel="noopener noreferrer"><img src="https://liftoapp.com/badges/featured-dark.svg" alt="Featured on Lifto" width="200" height="54" /></a></p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>
