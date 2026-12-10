@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Audit Report Template: Eight Blocks and the Evidence Rule - Reportly</title>
+<meta name="description" content="An SEO audit report template that gets acted on: eight blocks, one page of verdicts, findings sorted by who fixes them, and the scope paragraph to paste in.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/seo-audit-report-template.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="SEO audit report template: eight blocks, sorted by who fixes them">
+<meta property="og:description" content="The verdict page, the evidence rule, six things to leave out, and how the audit's plan becomes the next three monthly reports.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/seo-audit-report-template.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEO audit report template: eight blocks, sorted by who fixes them">
+<meta name="twitter:description" content="The verdict page, the evidence rule, six things to leave out, and how the audit's plan becomes the next three monthly reports.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long should an SEO audit report be?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Eight to twelve pages for a site under a few hundred URLs, and the length is not the deliverable &mdash; the first page is. Every block after the verdict exists to support one of its claims, so if a section cannot be tied to a claim on page one, it is appendix material. Audits that run to sixty pages are usually sorted by checklist rather than by who will do the work, and the reader stops at page four." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between an SEO audit and an SEO report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "An audit answers &ldquo;what is wrong and what should we fix first&rdquo; once. A report answers &ldquo;what happened this month&rdquo; on a schedule. The audit ends with a plan that names an owner and a date for each item; the monthly report then tracks those items, one month at a time. Confusing the two is why clients receive a fresh audit every month and never see whether the last one worked." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should the audit be sorted by severity or by traffic impact?",
+      "acceptedAnswer": { "@type": "Answer", "text": "By who fixes it. Severity tells you how bad a problem is; it does not tell the client which of their three people has to do something about it. Group the findings under the developer, the content owner and the person who can change the products and prices, then order each group by how much of the site it touches. A critical finding with no owner in the room is a paragraph, not an action." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much evidence does each finding need?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Three things: the URL or the template, the number or screenshot that shows it, and the date you looked. &ldquo;The site is slow&rdquo; is an opinion; &ldquo;the category template at /collections/ reports LCP 4.1s at the 75th percentile on mobile, measured 3 December&rdquo; is a finding. If you cannot produce all three, the honest entry is a question for the next crawl, not a line in the report." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run an SEO audit without paid tools?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, for most small and mid-size sites: Search Console for coverage, queries and the page-level data, a crawler for titles, canonicals and status codes, PageSpeed Insights for lab and field performance, and a spreadsheet for the findings. Paid tools add backlink index coverage and rank tracking over time. Say which of those you did not have, because an audit that claims to have checked links without a link index is the fastest way to lose the room." }
+    },
+    {
+      "@type": "Question",
+      "name": "What should the audit ask the client to do?",
+      "acceptedAnswer": { "@type": "Answer", "text": "One decision and three fixes with dates. The decision is usually scope: which template, which market, which of the two plans in the audit gets done this quarter. The three fixes are the ones that need no budget and no meeting &mdash; a title rewrite, a redirect, a missing canonical &mdash; because shipping them in week one is what makes the rest of the document credible." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "SEO audit report template", "item": "https://saemi8007-ux.github.io/reportly/seo-audit-report-template.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#compare">Guides</a></li>
+        <li aria-current="page">SEO audit report template</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Guide &middot; Audit
+      </p>
+      <h1>An audit is read for one page and argued over for one column.</h1>
+      <p class="hero__lede">The findings page is not where audits fail; the ordering is. This is the shape of an SEO audit report that survives the meeting where somebody has to decide who does what &mdash; eight blocks, the evidence rule, and the column that turns a finding into a job.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Start the 14-day free trial
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Runs in your browser
+      </p>
+      <ul class="hero__facts">
+        <li><strong>8 blocks</strong><span>verdict to plan</span></li><li><strong>3 owners</strong><span>dev, content, commercial</span></li><li><strong>1 page</strong><span>that gets read</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><s>One audit</s> <b>a monthly page</b></div>
+    <p class="anchor__copy">The audit ends with a plan. The monthly page is where each item in that plan is reported on, one month at a time, until it is done or dropped.</p>
+    <a class="anchor__link" href="monthly-seo-report-for-clients.html">The page that follows the audit
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+
+<!-- ============ ORDER ============ -->
+<section class="section section--paper" id="order">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The ordering</p>
+      <h2>Sorted by severity, an audit becomes a list of things nobody owns.</h2>
+      <p>Severity is a judgment about the site. Ownership is a fact about the room. The client can act on the second one this week.</p>
+    </div>
+    <div class="prose">
+      <h3>What happens to a severity list</h3>
+      <p>It gets read top to bottom, agreed with, and then forwarded to somebody who was not in the room. The first two items are usually technical and need a developer who has not been asked; the fifth is a content problem and needs a writer who has not been briefed. By the time the list reaches the person with the budget, the only thing it proves is that the site has problems, which the client already suspected.</p>
+
+      <h3>What an ownership list does instead</h3>
+      <p>It puts the three or four findings that belong to the person in the room at the top, with an effort estimate and a date. The rest sit underneath, grouped, so nobody has to read them to approve the first group. The document still contains everything a severity list would; it just refuses to lead with the part nobody can action.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Findings grouped by the person who fixes them, with an example of each and what the audit asks for</caption>
+        <thead>
+          <tr>
+            <th scope="col">Owner</th>
+            <th scope="col">The finding that lands here</th>
+            <th scope="col">Effort</th>
+            <th scope="col">What the audit asks for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Developer</th>
+            <td>Duplicate category URLs open without a canonical, a redirect chain of three hops on the main navigation, a template rendering its content after the first paint</td>
+            <td>Tickets, not hours; a sprint slot</td>
+            <td>One ticket per finding, with the URL and the expected behaviour written in the same language as the bug tracker</td>
+          </tr>
+          <tr>
+            <th scope="row">Content owner</th>
+            <td>Forty product pages with the manufacturer&rsquo;s first paragraph, six service pages competing for the same query, a glossary template with no internal links out</td>
+            <td>Writing time, usually the client&rsquo;s own team</td>
+            <td>A named page, the query it should answer and the two links it needs</td>
+          </tr>
+          <tr>
+            <th scope="row">Commercial</th>
+            <td>Pricing only inside a PDF, the enquiry form asking for a phone number at step four, no page for the segment that produces the largest orders</td>
+            <td>A decision, sometimes a price change</td>
+            <td>The decision itself, phrased as a question with two answers</td>
+          </tr>
+          <tr>
+            <th scope="row">Nobody in the room</th>
+            <td>Link acquisition, PR, brand demand, the marketplace listings that outrank the client&rsquo;s own page</td>
+            <td>Budget or a different agency</td>
+            <td>Named as out of scope on page one, not buried in section six</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare__note">Four owners is enough. If a finding does not fit one of the rows, the audit has not finished thinking about who would do it.</p>
+  </div>
+</section>
+
+<!-- ============ BLOCKS ============ -->
+<section class="section section--white" id="blocks">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The document</p>
+      <h2>Eight blocks, and the length each one earns.</h2>
+      <p>The budget is ten pages. Every block has a job; a block that has no job is a checklist wearing a heading.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The eight blocks of an SEO audit report, their length, their contents and what makes each one useless</caption>
+        <thead>
+          <tr>
+            <th scope="col">Block</th>
+            <th scope="col">Pages</th>
+            <th scope="col">What must be in it</th>
+            <th scope="col">What makes it useless</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1. Verdict</th>
+            <td>&frac13;</td>
+            <td>Three sentences: what state the site is in, what it is costing, the three things to do first</td>
+            <td>A summary of the methodology instead of a conclusion</td>
+          </tr>
+          <tr>
+            <th scope="row">2. Scope and access</th>
+            <td>&frac12;</td>
+            <td>What was crawled and when, which properties were connected, what was out of scope</td>
+            <td>Silence about the parts that were not checked</td>
+          </tr>
+          <tr>
+            <th scope="row">3. Crawl and index</th>
+            <td>1&frac12;</td>
+            <td>Indexed vs submitted, the exclusion reasons that matter, robots, canonicals, redirects, sitemaps, status codes by template</td>
+            <td>A count of URLs with no reason attached</td>
+          </tr>
+          <tr>
+            <th scope="row">4. Templates and on-page</th>
+            <td>2</td>
+            <td>One row per template: title pattern, H1, internal links, structured data, and the one page that shows the problem</td>
+            <td>Per-URL findings when the fix is per-template</td>
+          </tr>
+          <tr>
+            <th scope="row">5. Content against intent</th>
+            <td>1&frac12;</td>
+            <td>Queries with impressions and no clicks, pages ranking for the wrong intent, the gap between what the page says and what the query asks</td>
+            <td>A keyword list with volumes and no URLs</td>
+          </tr>
+          <tr>
+            <th scope="row">6. Links</th>
+            <td>&frac12;</td>
+            <td>Internal link depth for money pages, orphan URLs, the external profile stated with the tool and its coverage</td>
+            <td>A domain score presented as a ranking factor</td>
+          </tr>
+          <tr>
+            <th scope="row">7. Measurement</th>
+            <td>&frac12;</td>
+            <td>Whether the analytics and Search Console agree, whether conversions exist, what cannot be measured yet</td>
+            <td>A recommendation to &ldquo;set up GA4&rdquo; with no mention of consent</td>
+          </tr>
+          <tr>
+            <th scope="row">8. The plan</th>
+            <td>1&frac12;</td>
+            <td>Every finding as a row: owner, effort, expected effect, date; the three that start this month first</td>
+            <td>A priority column that says High, Medium, Low and nothing else</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <h3>Why the plan is the longest block after the templates</h3>
+      <p>Because it is the only block the client can sign. The verdict gets nodded at, the crawl section gets skimmed, the plan gets edited &mdash; and the edits are the audit. When a client rewrites a row to say &ldquo;not this quarter&rdquo;, the document has done its job: it has produced a decision, dated, in the client&rsquo;s own words.</p>
+
+      <h3>The blocks that carry a number and a date</h3>
+      <p>Every claim in blocks three to seven should be traceable to a report on a named date. Search Console exports land in a spreadsheet with the date in the filename; a crawl has a timestamp; PageSpeed Insights shows when it fetched the page. The date is what protects the audit three months later, when the client asks why a page that was fine in March is gone in June.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVIDENCE ============ -->
+<section class="section section--paper" id="evidence">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The evidence rule</p>
+      <h2>A finding without a URL, a number and a date is a paragraph to argue with.</h2>
+      <p>Three things, every time. The rule sounds pedantic until the first meeting where the developer says the problem does not exist.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Weak audit statements and the finding they should have been</caption>
+        <thead>
+          <tr>
+            <th scope="col">What gets written</th>
+            <th scope="col">Why it fails</th>
+            <th scope="col">The finding it should be</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">&ldquo;The site is slow.&rdquo;</th>
+            <td>True of most sites, actionable on none</td>
+            <td>&ldquo;The category template reports LCP 4.1&thinsp;s at the 75th percentile on mobile, against a 2.5&thinsp;s threshold, measured 3 December on /collections/.&rdquo;</td>
+          </tr>
+          <tr>
+            <th scope="row">&ldquo;There are duplicate pages.&rdquo;</th>
+            <td>Does not say which pair, or which one should survive</td>
+            <td>&ldquo;Two URLs serve the same product list: /shop/ and /shop/?page=1, both indexable, no canonical; /shop/ receives 82% of the clicks.&rdquo;</td>
+          </tr>
+          <tr>
+            <th scope="row">&ldquo;Content is thin.&rdquo;</th>
+            <td>A judgment about writing, not a measurement</td>
+            <td>&ldquo;Sixteen of the twenty-one service pages rank between positions 12 and 30 for their own name, and contain fewer than 180 words with no link to the enquiry form.&rdquo;</td>
+          </tr>
+          <tr>
+            <th scope="row">&ldquo;Backlinks are weak.&rdquo;</th>
+            <td>Uses a third-party score as if it were a Google signal</td>
+            <td>&ldquo;The link profile read on 3 December in [tool, coverage stated] shows eleven referring domains to the homepage and none to the two pages that carry the revenue.&rdquo;</td>
+          </tr>
+          <tr>
+            <th scope="row">&ldquo;Fix the meta descriptions.&rdquo;</th>
+            <td>Google rewrites most of them; the effort rarely shows in a number</td>
+            <td>&ldquo;The six product titles end in the same 40 characters of boilerplate, so the brand name is the only differentiator in the result.&rdquo;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="label">The one question that tests a finding</span>
+      <p>&ldquo;How would the client check this without me?&rdquo; If the answer is a URL and a report they can open, the finding is ready. If the answer is a phone call, it is not a finding yet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEAVE OUT ============ -->
+<section class="section section--white" id="leave-out">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Leaving things out</p>
+      <h2>Six things that make an audit look thorough and get nothing done.</h2>
+      <p>Each one is real work that belongs somewhere else &mdash; in a checklist, a ticket, or a conversation that is not this document.</p>
+    </div>
+    <div class="prose">
+      <h3>The 180-point checklist</h3>
+      <p>A checklist is how you make sure nothing was missed; it is not how you report what was found. Keep it in the appendix as a single line per item with a pass, fail or not-checked mark. The client pays for the twenty failures, not the hundred and sixty passes.</p>
+
+      <h3>Third-party authority and difficulty scores</h3>
+      <p>Domain authority, domain rating, keyword difficulty: each is a vendor&rsquo;s estimate built on that vendor&rsquo;s crawl and its own formula. They are useful for comparing one page with another inside the same tool and useless as a statement about Google. If the audit uses one, name the tool and what it measures, or leave it out.</p>
+
+      <h3>The lab performance score as a headline</h3>
+      <p>A Lighthouse score moves with the device, the throttling profile and the time of day. The field data &mdash; what actual visitors experienced &mdash; only appears when Chrome has enough samples for that origin, and often does not appear at all on a small site. Report the field numbers where they exist, the lab numbers as a diagnosis, and never a single score as the finding.</p>
+
+      <h3>Advice that would apply to any site</h3>
+      <p>&ldquo;Publish quality content.&rdquo; &ldquo;Build authoritative links.&rdquo; &ldquo;Improve user experience.&rdquo; Each is true and none is a finding. The audit&rsquo;s job is the specific version: which page, which query, which link, which of the client&rsquo;s people.</p>
+
+      <h3>A competitor teardown without a decision attached</h3>
+      <p>Knowing that a competitor has 300 comparison pages is interesting. Knowing that the client loses the &ldquo;X vs Y&rdquo; queries to a competitor with a page the client could write in a week is a plan item. If the comparison does not end in a row of block eight, it is research, not an audit.</p>
+
+      <h3>Every URL in the crawl</h3>
+      <p>Nobody reads a 12,000-row spreadsheet, and printing it makes the document look longer than the argument. One row per template, one example URL per row, and the spreadsheet attached separately for the developer who wants to filter it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCOPE ============ -->
+<section class="section section--paper" id="scope">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>What was not checked</p>
+      <h2>Say it on page one, in the same font as everything else.</h2>
+      <p>Every audit has a boundary. The boundary is not a weakness; a document that pretends not to have one is.</p>
+    </div>
+    <div class="prose">
+      <h3>The five gaps that are normal</h3>
+      <p>Log files, if there was no server access: the audit cannot say how Googlebot actually crawled, only what the crawler simulated. JavaScript rendering, if the crawl did not execute scripts: a client-rendered page can look empty and be fine. Backlinks, if there was no link index: the audit can only read what the site links to, not what links to it. Field performance, on a site without enough traffic for the Chrome data to publish. And anything behind a login, a paywall or a country selector the crawler could not pass.</p>
+
+      <h3>The paragraph to paste into block two</h3>
+      <p><i>This audit covers the public site as crawled on 3 December 2026, the Search Console property for the www host from 1 January 2025 to 2 December 2026, and the mobile experience as measured by PageSpeed Insights on the same day. It does not cover server logs, the logged-in customer area, or paid search. Backlink figures come from [tool] and reflect that tool&rsquo;s index, which is smaller than Google&rsquo;s.</i> Four sentences, and the client now knows exactly what they bought.</p>
+
+      <h3>Why this protects the work</h3>
+      <p>The question that ends an audit&rsquo;s credibility is rarely &ldquo;why is this wrong&rdquo; &mdash; it is &ldquo;did you check X?&rdquo;. Answered from a scope paragraph, that is a professional answer. Answered from memory in month three, it sounds like an excuse.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AFTER ============ -->
+<section class="section section--white" id="after">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>After the audit</p>
+      <h2>The plan becomes the next three monthly pages.</h2>
+      <p>An audit that is not followed by a schedule of its own items is a document the client has already paid for and will not read again.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">How an audit's fix plan maps onto the first three monthly reports</caption>
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">What the monthly page carries</th>
+            <th scope="col">The number to watch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Month one</th>
+            <td>The three no-budget fixes from the audit, each with its status; the ticket numbers; nothing new started</td>
+            <td>Indexed pages and the exclusion reasons that changed</td>
+          </tr>
+          <tr>
+            <th scope="row">Month two</th>
+            <td>The template work that shipped, and the first query-level movement on those templates</td>
+            <td>Impressions on the rewritten template, even at a poor position</td>
+          </tr>
+          <tr>
+            <th scope="row">Month three</th>
+            <td>What the fixes produced, what did not move, and the two decisions the audit left open</td>
+            <td>Clicks and conversion on the pages that were changed</td>
+          </tr>
+          <tr>
+            <th scope="row">Every month after</th>
+            <td>The plan as a status table: done, in progress, dropped with a reason</td>
+            <td>Nothing new is added until the audit&rsquo;s list is closed or dated</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <h3>The sentence that keeps the audit alive</h3>
+      <p>&ldquo;Of the nineteen items in the audit, eleven are done, three are in the developer&rsquo;s sprint for January, and five were dropped when we agreed the pricing change &mdash; here is what each of the eleven produced.&rdquo; It takes ten minutes to write from the plan table and it is the reason the next audit is commissioned from the same person.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--paper" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>Questions that come after the verdict.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How long should an SEO audit report be?</summary>
+        <p>Eight to twelve pages for a site under a few hundred URLs, and the length is not the deliverable &mdash; the first page is. Every block after the verdict exists to support one of its claims, so if a section cannot be tied to a claim on page one, it is appendix material. Audits that run to sixty pages are usually sorted by checklist rather than by who will do the work, and the reader stops at page four.</p>
+      </details>
+      <details>
+        <summary>What is the difference between an SEO audit and an SEO report?</summary>
+        <p>An audit answers &ldquo;what is wrong and what should we fix first&rdquo; once. A report answers &ldquo;what happened this month&rdquo; on a schedule. The audit ends with a plan that names an owner and a date for each item; the monthly report then tracks those items, one month at a time. Confusing the two is why clients receive a fresh audit every month and never see whether the last one worked.</p>
+      </details>
+      <details>
+        <summary>Should the audit be sorted by severity or by traffic impact?</summary>
+        <p>By who fixes it. Severity tells you how bad a problem is; it does not tell the client which of their three people has to do something about it. Group the findings under the developer, the content owner and the person who can change the products and prices, then order each group by how much of the site it touches. A critical finding with no owner in the room is a paragraph, not an action.</p>
+      </details>
+      <details>
+        <summary>How much evidence does each finding need?</summary>
+        <p>Three things: the URL or the template, the number or screenshot that shows it, and the date you looked. &ldquo;The site is slow&rdquo; is an opinion; &ldquo;the category template at /collections/ reports LCP 4.1s at the 75th percentile on mobile, measured 3 December&rdquo; is a finding. If you cannot produce all three, the honest entry is a question for the next crawl, not a line in the report.</p>
+      </details>
+      <details>
+        <summary>Can I run an SEO audit without paid tools?</summary>
+        <p>Yes, for most small and mid-size sites: Search Console for coverage, queries and the page-level data, a crawler for titles, canonicals and status codes, PageSpeed Insights for lab and field performance, and a spreadsheet for the findings. Paid tools add backlink index coverage and rank tracking over time. Say which of those you did not have, because an audit that claims to have checked links without a link index is the fastest way to lose the room.</p>
+      </details>
+      <details>
+        <summary>What should the audit ask the client to do?</summary>
+        <p>One decision and three fixes with dates. The decision is usually scope: which template, which market, which of the two plans in the audit gets done this quarter. The three fixes are the ones that need no budget and no meeting &mdash; a title rewrite, a redirect, a missing canonical &mdash; because shipping them in week one is what makes the rest of the document credible.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>The monthly page that carries the audit&rsquo;s plan, in the same layout every month.</h2>
+      <p class="early__lede">One A4 page from a Search Console export: the numbers, the status of each fix, and the three things happening next. Fourteen days, no card, nothing uploaded.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One A4 page from a Search Console export</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your logo, your colour, your agency line</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup, no upload, no badge on a paid plan</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">It opens with a sample client. Nothing to install, nothing to sign up for.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Start the 14-day free trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__founding"><b>Founding member:</b> $69 once for lifetime access, ten clients &mdash; first 30 spots. <a href="https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib" data-checkout="founding-once" data-checkout-label="Get lifetime access">Get lifetime access</a></p>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="dashthis-alternative.html">DashThis alternative</a></li>
+          <li><a href="swydo-alternative.html">Swydo alternative</a></li>
+          <li><a href="whatagraph-alternative.html">Whatagraph alternative</a></li>
+          <li><a href="agencyanalytics-vs-dashthis.html">AgencyAnalytics vs DashThis</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+          <li><a href="seo-report-template.html">SEO report template</a></li>
+          <li><a href="local-seo-report-template.html">Local SEO report template</a></li>
+          <li><a href="white-label-seo-report.html">White-label SEO reports</a></li>
+          <li><a href="client-seo-report-example.html">Client SEO report example</a></li>
+          <li><a href="seo-report-generator.html">SEO report generator</a></li>
+          <li><a href="gsc-report-automation.html">GSC report automation</a></li>
+          <li><a href="monthly-seo-report-for-clients.html">Monthly SEO report for clients</a></li>
+          <li><a href="seo-reporting-tools-for-freelancers.html">Reporting tools for freelancers</a></li>
+          <li><a href="seo-report-kpis.html">SEO report KPIs</a></li>
+          <li><a href="seo-report-frequency.html">How often to send SEO reports</a></li>
+          <li><a href="ecommerce-seo-report.html">Ecommerce SEO report</a></li>
+          <li><a href="search-console-clicks-vs-sessions.html">Clicks vs sessions</a></li>
+          <li><a href="seo-report-for-saas.html">SEO report for SaaS</a></li>
+          <li><a href="seo-report-presentation.html">Presenting an SEO report</a></li>
+          <li><a href="seo-audit-report-template.html">SEO audit report template</a></li>
+          <li><a href="seo-report-for-agencies.html">SEO report for agencies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and product details checked December 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+    <p class="footer__findstack"><a href="https://findstack.com/products/reportly/reviews" target="_blank" rel="noopener">Reportly on Findstack</a></p>
+    <p class="footer__lifto"><a href="https://liftoapp.com/product/reportly" target="_blank" rel="noopener noreferrer"><img src="https://liftoapp.com/badges/featured-dark.svg" alt="Featured on Lifto" width="200" height="54" /></a></p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>
