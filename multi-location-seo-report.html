@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Location SEO Report: The Roll-Up, the Roster, the Per-Site Page - Reportly</title>
+<meta name="description" content="How to report SEO across many locations: the roster that makes months comparable, the roll-up an executive uses, one page per location, and the figures that break when added up.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/multi-location-seo-report.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="Multi-location SEO report: two readers, one roster, twelve pages">
+<meta property="og:description" content="Same-store versus all locations, the location dimension Search Console does not have, and the three actions a roll-up should end with.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/multi-location-seo-report.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Multi-location SEO report: two readers, one roster, twelve pages">
+<meta name="twitter:description" content="Same-store versus all locations, the location dimension Search Console does not have, and the three actions a roll-up should end with.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need a separate Search Console property per location?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not necessarily. One domain property plus a filter on the location folder gives every location a view without splitting the site, and it keeps the history in one place. Separate URL-prefix properties are worth it when different people own different locations, or when a location sits on a different domain after an acquisition. Decide once and keep it: changing the property structure halfway through the year breaks the only comparison the client cares about &mdash; this month against last." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add up clicks across locations?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Clicks and impressions, yes, as long as the properties do not overlap and shared pages are assigned to one location. Profile views and &ldquo;searches&rdquo; on a Business Profile cannot be added up without saying so, because each profile counts a visitor separately. Print which figures are sums and which are unique counts on the same line, or the reader will assume everything is a sum." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare a large location with a small one?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Two columns, not one. The absolute number answers &ldquo;where is the business&rdquo;; the percentage against that location&rsquo;s own baseline answers &ldquo;is it moving&rdquo;. A small branch up 40% is not a network story. For a group view, add the numerators and the denominators and divide once &mdash; never average the percentages, which gives a two-person branch the same weight as a flagship." }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I do with locations that opened or closed during the year?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Keep them in the roster with a status and a date, and out of the same-store comparison. Group new locations by their first full month and report them separately for the first 90 days; report a closing location once, with the date, and remove it from the next period rather than leaving a hole that reads as a fall." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should each location get its own report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If a manager is accountable for it, yes &mdash; one page each, in the same layout, sent on the same day. The executive gets the roll-up plus the three location pages that need a decision. Sending twelve pages to an executive produces eleven unread pages; sending one roll-up to a location manager produces no work." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the first number a franchise owner asks for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Calls and enquiries, usually in that order, and then &ldquo;which location is the problem&rdquo;. Print the network total with the median location next to it, then the three locations at the bottom, each with one issue and one owner. A total alone answers the first question and leaves the second one to the meeting." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "Multi-location SEO report", "item": "https://saemi8007-ux.github.io/reportly/multi-location-seo-report.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#compare">Guides</a></li>
+        <li aria-current="page">Multi-location SEO report</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Guide &middot; Multi-location and franchise
+      </p>
+      <h1>Twelve locations, one report, and no average that hides the two that are falling.</h1>
+      <p class="hero__lede">A network report fails in a predictable way: it adds up every location, prints one green number, and leaves eleven managers with nothing to do. This is the shape that serves both readers &mdash; the roll-up for the person paying, the one-page-per-location for the person fixing &mdash; and the roster that makes the numbers comparable in the first place.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Start the 14-day free trial
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Runs in your browser
+      </p>
+      <ul class="hero__facts">
+        <li><strong>2 readers</strong><span>portfolio and location</span></li><li><strong>1 roster</strong><span>fixed and verified</span></li><li><strong>3 actions</strong><span>not twelve</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><s>Twelve locations</s> <b>one location</b></div>
+    <p class="anchor__copy">A single-location client needs nine blocks and one set of sources. The network problem &mdash; the roster, the roll-up, the location that is not comparable &mdash; starts on the second location.</p>
+    <a class="anchor__link" href="local-seo-report-template.html">When there is only one location
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+
+<!-- ============ TWO READERS ============ -->
+<section class="section section--paper" id="readers">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Two readers</p>
+      <h2>One document cannot answer both questions, so give each reader their own page.</h2>
+      <p>The executive asks whether the network is growing and where to spend next. The location manager asks what to do on Tuesday. Those are different documents that share a data set, and merging them is how a report ends up read by nobody.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The two readers of a multi-location SEO report, their questions, their page and their cadence</caption>
+        <thead>
+          <tr>
+            <th scope="col">Reader</th>
+            <th scope="col">The question they bring</th>
+            <th scope="col">What they get</th>
+            <th scope="col">How often</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Owner, franchise lead, marketing director</th>
+            <td>Is the network growing, which markets are carrying it, where do we spend the next hire</td>
+            <td>A one-page roll-up: same-store change, calls with the median location, the count of locations in the top three, and the three locations at the bottom</td>
+            <td>Monthly, with a quarterly view that compares like periods</td>
+          </tr>
+          <tr>
+            <th scope="row">Location or regional manager</th>
+            <td>What changed at my location, and what do I do this week</td>
+            <td>One page: its queries, its quick wins, its reviews, its profile numbers, one issue and one owner</td>
+            <td>Monthly, same day as the roll-up</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <h3>The same day matters</h3>
+      <p>If the roll-up arrives on the first and the location pages on the ninth, the managers spend a week hearing about a number that has already been explained to their boss. Send both on the same day, and put the roll-up&rsquo;s date on every location page so a forwarded page can be placed in time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROSTER ============ -->
+<section class="section section--white" id="roster">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The roster</p>
+      <h2>The roster comes before the numbers, and it is a spreadsheet, not a dashboard.</h2>
+      <p>Most network reports are wrong before the first chart: two locations share a page, a closed branch is still counted, a new one has four weeks of data and no baseline. The roster fixes that once, and every month after it is a filter.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The columns of a location roster, why each exists, and what goes wrong without it</caption>
+        <thead>
+          <tr>
+            <th scope="col">Column</th>
+            <th scope="col">Why it exists</th>
+            <th scope="col">What goes wrong without it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Location ID</th>
+            <td>One internal key that does not change when a name or a domain does</td>
+            <td>A renamed branch looks like a closure plus an opening, and the same-store comparison is destroyed</td>
+          </tr>
+          <tr>
+            <th scope="row">Public name</th>
+            <td>The name as it appears on the profile and the site, so figures can be matched to what a customer sees</td>
+            <td>Two branches with similar names get swapped in the report, and the manager is told about somebody else&rsquo;s month</td>
+          </tr>
+          <tr>
+            <th scope="row">URL and path</th>
+            <td>The filter that produces the location&rsquo;s rows from the export</td>
+            <td>The path filter catches a sibling location&rsquo;s pages, and the clicks are counted twice</td>
+          </tr>
+          <tr>
+            <th scope="row">Business Profile</th>
+            <td>Links the profile figures to the right location, and shows whether it is verified</td>
+            <td>An unverified profile is reported as a location with no calls</td>
+          </tr>
+          <tr>
+            <th scope="row">Booking destination</th>
+            <td>Where the appointment actually goes: a page, a phone number, a third-party calendar</td>
+            <td>Requests are counted on the site while bookings happen somewhere the report cannot see</td>
+          </tr>
+          <tr>
+            <th scope="row">Status and dates</th>
+            <td>Open, closed, opening; the date each became true</td>
+            <td>A location open for six weeks is compared with one open for six years</td>
+          </tr>
+          <tr>
+            <th scope="row">Source</th>
+            <td>Who confirmed the row, and when</td>
+            <td>Nobody knows whether the roster or the dashboard is out of date, so both are ignored</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="verdict" style="margin-top:28px">
+      <strong>Two totals, always.</strong> All locations, and the locations that were open in both periods. Print the second one first: it is the only one that says whether the business grew or whether the network did.
+    </div>
+  </div>
+</section>
+
+<!-- ============ NO LOCATION DIMENSION ============ -->
+<section class="section section--paper" id="dimension">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The data</p>
+      <h2>Search Console has no location dimension. The location has to come from the URL.</h2>
+      <p>Queries, pages, countries, devices and dates are the dimensions the Performance report offers. There is no field called &ldquo;branch&rdquo;. Everything location-level is a filter over page paths, which is why the roster&rsquo;s path column is the part of the reporting that has to be right.</p>
+    </div>
+    <div class="prose">
+      <h3>Two ways to split, and what each costs</h3>
+      <p>One domain property with a path filter per location keeps every location on one history and one interface; it needs a naming rule for paths that a crawler and a colleague both understand. A URL-prefix property per location folder separates access and reporting cleanly; it duplicates the setup, and a page that moves between folders moves between reports.</p>
+
+      <h3>The row limit bites hardest at network level</h3>
+      <p>An interface export stops at 1,000 rows and covers 16 months. At network level those rows are split across every location, so the long tail of each location disappears first &mdash; the exact queries that a local manager would act on. Export per location folder rather than exporting the network once and cutting it up.</p>
+
+      <h3>Anonymised queries break the addition</h3>
+      <p>Queries Google withholds from the table still count in the totals. That means the sum of a location&rsquo;s query rows will be smaller than that location&rsquo;s total clicks, and the gap is not a bug to fix or a rounding error to hide. Print the total and the named queries as two different things.</p>
+    </div>
+    <div class="callout">
+      <span class="label">One export per location</span>
+      <p>Twelve locations means twelve filtered exports, each with its own total. It is more clicks than one big export and it is the only version where each manager&rsquo;s page is built from that location&rsquo;s own rows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="section section--white" id="profile">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The profiles</p>
+      <h2>One profile per location, and one dictionary for every figure on the page.</h2>
+      <p>Profiles are where a network&rsquo;s numbers disagree most, because each one is measured on its own and some locations are not measured at all. Five figures cover the page, and each has a way of being read wrong in a roll-up.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Business Profile figures used in a multi-location report, what each counts, and the roll-up mistake</caption>
+        <thead>
+          <tr>
+            <th scope="col">Figure</th>
+            <th scope="col">What it counts</th>
+            <th scope="col">The roll-up mistake</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Calls</th>
+            <td>Taps on the call button in the profile</td>
+            <td>Printing it as &ldquo;callers&rdquo;. A tap is not an answered call; call it taps until a tracked number says otherwise.</td>
+          </tr>
+          <tr>
+            <th scope="row">Direction requests</th>
+            <td>Taps on the directions link</td>
+            <td>A service-area location with a hidden address has none. A zero in the roll-up is missing data, not a failure.</td>
+          </tr>
+          <tr>
+            <th scope="row">Profile views</th>
+            <td>Visitors who opened the profile, counted once a day per profile</td>
+            <td>Adding views across locations and calling it reach. One person comparing three branches is three views.</td>
+          </tr>
+          <tr>
+            <th scope="row">Searches</th>
+            <td>Queries that returned the profile, reported monthly</td>
+            <td>Reading it as a keyword list. It is a count, and it arrives after the month closes.</td>
+          </tr>
+          <tr>
+            <th scope="row">Bookings</th>
+            <td>Bookings through a connected booking provider</td>
+            <td>Comparing a location with booking enabled against one without. Print &ldquo;not tracked&rdquo; rather than zero.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare__note">Definitions checked December 2026 against Google&rsquo;s Business Profile performance documentation: the panel exists for verified profiles, shows only the metrics that apply to the category, refreshes monthly rather than daily, and includes interactions that came from Google Ads. Business groups are the supported way to manage many profiles at once.</p>
+  </div>
+</section>
+
+<!-- ============ ROLL-UP ============ -->
+<section class="section section--paper" id="rollup">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The roll-up</p>
+      <h2>Four numbers an executive can use, and none of them is an average of percentages.</h2>
+      <p>A roll-up is a decision document. Four figures cover it, and each one ends in a sentence about where the next unit of effort goes.</p>
+    </div>
+    <div class="prose">
+      <ol>
+        <li><strong>Same-store clicks change.</strong> Locations open in both periods only, added up and compared once. This is the number that says whether the business grew.</li>
+        <li><strong>Locations in the top three on their main service.</strong> A count of locations, from a fixed grid per location. &ldquo;Nine of twelve&rdquo; is a sentence a board understands; an average map position is not.</li>
+        <li><strong>Calls from profiles, with the median location beside the total.</strong> One flagship can carry a network&rsquo;s total while eight branches are flat, and the median is what shows it.</li>
+        <li><strong>Locations with an unanswered review older than 30 days.</strong> The only figure on the page that becomes work inside a week.</li>
+      </ol>
+    </div>
+    <div class="callout">
+      <span class="label">The arithmetic rule</span>
+      <p>To combine rates, add the numerators and the denominators and divide once. Averaging twelve percentages gives a branch with forty visits the same weight as one with four thousand, and the resulting number is not the network&rsquo;s rate &mdash; it is the average of the reporting team&rsquo;s spreadsheet habits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTION QUEUE ============ -->
+<section class="section section--white" id="queue">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The queue</p>
+      <h2>Three locations a month, one issue each, and a name on every line.</h2>
+      <p>A twelve-location report that asks for twelve fixes gets none. The roll-up ends with the three locations whose next action is worth an owner&rsquo;s attention, and the rest wait in the per-location pages where their manager can find them.</p>
+    </div>
+    <p class="table-hint">Swipe the table sideways to see every column.</p>
+    <div class="table-scroll">
+      <table class="compare">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Signals in a multi-location report, the issue they point at, and who fixes it</caption>
+        <thead>
+          <tr>
+            <th scope="col">Signal on the page</th>
+            <th scope="col">The issue behind it</th>
+            <th scope="col">Who fixes it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">A location&rsquo;s calls fall while its clicks rise</th>
+            <td>The profile or the phone number changed, or calls are going to a number nobody answers</td>
+            <td>Local manager with the profile owner account</td>
+          </tr>
+          <tr>
+            <th scope="row">Clicks flat, impressions doubling</th>
+            <td>New pages appearing low in the results; the titles are not earning the click</td>
+            <td>Whoever owns the page titles, usually the SEO lead</td>
+          </tr>
+          <tr>
+            <th scope="row">One location absorbing another&rsquo;s queries</th>
+            <td>Two location pages targeting the same service in overlapping areas</td>
+            <td>Marketing, with a decision about which location serves the area</td>
+          </tr>
+          <tr>
+            <th scope="row">Review reply rate under half</th>
+            <td>Nobody at the location owns the profile</td>
+            <td>Local manager; it is a habit, not a project</td>
+          </tr>
+          <tr>
+            <th scope="row">Bookings marked &ldquo;not tracked&rdquo; for a quarter</th>
+            <td>The booking provider is not connected, so the best number on the page is missing</td>
+            <td>Whoever controls the site and the profile links</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONE PAGE EACH ============ -->
+<section class="section section--paper" id="page">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The pages</p>
+      <h2>Twelve locations, twelve pages, one layout.</h2>
+      <p>The per-location page is the same eight blocks every month with a different name at the top, which is the only version that gets produced on time at scale &mdash; and the only version a manager can compare with last month without re-learning the layout.</p>
+    </div>
+    <div class="prose">
+      <h3>What that means in practice with a tool like this one</h3>
+      <p>Reportly turns one Search Console export into one branded A4 page: clicks, impressions, the queries that moved, and a paragraph in your own words. For a twelve-location client, run one filtered export per location folder and produce twelve pages from the same template. The roll-up stays a table you own &mdash; the four figures above, the roster beside them &mdash; because a roll-up built from twelve one-page reports has to be assembled by somebody who knows which location is which.</p>
+
+      <h3>The paragraph is the part that scales worst</h3>
+      <p>Twelve pages means twelve written paragraphs, and that is where a network report usually collapses into templated filler. Write two sentences per location: one number that moved, one thing that will change next month. The layout being identical is what lets a reader see immediately that the sentences are not.</p>
+    </div>
+    <div class="verdict" style="margin-top:28px">
+      <strong>What the client keeps.</strong> The roll-up, twelve pages, and the roster. If any of the three is missing a year later, the report becomes a monthly argument about whose number is right.
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--paper" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>Questions about the network report.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do I need a separate Search Console property per location?</summary>
+        <p>Not necessarily. One domain property plus a filter on the location folder gives every location a view without splitting the site, and it keeps the history in one place. Separate URL-prefix properties are worth it when different people own different locations, or when a location sits on a different domain after an acquisition. Decide once and keep it: changing the property structure halfway through the year breaks the only comparison the client cares about &mdash; this month against last.</p>
+      </details>
+      <details>
+        <summary>Can I add up clicks across locations?</summary>
+        <p>Clicks and impressions, yes, as long as the properties do not overlap and shared pages are assigned to one location. Profile views and &ldquo;searches&rdquo; on a Business Profile cannot be added up without saying so, because each profile counts a visitor separately. Print which figures are sums and which are unique counts on the same line, or the reader will assume everything is a sum.</p>
+      </details>
+      <details>
+        <summary>How do I compare a large location with a small one?</summary>
+        <p>Two columns, not one. The absolute number answers &ldquo;where is the business&rdquo;; the percentage against that location&rsquo;s own baseline answers &ldquo;is it moving&rdquo;. A small branch up 40% is not a network story. For a group view, add the numerators and the denominators and divide once &mdash; never average the percentages, which gives a two-person branch the same weight as a flagship.</p>
+      </details>
+      <details>
+        <summary>What do I do with locations that opened or closed during the year?</summary>
+        <p>Keep them in the roster with a status and a date, and out of the same-store comparison. Group new locations by their first full month and report them separately for the first 90 days; report a closing location once, with the date, and remove it from the next period rather than leaving a hole that reads as a fall.</p>
+      </details>
+      <details>
+        <summary>Should each location get its own report?</summary>
+        <p>If a manager is accountable for it, yes &mdash; one page each, in the same layout, sent on the same day. The executive gets the roll-up plus the three location pages that need a decision. Sending twelve pages to an executive produces eleven unread pages; sending one roll-up to a location manager produces no work.</p>
+      </details>
+      <details>
+        <summary>What is the first number a franchise owner asks for?</summary>
+        <p>Calls and enquiries, usually in that order, and then &ldquo;which location is the problem&rdquo;. Print the network total with the median location next to it, then the three locations at the bottom, each with one issue and one owner. A total alone answers the first question and leaves the second one to the meeting.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>One layout, twelve locations, out on the same day.</h2>
+      <p class="early__lede">Set the brand once, drop in each location&rsquo;s export, and every page comes out branded and identical in structure. Fourteen days, no card, nothing uploaded.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One A4 page from a Search Console export</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your logo, your colour, your agency line</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup, no upload, no badge on a paid plan</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">It opens with a sample client. Nothing to install, nothing to sign up for.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Start the 14-day free trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__founding"><b>Founding member:</b> $69 once for lifetime access, ten clients &mdash; first 30 spots. <a href="https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib" data-checkout="founding-once" data-checkout-label="Get lifetime access">Get lifetime access</a></p>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="dashthis-alternative.html">DashThis alternative</a></li>
+          <li><a href="swydo-alternative.html">Swydo alternative</a></li>
+          <li><a href="whatagraph-alternative.html">Whatagraph alternative</a></li>
+          <li><a href="agencyanalytics-vs-dashthis.html">AgencyAnalytics vs DashThis</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+          <li><a href="seo-report-template.html">SEO report template</a></li>
+          <li><a href="local-seo-report-template.html">Local SEO report template</a></li>
+          <li><a href="white-label-seo-report.html">White-label SEO reports</a></li>
+          <li><a href="client-seo-report-example.html">Client SEO report example</a></li>
+          <li><a href="seo-report-generator.html">SEO report generator</a></li>
+          <li><a href="gsc-report-automation.html">GSC report automation</a></li>
+          <li><a href="monthly-seo-report-for-clients.html">Monthly SEO report for clients</a></li>
+          <li><a href="seo-reporting-tools-for-freelancers.html">Reporting tools for freelancers</a></li>
+          <li><a href="seo-report-kpis.html">SEO report KPIs</a></li>
+          <li><a href="seo-report-frequency.html">How often to send SEO reports</a></li>
+          <li><a href="ecommerce-seo-report.html">Ecommerce SEO report</a></li>
+          <li><a href="search-console-clicks-vs-sessions.html">Clicks vs sessions</a></li>
+          <li><a href="seo-report-for-saas.html">SEO report for SaaS</a></li>
+          <li><a href="seo-report-presentation.html">Presenting an SEO report</a></li>
+          <li><a href="seo-audit-report-template.html">SEO audit report template</a></li>
+          <li><a href="seo-report-for-agencies.html">SEO report for agencies</a></li>
+          <li><a href="seo-report-for-dentists.html">SEO report for dentists</a></li>
+          <li><a href="multi-location-seo-report.html">Multi-location SEO report</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and product details checked December 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+    <p class="footer__findstack"><a href="https://findstack.com/products/reportly/reviews" target="_blank" rel="noopener">Reportly on Findstack</a></p>
+    <p class="footer__lifto"><a href="https://liftoapp.com/product/reportly" target="_blank" rel="noopener noreferrer"><img src="https://liftoapp.com/badges/featured-dark.svg" alt="Featured on Lifto" width="200" height="54" /></a></p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>
