@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify SEO Report: Two Analytics, One Product, Several URLs - Reportly</title>
+<meta name="description" content="Shopify SEO reporting: why Shopify sessions and Search Console clicks never match, one product across several URLs, sold-out pages that still rank, and filter URLs.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/shopify-seo-report.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="Shopify SEO report: two counters, one page">
+<meta property="og:description" content="Search visibility and store performance on separate rows, duplicate product URLs merged by canonical, and a stock column that explains the month.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/shopify-seo-report.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify SEO report: two counters, one page">
+<meta name="twitter:description" content="Search visibility and store performance on separate rows, duplicate product URLs merged by canonical, and a stock column that explains the month.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do Shopify sessions and Search Console clicks never match?",
+      "acceptedAnswer": { "@type": "Answer", "text": "They are counting different things at different moments. Search Console counts a click on a Google result and stops there. Shopify counts a session in its own analytics, with its own definition of a session, its own bot filtering and its own consent handling, and a share of those clicks never becomes a session that Shopify records &mdash; a bounce before the storefront loads, a blocked script, an ad blocker, a consent choice. A gap of a quarter is ordinary. Print each number with its source and do not compute one from the other." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which number belongs in the monthly report?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Both, on separate rows, and never a percentage made from the pair. Search Console clicks are the visibility figure &mdash; what the pages earned in Google. Shopify sessions and its conversion rate are the store figure &mdash; what happened when people arrived. A &ldquo;conversion rate&rdquo; calculated as orders divided by Search Console clicks is not a conversion rate; it is two systems&rsquo; errors added together." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does one product turn up twice in Search Console?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because a Shopify product can be reached by more than one URL. The product has its own path, and it is also reachable inside a collection path, so both can be crawled and both can appear in the Page report. Shopify writes a canonical tag pointing at the product path, and Google usually follows it, but the collection-path URL can still be listed as an alternate with its own handful of clicks. Report by canonical URL: add the two rows together under the product, or filter the report to the product path and say that you did." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should a sold-out product page be redirected?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usually not. A sold-out page that stays live keeps its links and its history, and it can sell the next drop; redirecting it throws away both. Put the restock date or a back-in-stock form on it and keep it. Redirect only when the product is discontinued for good, and then point it at the closest collection rather than the home page. What the report must do either way is print the stock status next to the page, so a ranking page with nothing to sell is not read as a win." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do filter and facet URLs hurt a Shopify store?",
+      "acceptedAnswer": { "@type": "Answer", "text": "They can, quietly. Collection filters create URLs that a crawler will follow, and on a large catalogue the result is thousands of near-duplicate pages competing for the crawl. Shopify writes a canonical to the unfiltered collection, which is the right signal, but the pages still get fetched. Check the Page report for filter URLs with impressions and no clicks, and check the indexing report for &ldquo;crawled &ndash; currently not indexed&rdquo;. If the count is growing every month, the report says so before it becomes a problem." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Reportly read Shopify data?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Reportly takes a Search Console CSV and lays it onto one branded page. It does not connect to Shopify, does not see orders and does not see stock &mdash; those go into the commentary paragraph by hand, from the Shopify reports you already read. Saying so matters: a store owner who expects the numbers to reconcile automatically will spend the next month looking for a setting that does not exist." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "Shopify SEO report", "item": "https://saemi8007-ux.github.io/reportly/shopify-seo-report.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#compare">Guides</a></li>
+        <li aria-current="page">Shopify SEO report</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Guide &middot; Shopify stores
+      </p>
+      <h1>Shopify and Search Console count the same visit, and disagree. The report has to pick one.</h1>
+      <p class="hero__lede">A Shopify store already has numbers: sessions, conversion rate, sales by product. Search Console has different ones: clicks, impressions, queries. A monthly report that puts both on one page without saying which is which starts an argument in month two &mdash; and an argument about numbers is the fastest way to lose the retainer.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Start the 14-day free trial
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Runs in your browser
+      </p>
+      <ul class="hero__facts">
+        <li><strong>2 systems</strong><span>one source per row</span></li><li><strong>1 product</strong><span>several URLs</span></li><li><strong>1,000 rows</strong><span>per Search Console export, checked December 2026</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><s>Any store</s> <b>Shopify specifically</b></div>
+    <p class="anchor__copy">The ecommerce guide covers category versus product pages, the revenue join and the sold-out month. This page is about the two counters and the duplicate URLs a Shopify catalogue produces.</p>
+    <a class="anchor__link" href="ecommerce-seo-report.html">The general store version
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Two counters</p>
+      <h2>Two systems count the same visit and disagree, and that is normal.</h2>
+      <p>Search Console counts the click on the Google result. Shopify counts the session on the storefront. Between the two there is a load, a script, a consent banner and a bot filter.</p>
+    </div>
+    <div class="prose">
+      <p>The gap is not a bug to be fixed before the report can be written; it is the reason the report needs a source column. Search Console sees a click when the browser requests the page from Google&rsquo;s results. Shopify sees a session when its own script runs on the storefront and decides the visitor is a person. That script can be blocked, delayed by the consent banner, or never run because the visitor left first. Every one of those is a click in Search Console and nothing in Shopify.</p>
+      <p>So put one system on each row and name it:</p>
+      <table>
+        <thead>
+          <tr><th>Row</th><th>Source</th><th>What it measures</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Organic clicks</td><td>Search Console, by page</td><td>Visibility in Google: what the pages earned</td></tr>
+          <tr><td>Sessions</td><td>Shopify Analytics, online store</td><td>What arrived and was recorded on the storefront</td></tr>
+          <tr><td>Conversion rate</td><td>Shopify Analytics</td><td>Orders against Shopify&rsquo;s own sessions &mdash; the only denominator that belongs with it</td></tr>
+          <tr><td>Orders</td><td>Shopify, with the traffic-source report</td><td>The outcome, attributed by the store&rsquo;s own rules</td></tr>
+        </tbody>
+      </table>
+      <h3>The number that must not be calculated</h3>
+      <p>Orders divided by Search Console clicks is the single most common mistake in a store report, because both numbers are on the page and both are large. It mixes a click and a session, two bot lists and two consent rules, and the result moves when either system changes its measurement. If the store has no attribution, write &ldquo;orders this month, source not attributed&rdquo; on the row and make fixing that the recommendation. An honest blank is worth more than a figure the client will check against Shopify and find wrong.</p>
+      <h3>Where the two do line up</h3>
+      <p>Directionally. If organic clicks double and sessions barely move, something is eating the traffic between the result and the storefront &mdash; a redirect chain, a slow first load, or a consent banner that blocks the analytics script. That divergence is worth one sentence and one test, and it is the most useful thing the pair of numbers can tell you.</p>
+    </div>
+    <div class="verdict" style="margin-top:28px">
+      <strong>What the owner keeps.</strong> Two rows that each name their system, one conversion rate with the denominator Shopify uses, and no arithmetic across the two.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>URLs</p>
+      <h2>One product, more than one URL.</h2>
+      <p>A Shopify catalogue produces duplicate paths by default. Search Console lists them separately, so a report that counts rows counts the same product twice.</p>
+    </div>
+    <div class="prose">
+      <p>The product has its own path. The same product is also reachable inside each collection it belongs to, so a product in three collections has four URLs that all load the same page. Shopify writes a canonical tag pointing at the product path, and Google generally follows it &mdash; but &ldquo;generally&rdquo; is why the Page report sometimes shows the collection-path URL with its own impressions and a handful of clicks.</p>
+      <h3>How to report it</h3>
+      <ul>
+        <li><strong>By canonical URL.</strong> Take the product path as the row. If a collection-path URL appears, add its clicks to the product and keep the raw rows in an appendix, or filter the report to the product path and say that the filter is there.</li>
+        <li><strong>Collections as collections.</strong> A collection path with <em>products/</em> in the middle is a product seen through a collection, not a collection. Do not let it into the collection table.</li>
+        <li><strong>Variants.</strong> A variant shares the product URL unless the store uses separate URLs for variants. If it does, the &ldquo;top product&rdquo; table is top URLs, and the sentence above it should say so.</li>
+        <li><strong>Pages that are not products.</strong> The blog, the size guide and the about page are where a store&rsquo;s organic often starts. Keep them in a separate row; mixing them into the product table makes every product look weaker.</li>
+      </ul>
+      <h3>The duplicate that costs more than a row</h3>
+      <p>When a product is published to a new collection, or the handle changes, the old URL can keep returning the page while the canonical moves. Over a year the Page report accumulates URLs that each hold a few clicks and none of which is the page you would optimise. The index report shows the other half of it: &ldquo;duplicate, Google chose different canonical&rdquo;. If that count grows month over month, the report names the cause and one fix &mdash; usually the handle or the collection structure &mdash; rather than adding more content to a pile of duplicates.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Stock</p>
+      <h2>Sold out is a page that still ranks with nothing to sell.</h2>
+      <p>Shopify keeps the product page live and, depending on the collection settings, may hide it from the grid. Search Console does not know any of that.</p>
+    </div>
+    <div class="prose">
+      <p>A sold-out page can be the best performing page in the month &mdash; it holds its links, its reviews and its position &mdash; and still produce no order. That is not a failure of the page; it is a stock fact, and the report has to print it or the next month&rsquo;s comparison is meaningless. Add a stock column to the top-pages table: in stock, low, sold out. Three words are enough.</p>
+      <h3>What to do with the page</h3>
+      <p>Leave it up. A discontinued product is the exception, and then redirect it to the closest collection rather than the home page, because the visitor wanted that category, not the shop. A returning product keeps its history only if its URL stayed alive while it was gone.</p>
+      <h3>The collection setting nobody checks</h3>
+      <p>Collections can be set to hide sold-out products. That setting removes the product from the grid a visitor is browsing, which is a merchandising decision &mdash; and it also removes the internal link that the page was getting. If the store hides sold-out items and the report shows those pages losing traffic, the cause is the setting, not the content. Check it once, write it in the notes, and stop re-diagnosing it every month.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4 ============ -->
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The page</p>
+      <h2>Four rows and the sentence that stops the argument.</h2>
+      <p>One branded page, the source on every row, and a stock column that explains the months stock explains.</p>
+    </div>
+    <div class="prose">
+      <ol>
+        <li><strong>Organic clicks by canonical page.</strong> Search Console, product path and collection paths separated, the top five rows annotated with stock.</li>
+        <li><strong>Sessions and conversion rate.</strong> Shopify Analytics, online store, source named in the row label.</li>
+        <li><strong>Orders.</strong> From the store&rsquo;s traffic-source report, with the attribution rule in the footnote &mdash; or the honest blank if there is no rule.</li>
+        <li><strong>The three pages worked on.</strong> Click change, position change where it means something, and what was shipped. This is the only row that describes your work.</li>
+      </ol>
+      <h3>What to leave off</h3>
+      <p>A conversion rate built across two systems, a revenue-per-click figure computed from Search Console clicks, the site-wide impressions chart with no annotation, average position described as a ranking, a speed score from a lab tool with no field data beside it, and a &ldquo;traffic&rdquo; total that adds sessions from different sources into one number with no split.</p>
+      <h3>Where this page comes from with a tool like this one</h3>
+      <p>Reportly takes one Search Console export and lays it onto one branded A4 page: clicks, impressions, the queries that moved, and a paragraph in your words. The stock column and the Shopify rows are typed into that paragraph, because no Search Console export contains them &mdash; and they are the two things a store owner checks first.</p>
+    </div>
+    <div class="verdict" style="margin-top:28px">
+      <strong>What the owner keeps.</strong> Search visibility with its source, store performance with its own denominator, and a list of pages whose stock decided the month.
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--paper" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>Questions a store owner asks about the numbers.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Why do Shopify sessions and Search Console clicks never match?</summary>
+        <p>They are counting different things at different moments. Search Console counts a click on a Google result and stops there. Shopify counts a session in its own analytics, with its own definition of a session, its own bot filtering and its own consent handling, and a share of those clicks never becomes a session that Shopify records &mdash; a bounce before the storefront loads, a blocked script, an ad blocker, a consent choice. A gap of a quarter is ordinary. Print each number with its source and do not compute one from the other.</p>
+      </details>
+      <details>
+        <summary>Which number belongs in the monthly report?</summary>
+        <p>Both, on separate rows, and never a percentage made from the pair. Search Console clicks are the visibility figure &mdash; what the pages earned in Google. Shopify sessions and its conversion rate are the store figure &mdash; what happened when people arrived. A &ldquo;conversion rate&rdquo; calculated as orders divided by Search Console clicks is not a conversion rate; it is two systems&rsquo; errors added together.</p>
+      </details>
+      <details>
+        <summary>Why does one product turn up twice in Search Console?</summary>
+        <p>Because a Shopify product can be reached by more than one URL. The product has its own path, and it is also reachable inside a collection path, so both can be crawled and both can appear in the Page report. Shopify writes a canonical tag pointing at the product path, and Google usually follows it, but the collection-path URL can still be listed as an alternate with its own handful of clicks. Report by canonical URL: add the two rows together under the product, or filter the report to the product path and say that you did.</p>
+      </details>
+      <details>
+        <summary>Should a sold-out product page be redirected?</summary>
+        <p>Usually not. A sold-out page that stays live keeps its links and its history, and it can sell the next drop; redirecting it throws away both. Put the restock date or a back-in-stock form on it and keep it. Redirect only when the product is discontinued for good, and then point it at the closest collection rather than the home page. What the report must do either way is print the stock status next to the page, so a ranking page with nothing to sell is not read as a win.</p>
+      </details>
+      <details>
+        <summary>Do filter and facet URLs hurt a Shopify store?</summary>
+        <p>They can, quietly. Collection filters create URLs that a crawler will follow, and on a large catalogue the result is thousands of near-duplicate pages competing for the crawl. Shopify writes a canonical to the unfiltered collection, which is the right signal, but the pages still get fetched. Check the Page report for filter URLs with impressions and no clicks, and check the indexing report for &ldquo;crawled &ndash; currently not indexed&rdquo;. If the count is growing every month, the report says so before it becomes a problem.</p>
+      </details>
+      <details>
+        <summary>Can Reportly read Shopify data?</summary>
+        <p>No. Reportly takes a Search Console CSV and lays it onto one branded page. It does not connect to Shopify, does not see orders and does not see stock &mdash; those go into the commentary paragraph by hand, from the Shopify reports you already read. Saying so matters: a store owner who expects the numbers to reconcile automatically will spend the next month looking for a setting that does not exist.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>The search half of the store report, on one page.</h2>
+      <p class="early__lede">Drop in the Search Console export, type in the stock and the store figures, and one branded page comes out &mdash; the same shape every month. Fourteen days, no card, nothing uploaded.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One A4 page from a Search Console export</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your logo, your colour, your agency line</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup, no upload, no badge on a paid plan</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">It opens with a sample client. Nothing to install, nothing to sign up for.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Start the 14-day free trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__founding"><b>Founding member:</b> $69 once for lifetime access, ten clients &mdash; first 30 spots. <a href="https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib" data-checkout="founding-once" data-checkout-label="Get lifetime access">Get lifetime access</a></p>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="dashthis-alternative.html">DashThis alternative</a></li>
+          <li><a href="swydo-alternative.html">Swydo alternative</a></li>
+          <li><a href="whatagraph-alternative.html">Whatagraph alternative</a></li>
+          <li><a href="agencyanalytics-vs-dashthis.html">AgencyAnalytics vs DashThis</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+          <li><a href="seo-report-template.html">SEO report template</a></li>
+          <li><a href="local-seo-report-template.html">Local SEO report template</a></li>
+          <li><a href="white-label-seo-report.html">White-label SEO reports</a></li>
+          <li><a href="client-seo-report-example.html">Client SEO report example</a></li>
+          <li><a href="seo-report-generator.html">SEO report generator</a></li>
+          <li><a href="gsc-report-automation.html">GSC report automation</a></li>
+          <li><a href="monthly-seo-report-for-clients.html">Monthly SEO report for clients</a></li>
+          <li><a href="seo-reporting-tools-for-freelancers.html">Reporting tools for freelancers</a></li>
+          <li><a href="seo-report-kpis.html">SEO report KPIs</a></li>
+          <li><a href="seo-report-frequency.html">How often to send SEO reports</a></li>
+          <li><a href="ecommerce-seo-report.html">Ecommerce SEO report</a></li>
+          <li><a href="search-console-clicks-vs-sessions.html">Clicks vs sessions</a></li>
+          <li><a href="seo-report-for-saas.html">SEO report for SaaS</a></li>
+          <li><a href="seo-report-presentation.html">Presenting an SEO report</a></li>
+          <li><a href="seo-audit-report-template.html">SEO audit report template</a></li>
+          <li><a href="seo-report-for-agencies.html">SEO report for agencies</a></li>
+          <li><a href="seo-report-for-dentists.html">SEO report for dentists</a></li>
+          <li><a href="multi-location-seo-report.html">Multi-location SEO report</a></li>
+          <li><a href="seo-report-for-lawyers.html">SEO report for lawyers</a></li>
+          <li><a href="seo-report-for-plumbers.html">SEO report for home services</a></li>
+          <li><a href="seo-report-for-realtors.html">SEO report for realtors</a></li>
+          <li><a href="shopify-seo-report.html">Shopify SEO report</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and product details checked December 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+    <p class="footer__findstack"><a href="https://findstack.com/products/reportly/reviews" target="_blank" rel="noopener">Reportly on Findstack</a></p>
+    <p class="footer__lifto"><a href="https://liftoapp.com/product/reportly" target="_blank" rel="noopener noreferrer"><img src="https://liftoapp.com/badges/featured-dark.svg" alt="Featured on Lifto" width="200" height="54" /></a></p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>
