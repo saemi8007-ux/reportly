@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Console API vs CSV Export: Rows, Windows, and When to Switch - Reportly</title>
+<meta name="description" content="Search Console API vs CSV: the 1,000-row export ceiling, 25,000-row requests, Pacific Time windows, and the three conditions for switching.">
+<link rel="canonical" href="https://saemi8007-ux.github.io/reportly/gsc-api-vs-csv.html">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reportly">
+<meta property="og:title" content="Search Console API vs CSV: same data, different ceiling">
+<meta property="og:description" content="What the API returns that an export does not, why a service account returns nothing, and the three conditions for switching.">
+<meta property="og:url" content="https://saemi8007-ux.github.io/reportly/gsc-api-vs-csv.html">
+<meta property="og:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Search Console API vs CSV: same data, different ceiling">
+<meta name="twitter:description" content="What the API returns that an export does not, why a service account returns nothing, and the three conditions for switching.">
+<meta name="twitter:image" content="https://saemi8007-ux.github.io/reportly/assets/img/og-card.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the Search Console API better than a CSV export?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only if something needs to run without a person. The API returns the same data with more rows, more control and a repeatable schedule; a CSV export is a file you can open, check and keep. For one report a month, one site at a time, the export is faster to produce and easier to defend in a meeting, because the client can see the same screen the numbers came from. The API wins when there are dozens of sites, when the report needs a slice the export cannot reach, or when the page has to be produced on the 1st without anybody opening a browser." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the API return that the export does not?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Rows past the export ceiling, combinations of dimensions, and a repeatable request. The UI export is capped at 1,000 rows per table; the API accepts a rowLimit of up to 25,000 per request and a startRow to page through more. The API can also return dimension combinations the UI does not offer as a single table, such as query and page together, country and device, or search appearance. What it does not return is anything extra about the visitor: no conversions, no revenue, no sessions. It is the same search data, in a different container." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the API and the UI show the same date range?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The same days, counted in Pacific Time, and both keep sixteen months. A month queried through the API is a Pacific-time month, and so is the month in the UI; a Google Analytics 4 report for the same client uses the property&rsquo;s own timezone. On a property set to Asia/Seoul the two &ldquo;December&rdquo; windows differ by about seventeen hours at the start and the end, which is enough to move a few hundred clicks at the edges of a busy day. Print the window you used on the report, and do not compute a rate by dividing one system&rsquo;s number by the other&rsquo;s." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a service account return no data?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because it has not been given access to that property, or the siteUrl does not match it exactly. A service account is an email address, and like any user it has to be added in Search Console before it can read anything. The siteUrl must be the property string exactly: the full URL for a URL-prefix property, including the trailing slash and the scheme, or sc-domain:example.com for a domain property. A mismatch returns an empty result rather than an error, which is why a first run can look like a site with zero traffic." }
+    },
+    {
+      "@type": "Question",
+      "name": "How fresh is the data in each?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Both are behind by a couple of days, and the last few days of either change after you read them. Search Console&rsquo;s own documentation puts the delay at two to three days for the standard reports, and the same data arrives through the API. That is why the report is exported after the month has settled rather than on the 1st, and why a figure printed on the 2nd can differ from the same figure exported on the 5th. Freeze the date you exported and say it on the page." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Reportly use the API?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Reportly reads the CSV you export from Search Console and lays it onto one branded A4 page. There is no Google sign-in, no service account, and no connection to the property &mdash; the file is opened in the browser and nothing is uploaded. That choice is deliberate: it keeps the client&rsquo;s property out of a third party&rsquo;s hands, and it means the numbers on the page are the numbers the client can reproduce by exporting the same table." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Reportly", "item": "https://saemi8007-ux.github.io/reportly/" },
+    { "@type": "ListItem", "position": 2, "name": "Search Console API vs CSV", "item": "https://saemi8007-ux.github.io/reportly/gsc-api-vs-csv.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Reportly home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+        <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Reportly</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#inside">The report</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#compare">Compare</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="app/index.html">Open the app</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="app/index.html">Open the app</a>
+      <a class="btn btn--primary" href="app/index.html">Start free</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero hero--page">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Reportly</a></li>
+        <li><a href="index.html#compare">Guides</a></li>
+        <li aria-current="page">Search Console API vs CSV</li>
+      </ol>
+    </nav>
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="dot"></span>Guide &middot; Data sources
+      </p>
+      <h1>One of them repeats itself next month. The other one you have to remember to do.</h1>
+      <p class="hero__lede">Both start from the same Search Console property and end on the same page. The difference is the ceiling on rows, the window the dates are counted in, and whether a person has to open a browser on the 1st. Choose per client, not per agency, and write the choice on the report.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="app/index.html">
+          Start the 14-day free trial
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--quiet btn--lg" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      </div>
+      <p class="hero__note">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8l5 2v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V3.8l5-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.8 7.9l1.6 1.6 2.9-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 14-day trial &middot; No signup &middot; Runs in your browser
+      </p>
+      <ul class="hero__facts">
+        <li><strong>1,000 rows</strong><span>per UI export, checked December 2026</span></li><li><strong>25,000 rows</strong><span>per API request, rowLimit maximum</span></li><li><strong>16 months</strong><span>retention, both sources</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="anchor">
+  <div class="wrap anchor__inner">
+    <div class="anchor__price"><s>Two sources</s> <b>one routine</b></div>
+    <p class="anchor__copy">This page compares where the data comes from. The automation guide is the monthly sequence around it &mdash; what to export, when, and what to do with the file.</p>
+    <a class="anchor__link" href="gsc-report-automation.html">The routine that uses the export
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ============ SECTION 1 ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The comparison</p>
+      <h2>Same data, different container, different ceiling.</h2>
+      <p>Neither source knows anything the other does not. What changes is how much of it you can get in one go, and whether you can get it again without thinking.</p>
+    </div>
+    <div class="prose">
+      <table>
+        <thead>
+          <tr><th></th><th>UI export (CSV)</th><th>Search Analytics API</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Rows per request</td><td>Up to 1,000 per table, after the filters on screen</td><td>rowLimit up to 25,000, with startRow to page further</td></tr>
+          <tr><td>Dimensions</td><td>One table at a time: queries, pages, countries, devices, dates, search appearance</td><td>The same dimensions, and combinations of them in one request</td></tr>
+          <tr><td>Filters</td><td>Set in the UI, then exported</td><td>Sent with the request, including regular expressions</td></tr>
+          <tr><td>Freshness</td><td>Two to three days behind, last days still settling</td><td>The same data, the same delay</td></tr>
+          <tr><td>Retention</td><td>16 months</td><td>16 months</td></tr>
+          <tr><td>Dates counted in</td><td>Pacific Time</td><td>Pacific Time</td></tr>
+          <tr><td>Who can run it</td><td>Anyone with access, in a browser</td><td>A verified user or a service account added to the property</td></tr>
+          <tr><td>What it costs</td><td>Nothing</td><td>Nothing, within the per-site and per-user quotas</td></tr>
+        </tbody>
+      </table>
+      <p>Read down the last two rows first. Both are free; the API is not cheaper, it is more repeatable. The export costs a browser tab and a minute, and the minute is the reason a report gets skipped in a busy month. The API costs a setup afternoon and then runs from a script, which is the reason a report arrives on the 1st when nobody is at a desk.</p>
+      <h3>The row that looks identical and is not</h3>
+      <p>Both sources drop low-volume queries before you see them. Search Console does not report a query that too few people searched, and that omission is the same whichever way you pull the data &mdash; it is applied before the request. So the API does not reveal the missing long tail that the export hides; it reveals the long tail that exists. That distinction matters when a client asks why the queries total less than the clicks.</p>
+    </div>
+    <div class="verdict" style="margin-top:28px">
+      <strong>What to decide.</strong> Per client: is this a file a person exports once a month, or a job that has to run without one? Write the answer down with the property name.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The ceiling</p>
+      <h2>A thousand rows is enough for one page and not enough for a site.</h2>
+      <p>The export stops at the table&rsquo;s first thousand rows. What falls off the end depends on how you sorted it, and most people never check.</p>
+    </div>
+    <div class="prose">
+      <p>Open the Page report for a large site and export it: the file holds the top 1,000 pages by whatever the table is sorted on, usually clicks. On a site with 30,000 URLs, that file is 3% of the pages and it contains almost all of the clicks &mdash; which is fine for a report about what is working and useless for a report about what is not. The pages that never appear, by definition, have almost no clicks; they are the ones a content audit wants.</p>
+      <p>Three ways to get past it, in increasing order of effort:</p>
+      <ul>
+        <li><strong>Slice the filter.</strong> Export one folder or one subdomain at a time &mdash; /blog/, /products/, /locations/ &mdash; so each 1,000-row ceiling covers a smaller universe. Then add the slices up and say on the page that the total is a sum of filtered exports, because a summed total and a whole-site export can differ at the boundary.</li>
+        <li><strong>Sort by impressions instead of clicks.</strong> Sort the same table by impressions before exporting and the long tail of pages that appear but are never clicked comes to the top. Two exports of the same table, sorted differently, answer two different questions.</li>
+        <li><strong>Move to the API.</strong> A rowLimit of 25,000 and a startRow loop gets everything, per dimension and per date range, and can be scheduled. This is the point where the API stops being a preference and becomes the only way to answer the question.</li>
+      </ul>
+      <h3>What the ceiling does to a monthly report</h3>
+      <p>For a report that names four numbers and the pages that moved, 1,000 rows is not a limitation at all &mdash; the top of the table is the page. The ceiling only bites when the report claims to describe the whole site. A sentence such as &ldquo;the site&rsquo;s top 1,000 pages earned 98% of clicks this month&rdquo; is honest and takes one line; a chart that implies the rest was measured is not.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The window</p>
+      <h2>The same month means something slightly different in each tool.</h2>
+      <p>Search Console counts days in Pacific Time. Your analytics property does not. At the edges of a month, that is hours of traffic.</p>
+    </div>
+    <div class="prose">
+      <p>Search Console reports a day as a Pacific-time day, in both the UI and the API. An analytics property reports its own timezone, usually the client&rsquo;s. For a client in Seoul the difference is nine hours, so &ldquo;December&rdquo; in Search Console begins nine hours later than &ldquo;December&rdquo; in analytics and ends nine hours later &mdash; and a click at 08:00 on the 1st in Seoul belongs to 30 November in the search report. On a site with a few hundred clicks a day, that is a real number of rows at each end of the month, and it is enough to make two honest reports disagree.</p>
+      <p>Two sentences fix it, and they belong on the page rather than in your head:</p>
+      <ul>
+        <li><strong>Name the window.</strong> &ldquo;Search Console data, 1&ndash;31 December, Pacific Time.&rdquo; One line under the table, every month.</li>
+        <li><strong>Never divide across systems.</strong> Clicks from Search Console over sessions from analytics is not a click-through rate, and enquiries over clicks is not a conversion rate unless both numbers came from the same window and the same definition.</li>
+      </ul>
+      <h3>Freeze the date, not just the month</h3>
+      <p>Data from the last two to three days is still settling, and a figure exported on the 1st can be lower than the same figure exported on the 5th. Export once the month has settled, note the export date on the report, and keep the file: when a client asks in March why December changed, the answer is in the file, not in a re-request. That habit is the practical argument for the CSV that has nothing to do with the ceiling &mdash; it is a record.</p>
+    </div>
+    <div class="verdict" style="margin-top:28px">
+      <strong>What the client keeps.</strong> A named window, an export date, and two systems that are never divided by each other.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4 ============ -->
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Choosing</p>
+      <h2>Three conditions for the API, and one for the file.</h2>
+      <p>Most small agencies need the file and believe they need the API. The test is short.</p>
+    </div>
+    <div class="prose">
+      <p>Move a client to the API when any of these is true: the account has more than about ten properties and the routine has to run unattended; the report needs a slice of the long tail that the 1,000-row export cannot reach; or the page must be produced on a fixed day by a system rather than a person. Those are all real reasons and they all point the same way &mdash; the work has to happen without somebody remembering it.</p>
+      <p>Keep the CSV when the opposite is true: one client, one page a month, and a person who wants to see the table before it becomes a PDF. There is a second reason that is rarely written down. A file is evidence. When the client disputes a number, the export they can produce themselves is the fastest way to end the conversation, and an API response is not something they can check in a browser.</p>
+      <h3>If you do move, three things to set up properly</h3>
+      <ul>
+        <li><strong>The property string, exactly.</strong> URL-prefix properties need the full URL with the trailing slash; domain properties need sc-domain: in front. A near-match returns an empty result, not an error.</li>
+        <li><strong>Access for the account.</strong> A service account is a user and must be added in Search Console. Do it per property, and record which properties have it, because the failure mode is silence.</li>
+        <li><strong>A stored copy.</strong> Save the API response you used for each month, in the same way you would keep the export. The retention window is sixteen months, and a report from eighteen months ago cannot be rebuilt from either source.</li>
+      </ul>
+      <h3>Where this page comes from with a tool like this one</h3>
+      <p>Reportly takes the CSV, not the API. There is no Google sign-in and no service account: the export is read in the browser, the client&rsquo;s logo and colour are set once, and one branded A4 page comes out with the queries that moved and a paragraph in your words. If your stack already produces a clean response from the API, the same page can be filled by hand in a minute &mdash; the page does not care where the rows came from, only that the window is named.</p>
+    </div>
+    <div class="verdict" style="margin-top:28px">
+      <strong>What the report keeps.</strong> One source per row, the window printed, the export date kept, and the choice of source written down where the next person will find it.
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--paper" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Questions</p>
+      <h2>Questions about the two data sources.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is the Search Console API better than a CSV export?</summary>
+        <p>Only if something needs to run without a person. The API returns the same data with more rows, more control and a repeatable schedule; a CSV export is a file you can open, check and keep. For one report a month, one site at a time, the export is faster to produce and easier to defend in a meeting, because the client can see the same screen the numbers came from. The API wins when there are dozens of sites, when the report needs a slice the export cannot reach, or when the page has to be produced on the 1st without anybody opening a browser.</p>
+      </details>
+      <details>
+        <summary>What does the API return that the export does not?</summary>
+        <p>Rows past the export ceiling, combinations of dimensions, and a repeatable request. The UI export is capped at 1,000 rows per table; the API accepts a rowLimit of up to 25,000 per request and a startRow to page through more. The API can also return dimension combinations the UI does not offer as a single table, such as query and page together, country and device, or search appearance. What it does not return is anything extra about the visitor: no conversions, no revenue, no sessions. It is the same search data, in a different container.</p>
+      </details>
+      <details>
+        <summary>Do the API and the UI show the same date range?</summary>
+        <p>The same days, counted in Pacific Time, and both keep sixteen months. A month queried through the API is a Pacific-time month, and so is the month in the UI; a Google Analytics 4 report for the same client uses the property&rsquo;s own timezone. On a property set to Asia/Seoul the two &ldquo;December&rdquo; windows differ by about seventeen hours at the start and the end, which is enough to move a few hundred clicks at the edges of a busy day. Print the window you used on the report, and do not compute a rate by dividing one system&rsquo;s number by the other&rsquo;s.</p>
+      </details>
+      <details>
+        <summary>Why does a service account return no data?</summary>
+        <p>Because it has not been given access to that property, or the siteUrl does not match it exactly. A service account is an email address, and like any user it has to be added in Search Console before it can read anything. The siteUrl must be the property string exactly: the full URL for a URL-prefix property, including the trailing slash and the scheme, or sc-domain:example.com for a domain property. A mismatch returns an empty result rather than an error, which is why a first run can look like a site with zero traffic.</p>
+      </details>
+      <details>
+        <summary>How fresh is the data in each?</summary>
+        <p>Both are behind by a couple of days, and the last few days of either change after you read them. Search Console&rsquo;s own documentation puts the delay at two to three days for the standard reports, and the same data arrives through the API. That is why the report is exported after the month has settled rather than on the 1st, and why a figure printed on the 2nd can differ from the same figure exported on the 5th. Freeze the date you exported and say it on the page.</p>
+      </details>
+      <details>
+        <summary>Does Reportly use the API?</summary>
+        <p>No. Reportly reads the CSV you export from Search Console and lays it onto one branded A4 page. There is no Google sign-in, no service account, and no connection to the property &mdash; the file is opened in the browser and nothing is uploaded. That choice is deliberate: it keeps the client&rsquo;s property out of a third party&rsquo;s hands, and it means the numbers on the page are the numbers the client can reproduce by exporting the same table.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="early" id="start">
+  <div class="wrap early__grid">
+    <div>
+      <p class="eyebrow eyebrow--light"><span class="dot"></span>Start free</p>
+      <h2>The export on the left, one branded page on the right.</h2>
+      <p class="early__lede">Drop in the Search Console CSV, name the window, and the page comes out in the same shape every month. Fourteen days, no card, nothing uploaded.</p>
+      <ul class="early__points">
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>One A4 page from a Search Console export</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your logo, your colour, your agency line</li>
+        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No signup, no upload, no badge on a paid plan</li>
+      </ul>
+      <p class="early__alt">Questions first? <a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></p>
+    </div>
+    <div class="early__form early__form--action">
+      <h3>Open the report builder</h3>
+      <p class="hint">It opens with a sample client. Nothing to install, nothing to sign up for.</p>
+      <a class="btn btn--lime btn--block btn--lg" href="app/index.html">Start the 14-day free trial
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn--quiet btn--block" style="margin-top:10px" href="app/index.html?plan=freelancer" data-checkout="freelancer-monthly" data-cta="Start the 14-day free trial">Subscribe &mdash; $29 a month, 10 clients</a>
+      <p class="early__founding"><b>Founding member:</b> $69 once for lifetime access, ten clients &mdash; first 30 spots. <a href="https://buy.polar.sh/polar_cl_LFRpgtH4C51ICnloRKdg4tu3qCNQBQ1a7PBxi3pb8ib" data-checkout="founding-once" data-checkout-label="Get lifetime access">Get lifetime access</a></p>
+      <p class="early__fine" style="margin-top:14px">Prices in US dollars, excluding tax where applicable. <a href="index.html#pricing" style="text-decoration:underline">All plans</a> &middot; <a href="privacy.html" style="text-decoration:underline">Privacy policy</a> &middot; <a href="terms.html" style="text-decoration:underline">Terms</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <a class="footer__brand" href="index.html">
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+            <rect width="30" height="30" rx="8" fill="#1f5be0"/>
+            <path d="M8 21.2V11.4A1.4 1.4 0 0 1 9.4 10h6.9L21 13.7v7.5" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M10.6 18.4l2.5-2.7 2.1 1.8 3.3-4.2" fill="none" stroke="#d9f26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Reportly
+        </a>
+        <p class="footer__tag">Monthly SEO reports that build, brand and export themselves. Built for freelancers who would rather do the work than describe it.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="app/index.html">Open the app</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="agencyanalytics-alternative.html">AgencyAnalytics alternative</a></li>
+          <li><a href="looker-studio-alternative.html">Looker Studio alternative</a></li>
+          <li><a href="dashthis-alternative.html">DashThis alternative</a></li>
+          <li><a href="swydo-alternative.html">Swydo alternative</a></li>
+          <li><a href="whatagraph-alternative.html">Whatagraph alternative</a></li>
+          <li><a href="agencyanalytics-vs-dashthis.html">AgencyAnalytics vs DashThis</a></li>
+          <li><a href="google-search-console-pdf-report.html">Search Console CSV to PDF</a></li>
+          <li><a href="seo-report-template.html">SEO report template</a></li>
+          <li><a href="local-seo-report-template.html">Local SEO report template</a></li>
+          <li><a href="white-label-seo-report.html">White-label SEO reports</a></li>
+          <li><a href="client-seo-report-example.html">Client SEO report example</a></li>
+          <li><a href="seo-report-generator.html">SEO report generator</a></li>
+          <li><a href="gsc-report-automation.html">GSC report automation</a></li>
+          <li><a href="monthly-seo-report-for-clients.html">Monthly SEO report for clients</a></li>
+          <li><a href="seo-reporting-tools-for-freelancers.html">Reporting tools for freelancers</a></li>
+          <li><a href="seo-report-kpis.html">SEO report KPIs</a></li>
+          <li><a href="seo-report-frequency.html">How often to send SEO reports</a></li>
+          <li><a href="ecommerce-seo-report.html">Ecommerce SEO report</a></li>
+          <li><a href="search-console-clicks-vs-sessions.html">Clicks vs sessions</a></li>
+          <li><a href="seo-report-for-saas.html">SEO report for SaaS</a></li>
+          <li><a href="seo-report-presentation.html">Presenting an SEO report</a></li>
+          <li><a href="seo-audit-report-template.html">SEO audit report template</a></li>
+          <li><a href="seo-report-for-agencies.html">SEO report for agencies</a></li>
+          <li><a href="seo-report-for-dentists.html">SEO report for dentists</a></li>
+          <li><a href="multi-location-seo-report.html">Multi-location SEO report</a></li>
+          <li><a href="seo-report-for-lawyers.html">SEO report for lawyers</a></li>
+          <li><a href="seo-report-for-plumbers.html">SEO report for home services</a></li>
+          <li><a href="seo-report-for-realtors.html">SEO report for realtors</a></li>
+          <li><a href="shopify-seo-report.html">Shopify SEO report</a></li>
+          <li><a href="seo-report-for-photographers.html">SEO report for photographers</a></li>
+          <li><a href="gsc-api-vs-csv.html">Search Console API vs CSV</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="mailto:saemi8007@gmail.com">saemi8007@gmail.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 Reportly. Prices and product details checked December 2026.</span>
+      <span>Made for the people who write the report at 11pm.</span>
+    </div>
+    <p class="footer__findstack"><a href="https://findstack.com/products/reportly/reviews" target="_blank" rel="noopener">Reportly on Findstack</a></p>
+    <p class="footer__lifto"><a href="https://liftoapp.com/product/reportly" target="_blank" rel="noopener noreferrer"><img src="https://liftoapp.com/badges/featured-dark.svg" alt="Featured on Lifto" width="200" height="54" /></a></p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/landing.js" defer></script>
+</body>
+</html>
